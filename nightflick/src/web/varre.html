@@ -10,7 +10,7 @@ for(const i of q.get('ids').split(',').map(Number)){const s=await loadSkin('../.
    if(ante&&ant2&&k>2){let vm=0;for(const c of pts){if(c==='item'&&!(P.a.pega>.9))continue;const ac=v.copy(at[c]).add(ant2[c]).addScaledVector(ante[c],-2).length();if(ac>R.tranco){R.tranco=ac;R.trEm=e+' '+(k/60).toFixed(2)+' '+c}if(c!=='item')vm=Math.max(vm,w.copy(at[c]).distanceTo(ante[c]))}if(vm<.0012)par++}
    ant2=ante;ante=at;if(am.has(k))tr.push(...['handL','handR','head','chest'].flatMap(c=>at[c]?at[c].toArray().map(x=>+x.toFixed(3)):[0,0,0]));
    if(b.footL&&e!=='win'&&k%3===0)for(const S of ['L','R']){b['foot'+S].getWorldPosition(v);pe=Math.min(pe,v.y-y0[S])}
-   if(b.item&&P.a.pega>.95&&!P.a.clip.toca&&k%3===0){const im=b.item.matrixWorld;for(const [bn,F] of [['head',M.cabeca],['hips',M.tronco]]){if(!F)continue;const ib=b[bn].matrixWorld.clone().invert();let f=0;for(const p of M.item){v.copy(p).applyMatrix4(im).applyMatrix4(ib);f=Math.max(f,dentro(F,v,0,o))}if(f>R.fundo){R.fundo=f;R.fuEm=e+' '+(k/60).toFixed(2)+' '+bn}}}}
+   if(b.item&&P.a.pega>.8&&!P.a.clip.toca&&k%2===0){const im=b.item.matrixWorld;for(const [bn,F] of [['head',M.cabeca],['hips',M.tronco]]){if(!F)continue;const ib=b[bn].matrixWorld.clone().invert();let f=0;for(const p of M.item){v.copy(p).applyMatrix4(im).applyMatrix4(ib);f=Math.max(f,dentro(F,v,0,o))}if(f>.03){(R.toques??={})[e]=Math.max(R.toques?.[e]||0,+f.toFixed(3))}if(f>R.fundo){R.fundo=f;R.fuEm=e+' '+(k/60).toFixed(2)+' '+bn}}}}
   R.est[e]=+D.toFixed(2);R.traj[e]=tr;if(e==='idle')R.parado=+(par/n).toFixed(2);if(pe<R.pe){R.pe=pe;R.peEm=e}if(e==='fin'&&!P.inimigo.fora)R.sobrou=1}
  for(const k of ['pe','tranco','fundo'])R[k]=+R[k].toFixed(3);out.push(R);s.scene.removeFromParent()}
 window.saida=out;document.title='ok';</script>
