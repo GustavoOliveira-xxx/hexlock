@@ -12,6 +12,8 @@ export const CH = { B: [6, 5.4, .74], H: [6, 5.2, .72], C: [3, 4.8, .64], N: [6,
 // sobreposição: quadril puxa, peito segue, cabeça e mãos chegam depois; o olhar chega antes
 const ATRASO = { B: 0, H: 0, C: .035, N: .06, L: .045, R: .045, l: 0, r: 0, c: .07, e: -.05, q: 0, P: .05, I: .045, g: .03 };
 export const ATRASO_GOLPE = .05;
+// índices de rotação de cada canal: voltas inteiras não são desfeitas ao fim de um ato
+const GIRO = c => c === 'C' ? [0, 3] : c === 'P' || c === 'I' ? [4, 7] : [3, 6];
 const e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V(), m1 = new T.Matrix4(), UP = V(0, 1, 0);
 const qe = (x, y, z, o = 'YXZ') => Qn().setFromEuler(e1.set(x, y, z, o));
 function frame(dir, nor, out) { const z = v3.copy(nor).addScaledVector(dir, -nor.dot(dir)); if (z.lengthSq() < 1e-8) z.set(dir.y, -dir.x, .01); z.normalize(); const x = v2.crossVectors(dir, z).normalize(); m1.makeBasis(x, dir, z); return out.setFromRotationMatrix(m1) }
@@ -64,14 +66,14 @@ export class Actor {
     for (const ch in this.tr) this.tr[ch] = this.compila(ch, this.tr[ch], D); return D;
   }
   // valores da partitura: mãos, olhos, dedos, poder e item são absolutos; corpo, quadril, peito, cabeça e pés somam à postura
-  abs(ch, k) { const o = this.def(ch); if (k) for (let i = 0; i < o.length; i++) { const v = k[i]; if (v === undefined || v === null) continue; if (ch === 'L' || ch === 'R') o[i] = this.atos ? (i < 3 && this.largura > .05 ? v + (i === 0 ? v * .1 : i === 1 ? -.05 : .06) : v) : i < 3 ? v : o[i] + v; else o[i] = /[eqcgPI]/.test(ch) ? v : o[i] + v } return o }
+  abs(ch, k) { const o = this.def(ch); if (k) for (let i = 0; i < o.length; i++) { const v = k[i]; if (v === undefined || v === null) continue; if (ch === 'L' || ch === 'R') o[i] = this.atos ? (i < 3 && this.largura > .05 ? v + (i === 0 ? v * .1 : i === 1 ? -.05 : .06) : v) : i < 3 ? v : o[i] + v; else o[i] = /[eqcgPI]/.test(ch) || (this.st.abs && /[HCN]/.test(ch)) ? v : o[i] + v } return o }
   compila(ch, k, D) {
-    const q = []; for (const x of k) { if (q.length && x.t <= q.at(-1).t + 1e-4) q[q.length - 1] = { ...x, t: q.at(-1).t }; else q.push(x) } if (q.at(-1).t < D - 1e-3) { const v = this.def(ch), u = q.at(-1).v; if (this.atos && /[BHNLRPI]/.test(ch)) for (let i = /[PI]/.test(ch) ? 4 : 3; i < (/[PI]/.test(ch) ? 7 : 6); i++) v[i] += TAU * Math.round((u[i] - v[i]) / TAU); q.push({ t: D, v }) } const n = q[0].v.length;
+    const q = []; for (const x of k) { if (q.length && x.t <= q.at(-1).t + 1e-4) q[q.length - 1] = { ...x, t: q.at(-1).t }; else q.push(x) } if (q.at(-1).t < D - 1e-3) { const v = this.def(ch), u = q.at(-1).v; if (this.atos && /[BHCNLRPI]/.test(ch)) for (let i = GIRO(ch)[0]; i < GIRO(ch)[1]; i++) v[i] += TAU * Math.round((u[i] - v[i]) / TAU); q.push({ t: D, v }) } const n = q[0].v.length;
     // tangentes monótonas: atravessa poses intermediárias sem parar e assenta suavemente nas extremas
     q.forEach((x, i) => { x.m = new Array(n).fill(0); if (!i || i === q.length - 1) return; const a = q[i - 1], b = q[i + 1], h0 = x.t - a.t, h1 = b.t - x.t; for (let j = 0; j < n; j++) { const s0 = (x.v[j] - a.v[j]) / h0, s1 = (b.v[j] - x.v[j]) / h1; if (s0 * s1 > 0) { const w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; x.m[j] = (w1 + w2) / (w1 / s0 + w2 / s1) } } });
     if (ch === 'L' || ch === 'R') { const s = this.arm[ch].a; for (const x of q) x.r = hypot(x.v[0] - s.x, x.v[1] - s.y, x.v[2] - s.z) } return q;
   }
-  unwind() { for (const c of ['B', 'L', 'R', 'P', 'I']) for (let i = c === 'P' || c === 'I' ? 4 : 3; i < (c === 'P' || c === 'I' ? 7 : 6); i++) { const d = this.st[c] ? this.st[c][i] || 0 : 0; this.x[c][i] -= TAU * Math.round((this.x[c][i] - d) / TAU) } }
+  unwind() { for (const c of ['B', 'H', 'C', 'N', 'L', 'R', 'P', 'I']) for (let i = GIRO(c)[0]; i < GIRO(c)[1]; i++) { const d = this.st[c] ? this.st[c][i] || 0 : 0; this.x[c][i] -= TAU * Math.round((this.x[c][i] - d) / TAU) } }
   get dur() { return this.clip.d / (this.clip.free ? 1 : this.speed) }
   amostra(ch, t) {
     const q = this.tr[ch]; let i = 0; while (i < q.length - 2 && q[i + 1].t <= t) i++; const a = q[i], b = q[i + 1]; if (!b) return a.v.slice(); const h = b.t - a.t, u = clamp((t - a.t) / h, 0, 1), n = a.v.length, o = new Array(n);
@@ -97,7 +99,7 @@ export class Actor {
     if (f) { tg.B[1] += sin(tt * 1.6) * .055; tg.B[0] += sin(tt * .8) * .025; tg.B[3] += sin(tt * 1.1) * .03; tg.B[5] += sin(tt * .8 + .6) * .04 }
     if (this.clip.f) this.clip.f(this.t, tg, this, tt);
     // mecânica do corpo: braço alto ergue o ombro, braço à frente gira o tronco, golpe para baixo dobra a coluna
-    if (this.atos) { const l = tg.L, r = tg.R, L0 = st.L, R0 = st.R, ly = l[1] - L0[1], ry = r[1] - R0[1], lz = l[2] - L0[2], rz = r[2] - R0[2], lx = l[0] - L0[0], rx = r[0] - R0[0]; tg.C[2] += clamp((ly - ry) * .13, -.16, .16); tg.C[1] += clamp((rz - lz) * .22, -.2, .2); tg.C[0] += clamp(-(ly + ry) * .07, -.12, .12); tg.H[0] += clamp(-(lx + rx) * .05, -.05, .05); tg.N[5] -= tg.C[2] * .25; tg.H[4] += tg.C[1] * .18; const vy = this.v.B[1]; tg.q[0] += clamp(vy * .05, -.12, .14) }
+    if (this.atos) { const l = tg.L, r = tg.R, L0 = st.L, R0 = st.R, ly = l[1] - L0[1], ry = r[1] - R0[1], lz = l[2] - L0[2], rz = r[2] - R0[2], lx = l[0] - L0[0], rx = r[0] - R0[0]; tg.C[2] += clamp((ly - ry) * .13, -.16, .16); tg.C[1] += clamp((rz - lz) * .22, -.2, .2); tg.C[0] += clamp(-(ly + ry) * .07, -.12, .12); tg.H[0] += clamp(-(lx + rx) * .05, -.05, .05); tg.N[5] -= tg.C[2] * .25; tg.H[4] += sin(tg.C[1]) * .18; const vy = this.v.B[1]; tg.q[0] += clamp(vy * .05, -.12, .14) }
     const fl = this.fluid; for (const c in CH) { const [n, fr, z] = CH[c], x = this.x[c], v = this.v[c], w = TAU * fr * .62 / sqrt(c === 'I' ? 1 : W), zz = clamp(z / (c === 'I' ? 1 : fl), .3, 1.2); for (let i = 0; i < n; i++) { v[i] += (w * w * (tg[c][i] - x[i]) - 2 * zz * w * v[i]) * h; x[i] += v[i] * h } }
     this.passos(h); this.maos(h);
     this.blinkT -= h; if (this.blinkT < 0) { this.blink = 1; this.blinkT = 1.6 + 3.2 * abs(sin(this.time * 7.3 + this.seed)) } this.blink = max(0, this.blink - h * 6.5)

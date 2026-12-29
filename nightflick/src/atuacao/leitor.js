@@ -3,7 +3,7 @@
 const TAM = { B: 6, H: 6, C: 3, N: 6, L: 6, R: 6, l: 4, r: 4, c: 2, e: 2, q: 2, P: 8, I: 8, g: 1 };
 const suave = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / .25)), v = Math.min(1, Math.max(0, (b - t) / .25)); return u * u * (3 - 2 * u) * v * v * (3 - 2 * v) };
 const nums = (x, ctx) => { const v = x.split(',').map(q => q === '' ? null : Number(q)); if (v.some(q => q !== null && isNaN(q))) throw Error('número em ' + x + ' (' + ctx + ')'); return v };
-export function lerPose(s) { const o = {}; for (const x of s.trim().split(/\s+/)) { if (x.includes('=')) { const [k, v] = x.split('='); o[k] = k === 'amb' ? v.split(':').map((q, i) => i === 2 ? +q : q) : k === 'ph' ? +v : v; continue } const ch = x[0]; if (!TAM[ch]) throw Error('canal ' + x); o[ch] = nums(x.slice(1), s) } return o }
+export function lerPose(s) { const o = {}; for (const x of s.trim().split(/\s+/)) { if (x.includes('=')) { const [k, v] = x.split('='); o[k] = k === 'amb' ? v.split(':').map((q, i) => i === 2 ? +q : q) : k === 'ph' || k === 'abs' ? +v : v; continue } const ch = x[0]; if (!TAM[ch]) throw Error('canal ' + x); o[ch] = nums(x.slice(1), s) } return o }
 export function lerAto(s) {
   const p = s.split('|'), cab = p.shift().trim().split(/\s+/), d = +cab[0], c = { d, k: [], osc: [], fx: [] }; if (!(d > 0)) throw Error('duração: ' + s);
   for (const h of cab.slice(1)) { if (h[0] === 'h') c.hit = +h.slice(1); else if (h[0] === ':') c.tipo = h.slice(1); else if (h[0] === '!') c.som = h.slice(1).replace(/_/g, ' ') + '!'; else if (h[0] === 'v') c.live = +h.slice(1); else if (h === 'mole') c.mole = true; else if (h === 'toca') c.toca = true; else throw Error('cabeçalho ' + h) }
