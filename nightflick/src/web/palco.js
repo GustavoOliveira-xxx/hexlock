@@ -18,7 +18,7 @@ export class Palco {
     this.h.clear(); this.s = s; this.h.add(s.scene); this.em = em; this.a = new Actor(s); this.forma = this.a.st.forma || s.info.shape || 'star'; for (let i = 0; i < 60; i++) this.a.update(DT); const b = new T.Box3(); this.h.position.set(0, 0, 0); this.h.rotation.set(0, 0, 0); s.scene.updateMatrixWorld(true); s.scene.traverse(o => { if (o.isSkinnedMesh) { o.computeBoundingBox(); b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); this.alt = max(2.3, b.max.y); this.larg = max(1.35, min(2, max(-b.min.x, b.max.x))); this.cores(em[0]); this.tocar('idle');
   }
   // traz os adereços da finalização desta skin
-  async preparar() { const id = this.a.info.id; const p = await carregarFinal(id); if (this.a.info.id === id) this.props = p; return p; }
+  async preparar() { const id = this.a.info.id; if (this.propsId !== id) this.props = null; const p = await carregarFinal(id); if (this.a.info.id === id) { this.props = p; this.propsId = id; } return p; }
   // duração total do estado, já somando deslocamento ou reação do vilão
   get dur() { const a = this.a, d = a.dur; if (this.estado === 'brake') return .62 + a_dur(a, 'brake') + .35; if (this.estado === 'fin') return max(d, this.golpe + FINAIS[a.info.id].d + .35); return d; }
   tocar(estado) {

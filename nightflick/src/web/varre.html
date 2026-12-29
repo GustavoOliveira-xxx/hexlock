@@ -1,8 +1,8 @@
 <!doctype html><meta charset=utf8><script type=module>
 // Varredura: os 7 estados de cada skin em passo fixo de 60 qps. Mede erros numéricos, pés no chão, fluidez (trancos de um quadro e tempo parado), item dentro do corpo e guarda as trajetórias para comparar as skins.
-import {T,loadSkin} from './look.js';import {Palco} from './palco.js';import {Inimigo} from './inimigo.js';import {medir,dentro} from './motion.js';
-const q=new URLSearchParams(location.search),out=[];const P=new Palco();P.inimigo=new Inimigo(await loadSkin('../../dist/extras/sombra.glb'));P.cena.add(P.inimigo.g);
-for(const i of q.get('ids').split(',').map(Number)){const s=await loadSkin('../../dist/glb/'+String(i).padStart(2,'0')+'.glb');P.vestir(s,s.info.em);const b=s.bones,R={id:i,nan:0,est:{},pe:0,tranco:0,fundo:0,traj:{}};const v=new T.Vector3(),w=new T.Vector3(),o=new T.Vector3(),M=medir(s),cor=b.root,inv=new T.Matrix4();
+import {T,loadSkin} from './look.js';import {Palco} from './palco.js';import {Inimigo} from './inimigo.js';import {medir,dentro} from './motion.js';import {carregarFinal} from './final.js';
+const q=new URLSearchParams(location.search),out=[];const P=new Palco();P.inimigo=new Inimigo(await loadSkin('../../dist/inimigos/sombra.glb'),.62,'sombra');P.cena.add(P.inimigo.g);
+for(const i of q.get('ids').split(',').map(Number)){const s=await loadSkin('../../dist/glb/'+String(i).padStart(2,'0')+'.glb');P.vestir(s,s.info.em);P.props=await carregarFinal(i,'../../dist/finais/');P.propsId=i;const b=s.bones,R={id:i,nan:0,est:{},pe:0,tranco:0,fundo:0,traj:{}};const v=new T.Vector3(),w=new T.Vector3(),o=new T.Vector3(),M=medir(s),cor=b.root,inv=new T.Matrix4();
  const y0={};P.cena.updateMatrixWorld(true);if(b.footL)for(const S of ['L','R'])y0[S]=P.a.R['foot'+S].p.y;const pts=['handL','handR','head','item','chest'].filter(n=>b[n]);
  for(const e of ['idle','enter','power','prank','win','brake','fin']){P.tocar(e);const D=P.dur,n=Math.round(D*60),tr=[];let pe=0,par=0,ante=null,ant2=null;const am=new Set(Array.from({length:24},(_,k)=>Math.round((k+.5)/24*n)));
   for(let k=0;k<n;k++){P.passo(1/60);P.cena.updateMatrixWorld(true);if(k%6===0)for(const c in b){const x=b[c].matrixWorld?.elements;if(x&&!(isFinite(x[0])&&isFinite(x[13])&&isFinite(x[5])))R.nan++}
