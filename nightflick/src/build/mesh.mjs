@@ -3,11 +3,11 @@ await MS.ready;
 const {ceil,max,min,abs,hypot}=Math;
 // Surface nets em banda estreita + projeção de Newton + simplificação guiada por normais
 export function meshSDF(f,o={}){
- const h=o.h||.014,b=f.b,m=h*2.2,N=[0,1,2].map(i=>max(3,ceil((b[i+3]-b[i]+2*m)/h))),O=[b[0]-m,b[1]-m,b[2]-m];
+ const h=f.h||o.h||.014,b=f.b,m=h*2.2,N=f.N?f.N.map(n=>n-1):[0,1,2].map(i=>max(3,ceil((b[i+3]-b[i]+2*m)/h))),O=f.org||[b[0]-m,b[1]-m,b[2]-m];
  const [nx,ny,nz]=N,sx=nx+1,sy=ny+1,sz=nz+1;if(sx*sy*sz>4e7)throw Error('grade enorme '+N);
  const V=new Float32Array(sx*sy*sz).fill(1e3),K=8,R=K*h*.87*1.5+h;const act=[];
  for(let k=0;k<nz;k+=K)for(let j=0;j<ny;j+=K)for(let i=0;i<nx;i+=K){
-  const d=f(O[0]+(i+K/2)*h,O[1]+(j+K/2)*h,O[2]+(k+K/2)*h);if(abs(d)>R)continue;act.push([i,j,k]);
+  const d=f(O[0]+(i+K/2)*h,O[1]+(j+K/2)*h,O[2]+(k+K/2)*h);if(abs(d)>R&&!(f.grade&&d<0))continue;act.push([i,j,k]);
   for(let c=k;c<=min(k+K,nz);c++)for(let q=j;q<=min(j+K,ny);q++)for(let a=i;a<=min(i+K,nx);a++){const id=a+sx*(q+sy*c);if(V[id]===1e3)V[id]=f(O[0]+a*h,O[1]+q*h,O[2]+c*h)}}
  const id=new Map(),P=[],I=[];const ce=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
  const g=(i,j,k)=>V[i+sx*(j+sy*k)];
@@ -24,7 +24,7 @@ export function meshSDF(f,o={}){
   if((v<0)!==(g(i,j,k+1)<0)&&g(i,j,k+1)!==1e3)quad(id.get(q-1-sx),id.get(q-sx),id.get(q),id.get(q-1),v<0)}
  const nv=P.length/3,Q=new Float32Array(P),Nn=new Float32Array(P.length),e=h*.35;if(!nv)return {pos:Q,nor:Nn,idx:new Uint32Array(0)};
  for(let i=0;i<nv;i++){let x=Q[i*3],y=Q[i*3+1],z=Q[i*3+2],a=0,b=1,c=0;
-  for(let t=0;t<3;t++){a=f(x+e,y,z)-f(x-e,y,z);b=f(x,y+e,z)-f(x,y-e,z);c=f(x,y,z+e)-f(x,y,z-e);const l=hypot(a,b,c)||1;a/=l;b/=l;c/=l;if(t<2){const d=f(x,y,z)/max(l/(2*e),.35),w=max(-h*.6,min(h*.6,d));x-=a*w;y-=b*w;z-=c*w}}
+  for(let t=f.grade?1:0;t<3;t++){a=f(x+e,y,z)-f(x-e,y,z);b=f(x,y+e,z)-f(x,y-e,z);c=f(x,y,z+e)-f(x,y,z-e);const l=hypot(a,b,c)||1;a/=l;b/=l;c/=l;if(t<2){const d=f(x,y,z)/max(l/(2*e),.35),w=max(-h*.6,min(h*.6,d));x-=a*w;y-=b*w;z-=c*w}}
   Q[i*3]=x;Q[i*3+1]=y;Q[i*3+2]=z;Nn[i*3]=a;Nn[i*3+1]=b;Nn[i*3+2]=c}
  let M={pos:Q,nor:Nn,idx:new Uint32Array(I)};M=simp(M,o.err??.0022,o.max,o.nw??.35);return o.flat?flat(M):M}
 export function simp(M,err,mx,nw=.35){if(!M.idx.length)return M;

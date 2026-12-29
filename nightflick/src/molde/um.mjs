@@ -1,0 +1,1 @@
+import {Molde} from './monta.mjs';import S from './skins.mjs';const i=+process.argv[2];const k=new Molde(i,'x');k.cfg=S[i]?.cfg||{};console.time('monta');k.monta();console.timeEnd('monta');console.time('build');k.build(1);console.timeEnd('build')
