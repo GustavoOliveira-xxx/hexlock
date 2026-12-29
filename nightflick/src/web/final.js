@@ -38,6 +38,11 @@ export class Final {
   // corta em n fatias; f(i, u) devolve o deslocamento de cada uma
   fatias(n, ang, f, o = {}) { const P = this.e.corpo.fatiar(n, ang, o.miolo); P.forEach((p, i) => { zeraPeca(p.u); p.u.uCorte.value.set(p.nx, p.ny, p.z0, p.z1); if (o.U) this.U(o.U, p.u); const q = f(i, n) || {}; monta({ ...q, m: 0 }, 0, M5); const c = M6.makeTranslation(...p.c.clone().applyMatrix4(this.base).toArray()); p.u.uPeca.value.copy(this.inv).multiply(c).multiply(M5).multiply(c.clone().invert()).multiply(this.base); if (q.some) p.u.uSome.value = q.some; }); }
   cacos(t0, n = 60, o = {}) { if (this.t < t0) return; this.e.corpo.quebrar(n, this.id + 3); const u = this.e.corpo.u, r = this.e.corpo.H / ALT; u.uTc.value = max(1e-4, (this.t - t0) * (o.vel ?? 1)); u.uVel.value = (o.v ?? 1.3) * r; u.uGrav.value = (o.g ?? 5) * r; const p = this.modelo(V(...(o.de || [0, .6, -.2]))); u.uOrig.value.copy(p); }
+  // posição vista da plateia: x para a direita, z para a câmera
+  W(x = 0, y = 0, z = 0, o) { const a = this.fy, C = cos(a), S = sin(a); return { x: x * C + z * S, y, z: -x * S + z * C, ...o, ry: a + (o?.ry || 0) }; }
+  P(x = 0, y = 0, z = 0) { const a = this.fy, C = cos(a), S = sin(a); return [x * C + z * S, y, -x * S + z * C]; }
+  // corpo no referencial da plateia
+  B(x, y, z, o = {}) { this.C({ ...this.W(x, y, z), ...o, ry: this.vf * (o.v ?? 1) + (o.ry || 0) }); }
   // ---------- adereços
   O(n, o = {}) { const b = this.ossos?.[n]; if (!b) { if (!this.faltou) { this.faltou = 1; console.error('adereço ausente', this.id, n); } return; } b.position.set(o.x || 0, o.y || 0, o.z || 0); b.quaternion.setFromEuler(E.set(o.rx || 0, o.ry || 0, o.rz || 0, o.ord || 'YXZ')); const s = max(1e-4, o.s ?? 1); b.scale.set(s * (o.sx ?? 1), s * (o.sy ?? 1), s * (o.sz ?? 1)); }
   // fita ou corda viva: f(u) devolve ponto; tipo corda | fita | filme | luz
