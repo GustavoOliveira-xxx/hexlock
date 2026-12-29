@@ -5,8 +5,10 @@ const {min,max,abs,sqrt,hypot,floor,ceil,round,sign}=Math;
 let src=fs.readFileSync(new URL('./projeto-original.js',import.meta.url),'utf8');
 src=src.replace('function tube(m,path,r,n=7){','function tube(m,path,r,n=7){let a=pieces.length;tube0(m,path,r,n);for(let i=a;i<pieces.length;i++){pieces[i].tb=Array.isArray(r)?r.slice():path.map(()=>r);pieces[i].path=path.map(p=>tr(p))}}\nfunction tube0(m,path,r,n=7){')
  .replace('function gem(m,p,r,z=.6){','function gem(m,p,r,z=.6){let a=pieces.length;gem0(m,p,r,z);for(let i=a;i<pieces.length;i++)pieces[i].gem=1}\nfunction gem0(m,p,r,z=.6){')
+ .replace('if(k===6){\nplate(',()=>fs.readFileSync(new URL('./rostos.js',import.meta.url),'utf8')+'\nif(k===6){\nplate(')
  .replace('function pack(){','function pack(){globalThis.__PECAS=pieces.map(p=>({...p}));');
-export const O=new Function(src+';return {character,book,palettes,palette,flying,extra,isFive,gauntlet,talon,casting,loadout,papel:()=>({aqua,deep,light,gold,fire,sun,coat,liner})}')();
+if(!src.includes('palp='))throw Error('rostos não entraram');
+export const O=new Function(src+';return {character,book,palettes,palette,flying,extra,isFive,gauntlet,talon,casting,loadout,dressed,gloveColors,papel:()=>({aqua,deep,light,gold,fire,sun,coat,liner})}')();
 export const ESC=.4,ALTO=[0,.886,.04];
 const cabeca=/^(head|eye|brow|mouth|hat|plume|dial|pupil|tendril|fringe|orbitFace|snout|signal|meter|moon)/;
 export function pecas(k){O.character(k);const P=globalThis.__PECAS;O.palette(k);const papel=O.papel();

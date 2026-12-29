@@ -36,7 +36,7 @@ const GLSL_NOISE = `
 float nh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(nh(i),nh(i+vec3(1,0,0)),f.x),mix(nh(i+vec3(0,1,0)),nh(i+vec3(1,1,0)),f.x),f.y),mix(mix(nh(i+vec3(0,0,1)),nh(i+vec3(1,0,1)),f.x),mix(nh(i+vec3(0,1,1)),nh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float det(int k,vec3 p){
- if(k==1)return .5*sin((p.x+p.z*.6)*330.)*sin((p.y+p.z*.2)*330.)+.4*nz(p*55.);
+ if(k==1)return .16*sin((p.x+p.z*.6)*420.)*sin((p.y+p.z*.2)*420.)+.42*nz(p*48.);
  if(k==2)return .9*nz(p*75.)+.5*nz(p*150.);
  if(k==3)return .16*nz(p*vec3(18.,260.,18.));
  if(k==4)return 2.2*nz(p*17.)+1.4*nz(p*44.)+.5*nz(p*110.);
@@ -56,7 +56,7 @@ export function dress(mesh) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;uniform vec3 uRim;uniform float uRimK,uDet;' + GLSL_NOISE)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       int dk=int(texture2D(metalnessMap,vMetalnessMapUv).r*255./16.+.5);
-      if(dk>0&&uDet>0.){vec3 px=dFdx(vRest),py=dFdy(vRest);float fw=length(px)+length(py);float am=uDet*(dk==4||dk==5||dk==6||dk==8?smoothstep(.03,.004,fw):smoothstep(.009,.0015,fw));
+      if(dk>0&&uDet>0.){vec3 px=dFdx(vRest),py=dFdy(vRest);float fw=length(px)+length(py);float am=uDet*(dk==4||dk==5||dk==6||dk==8?smoothstep(.03,.004,fw):dk==1?smoothstep(.0052,.0012,fw):smoothstep(.009,.0015,fw));
        if(am>.01){float h0=det(dk,vRest),hx=det(dk,vRest+px)-h0,hy=det(dk,vRest+py)-h0;float sc=(dk==4?.0065:dk==5?.004:dk==6?.0055:dk==8?.006:.0021)*am;
         vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),R1=cross(sy,normal),R2=cross(normal,sx);float dt=dot(sx,R1);vec3 g=sign(dt)*(hx*sc*R1+hy*sc*R2);normal=normalize(abs(dt)*normal-g);
         if(dk>=4&&dk!=7)diffuseColor.rgb*=mix(1.,.74+.2*h0/(dk==4?2.:1.1),am*.8);}}`)
