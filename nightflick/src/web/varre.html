@@ -1,14 +1,16 @@
 <!doctype html><meta charset=utf8><script type=module>
-// Varredura: 7 estados de cada skin em passo fixo. Mede erros numéricos, pés no chão, distância do poder e pega do item.
-import {T,loadSkin} from './look.js';import {Palco} from './palco.js';import {Inimigo} from './inimigo.js';
-const q=new URLSearchParams(location.search),de=+q.get('de'),ate=+q.get('ate'),out=[];const P=new Palco();P.inimigo=new Inimigo(await loadSkin('../../dist/extras/sombra.glb'));P.cena.add(P.inimigo.g);
-for(let i=de;i<=ate;i++){const s=await loadSkin('../../dist/glb/'+String(i).padStart(2,'0')+'.glb');P.vestir(s,s.info.em);const b=s.bones,R={id:i,nan:0,est:{},pe:0,pega:0};const v=new T.Vector3(),w=new T.Vector3();
- const g0=b.item?b.hand_||(()=>{const S=s.info.itemSide||'L';return b.item.getWorldPosition(new T.Vector3()).distanceTo(b['hand'+S].getWorldPosition(new T.Vector3()))})():0;
- const y0={};P.cena.updateMatrixWorld(true);if(b.footL)for(const S of ['L','R'])y0[S]=P.a.R['foot'+S].p.y;
- for(const e of ['idle','enter','power','prank','win','brake','fin']){P.tocar(e);const D=P.dur,n=Math.round(D*60);let dp=9,pe=0;for(let k=0;k<n;k++){P.passo(1/60,k%4===3);if(k%4!==3)continue;P.cena.updateMatrixWorld(true);for(const o in b){const x=b[o].matrixWorld?.elements;if(x&&!(isFinite(x[0])&&isFinite(x[13])&&isFinite(x[5]))){R.nan++}}
-   if(b.footL&&e!=='win')for(const S of ['L','R']){b['foot'+S].getWorldPosition(v);pe=Math.min(pe,v.y-y0[S])}
-   if(e==='idle'){b.power.getWorldPosition(v);b.handR.getWorldPosition(w);dp=Math.min(dp,v.distanceTo(w))}
-   if(b.item){const S=s.info.itemSide||'L';R.pega=Math.max(R.pega,Math.abs(b.item.getWorldPosition(v).distanceTo(b['hand'+S].getWorldPosition(w))/P.h.scale.x-g0))}}
-  R.est[e]=+D.toFixed(2);if(pe<R.pe){R.pe=pe;R.peEm=e+':'+P.a.names()[e]};if(e==='idle')R.dp=+dp.toFixed(2);if(e==='fin'&&!P.inimigo.fora)R.sobrou=1}
- R.pe=+R.pe.toFixed(3);R.pega=+R.pega.toFixed(3);out.push(R);s.scene.removeFromParent()}
+// Varredura: os 7 estados de cada skin em passo fixo de 60 qps. Mede erros numéricos, pés no chão, fluidez (trancos de um quadro e tempo parado), item dentro do corpo e guarda as trajetórias para comparar as skins.
+import {T,loadSkin} from './look.js';import {Palco} from './palco.js';import {Inimigo} from './inimigo.js';import {medir,dentro} from './motion.js';
+const q=new URLSearchParams(location.search),out=[];const P=new Palco();P.inimigo=new Inimigo(await loadSkin('../../dist/extras/sombra.glb'));P.cena.add(P.inimigo.g);
+for(const i of q.get('ids').split(',').map(Number)){const s=await loadSkin('../../dist/glb/'+String(i).padStart(2,'0')+'.glb');P.vestir(s,s.info.em);const b=s.bones,R={id:i,nan:0,est:{},pe:0,tranco:0,fundo:0,traj:{}};const v=new T.Vector3(),w=new T.Vector3(),o=new T.Vector3(),M=medir(s),cor=b.root,inv=new T.Matrix4();
+ const y0={};P.cena.updateMatrixWorld(true);if(b.footL)for(const S of ['L','R'])y0[S]=P.a.R['foot'+S].p.y;const pts=['handL','handR','head','item','chest'].filter(n=>b[n]);
+ for(const e of ['idle','enter','power','prank','win','brake','fin']){P.tocar(e);const D=P.dur,n=Math.round(D*60),tr=[];let pe=0,par=0,ante=null,ant2=null;const am=new Set(Array.from({length:24},(_,k)=>Math.round((k+.5)/24*n)));
+  for(let k=0;k<n;k++){P.passo(1/60);P.cena.updateMatrixWorld(true);if(k%6===0)for(const c in b){const x=b[c].matrixWorld?.elements;if(x&&!(isFinite(x[0])&&isFinite(x[13])&&isFinite(x[5])))R.nan++}
+   inv.copy(P.a.R.root?b.root.parent.matrixWorld:b.root.matrixWorld).invert();const at={};for(const c of pts)at[c]=b[c].getWorldPosition(new T.Vector3()).applyMatrix4(inv);
+   if(ante&&ant2&&k>2){let vm=0;for(const c of pts){if(c==='item'&&!(P.a.pega>.9))continue;const ac=v.copy(at[c]).add(ant2[c]).addScaledVector(ante[c],-2).length();if(ac>R.tranco){R.tranco=ac;R.trEm=e+' '+(k/60).toFixed(2)+' '+c}if(c!=='item')vm=Math.max(vm,w.copy(at[c]).distanceTo(ante[c]))}if(vm<.0012)par++}
+   ant2=ante;ante=at;if(am.has(k))tr.push(...['handL','handR','head','chest'].flatMap(c=>at[c]?at[c].toArray().map(x=>+x.toFixed(3)):[0,0,0]));
+   if(b.footL&&e!=='win'&&k%3===0)for(const S of ['L','R']){b['foot'+S].getWorldPosition(v);pe=Math.min(pe,v.y-y0[S])}
+   if(b.item&&P.a.pega>.95&&!P.a.clip.toca&&k%3===0){const im=b.item.matrixWorld;for(const [bn,F] of [['head',M.cabeca],['hips',M.tronco]]){if(!F)continue;const ib=b[bn].matrixWorld.clone().invert();let f=0;for(const p of M.item){v.copy(p).applyMatrix4(im).applyMatrix4(ib);f=Math.max(f,dentro(F,v,0,o))}if(f>R.fundo){R.fundo=f;R.fuEm=e+' '+(k/60).toFixed(2)+' '+bn}}}}
+  R.est[e]=+D.toFixed(2);R.traj[e]=tr;if(e==='idle')R.parado=+(par/n).toFixed(2);if(pe<R.pe){R.pe=pe;R.peEm=e}if(e==='fin'&&!P.inimigo.fora)R.sobrou=1}
+ for(const k of ['pe','tranco','fundo'])R[k]=+R[k].toFixed(3);out.push(R);s.scene.removeFromParent()}
 window.saida=out;document.title='ok';</script>

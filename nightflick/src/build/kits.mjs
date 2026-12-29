@@ -2,6 +2,7 @@ import * as T from 'three';import * as Q from './sdf.mjs';import {meshSDF,sheet,
 const {S,E,B,Cap,Cyl,Tor,U,SU,D,SD,I,SI,at,rot,rx,ry,rz,sc,sc3,mir,flipX,off,shell,groove,dis,radial,Tube,Loft,Ext,Puff,Rev,Dec,Skin3,reg,surf,clamp,lerp,ss,spl,mk,Pl,poly,cpoly,circ,star,ngon,stroke,u2,d2,i2,o2,t2,m2,noise,hash,BIG}=Q;const {PI,sin,cos,hypot,max,min,abs,sqrt,atan2,exp}=Math;
 export const mx=(x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),Array.isArray(s)?new T.Vector3(...s):new T.Vector3(s,s,s));
 export const put=(g,x=0,y=0,z=0,a=0,b=0,c=0,s=1)=>typeof g==='function'?at(rot(g,a,b,c),x,y,z):xf(Array.isArray(g)?join(g.flat()):g,mx(x,y,z,a,b,c,s));
+const rng=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 // ---------- formas 2D recorrentes
 export const lens=(w,h,p=1)=>{const o=[];for(let i=0;i<=16;i++){const t=i/8-1;o.push([t*w,h*(1-abs(t)**(2*p))])}for(let i=15;i>0;i--){const t=i/8-1;o.push([t*w,-h*(1-abs(t)**(2*p))])}return poly(o)};
 export const angry=(w=.13,h=.075,s=.5)=>cpoly([[-w,-h*.1],[-w*.55,h*.62*s],[w*.4,h*1.05],[w,h*1.25],[w*.92,h*.1],[w*.3,-h*.85],[-w*.5,-h*.72]],5); // mais alto por fora
@@ -57,6 +58,20 @@ export const turned=(p,n=2)=>Loft(p.map(q=>[q[0],q[1],q[1]]),n,.012);
 export {star,ngon,Loft,Tube,lerp,surf,circ,poly,cpoly,stroke,u2,d2,i2,o2,t2,m2};
 // ---------- olhos completos
 export function eyes(k,o={}){const x=o.x??.18,y=o.y??.03,r=o.r??.1,on=o.on,t=o.t??.012;const P={x,y,on,one:o.one};if(o.white!==0)k.eye(o.shape||circ(r,0,0,o.sx??.9),o.wm||M.cer(o.white||'#fff8ea'),{...P,t});const ir=o.ir??.62;if(o.iris)k.eye(o.shape?i2(o.shape,circ(r*ir,(o.dx??0),(o.dy??0))):circ(r*ir,(o.dx??0),(o.dy??0)),o.im||M.glow(o.iris,.8),{...P,t:t+.007});k.eye(o.pupil2||(o.slit?lens(r*.17,r*.52,.8):circ(r*(o.pr??.36),(o.dx??0),(o.dy??0))),M.cer(o.pup||'#14101c'),{...P,t:t+.013});if(o.glint!==0)k.eye(circ(r*.15,(o.dx??0)-r*.18,(o.dy??0)+r*.22),M.glow('#ffffff',1),{...P,t:t+.018})}
+// olho de herói de HQ: globo grande cortado por pálpebra, traço de nanquim em cima, íris com anel, brilho duplo
+// lid=[altura no canto interno, altura no canto externo] em frações da altura do olho
+export function olhoHQ(k,o={}){const x=o.x??.165,y=o.y??.05,w=o.w??.1,h=o.h??.105,[li,le]=o.lid||[.35,.75],on=o.on,B={x,y,on,one:o.one,a:o.a??0,t:.012},pt=o.t??0,ink=o.ink||M.matte('#1b1220'),dx=o.dx??-.012,dy=o.dy??-.004,r=o.r??h*.62;
+ const n=o.n??2.5,g=[];for(let i=0;i<40;i++){const a=i/40*2*PI,c=cos(a),s=sin(a);g.push([w*Math.sign(c)*abs(c)**(2/n),h*(s<0?(o.baixo??.86):1)*Math.sign(s)*abs(s)**(2/n)])}const ov=poly(g),cv=o.cv??.18,L=u=>h*(lerp(li,le,(u+1)/2)+cv*(1-u*u));
+ const pl=rng(9,i=>{const u=i/4-1;return [u*w*1.25,L(u*1.0)]}),ab=i2(ov,poly([...pl,[w*1.3,-h*1.4],[-w*1.3,-h*1.4]])),P=t=>({...B,t:t+pt});
+ k.eye(o2(ab,o.fio??.009),ink,P(.012));k.eye(ab,o.wm||M.cer(o.white||'#fffaf0'),P(.02));
+ if(o.iris!==0){k.eye(i2(circ(r,dx,dy),ab),o.anel||M.cer(o.escuro||'#2a1a3a'),P(.027));k.eye(i2(circ(r*.8,dx,dy),ab),o.im||M.glow(o.iris||'#6fd0ff',.55),P(.032));k.eye(i2(o.pup2?t2(o.pup2,dx,dy):circ(r*.42,dx,dy),ab),M.cer(o.pup||'#120c18'),P(.038));k.eye(i2(u2(circ(r*.27,dx-r*.32,dy+r*.36),circ(r*.12,dx+r*.36,dy-r*.34)),ab),M.glow('#ffffff',.9),P(.044))}
+ if(o.palp)k.eye(i2(o2(ov,.012),poly([...pl.map(([a,b])=>[a,b+.004]),[w*1.3,h*1.5],[-w*1.3,h*1.5]])),o.palp,P(.032));
+ const q=o.traco??.0145;k.eye(stroke(rng(7,i=>{const u=-1+i/6*(o.gato?1.8:1.96);return [u*w*1.03,min(L(u),h*(1-min(1,abs(u))**n)**(1/n)+.008)]}).concat(o.gato?[[w*1.03+o.gato*.75,min(h*le,h*.72)+o.gato*.55]]:[]),u=>q*(.45+.75*sin(PI*min(1,u*.75+.12)))*(o.gato&&u>.8?(1-u)*4+.2:1),3),ink,P(.047));
+ if(o.cil)k.eye(u2(rng(o.cil,i=>{const u=.35+.65*i/max(1,o.cil-1),a=w*u,b=min(L(u),h);return stroke([[a,b],[a+.03+.02*u,b+.045-.012*i]],v=>.0085*(1.2-v),2)})),ink,P(.045))}
+// sobrancelha em osso próprio: sobe e desce com a expressão
+export function sobr(k,m,p,o={}){for(const s of o.so?[o.so]:['L','R']){const g=s==='L'?1:-1,q=(o.alt&&s==='R'?o.alt:p).map(a=>[a[0]*g,...a.slice(1)]),c=q[q.length>>1],J=k.J.head,b='brow'+s;if(!k.J[b])k.bone(b,[J[0]+c[0],J[1]+c[1],J[2]+c[2]],'head');k.add(Tube(q,4),m,b,{frame:'head',h:.0095,err:.0012,...o.o})}}
+// nariz de HQ: ponte fina, ponta curta em cunha
+export const nariz=(w=.05,z=.36,o={})=>SU(o.k??.03,Tube([[0,o.y0??.07,z-.05,.022],[0,-.01,z-.005,w*.55],[0,o.y??-.055,z+(o.p??.035),w*.72]],3),mir(E(w*.5,w*.42,w*.55,w*.62,(o.y??-.055)-.012,z)));
 export function brow(k,m,p,o={}){k.H(mir(Tube(p,4)),m,{h:.01,...o})}
 export function head(k,f,m,o){k.hd=f;k.H(f,m,{h:.0125,...o});return f}
 // escava uma forma 2D na superfície frontal
