@@ -1,0 +1,2 @@
+// Prova as 30 fases: resolve, repete a solução e confere o mínimo de jogadas
+import {FASES,inicio,mover,resolver} from '../web/regras.js';let ok=0;for(const F of FASES){const h=resolver(F,inicio(F),200000);let s=inicio(F);for(const d of h||[])s=mover(F,s,d);const b=h&&h.length===F.min&&s.fim==='venceu';ok+=b;if(!b)console.log('FALHA',F.nome,h?.length,F.min)}console.log('fases ok',ok,'de',FASES.length)

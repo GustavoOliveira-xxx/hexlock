@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+// revisão: ?ids=0,1,2  cam=vista|jogo  w h col  skin  t=segundos de demonstração
+import {T,studio,loadSkin} from './look.js';import {Jogo} from './jogo.js';import {LUGAR} from './cenario.js';
+const q=new URLSearchParams(location.search),ids=q.get('ids').split(',').map(Number),W=+(q.get('w')||620),H=+(q.get('h')||480),col=+(q.get('col')||2),R=Math.ceil(ids.length/col),nt=q.get('t')?q.get('t').split(',').map(Number):[.9];
+const r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(+(q.get('dpr')||1));r.setSize(W,H);r.setClearColor(0,0);const env=studio(r),D=r.getPixelRatio();
+const o=document.createElement('canvas'),n=ids.length*nt.length,C2=nt.length>1?nt.length:col;o.width=C2*W*D;o.height=Math.ceil(n/C2)*H*D;const g=o.getContext('2d');let k=0;
+const jogo=new Jogo('../../dist/');jogo.cena.environment=env;const dd=await(await fetch('../../dist/site/dados.json')).json();const sk=+(q.get('skin')||0);await jogo.vestir(await loadSkin('../../dist/glb/'+String(sk).padStart(2,'0')+'.glb'),dd[sk].em);jogo.vistaLivre=q.get('cam')!=='jogo';jogo.demo=nt.length>1||nt[0]>1;if(q.get('yaw'))jogo.q.yaw=+q.get('yaw');jogo.solto=1;
+for(const f of ids){const F=f>=100?f-100:f*3;await jogo.abrir(F);let t=0;for(const a of nt){while(t<a){jogo.passo(1/30);jogo.camera(1/30,W,H,[0,0,0,0],jogo.vistaLivre);t+=1/30}jogo.camera(1/30,W,H,[0,0,0,0],nt.length<2);r.render(jogo.cena,jogo.cam);const L=jogo.L,x=(k%C2)*W*D,y=Math.floor(k/C2)*H*D,s=g.createLinearGradient(0,y,0,y+H*D);L.ceu.forEach((u,i)=>s.addColorStop(i/(L.ceu.length-1),u));g.fillStyle=s;g.fillRect(x,y,W*D,H*D);g.drawImage(c,x,y);g.fillStyle='#fff';g.font='14px sans-serif';g.fillText(F+' t='+a+' '+jogo.modo+' '+(jogo.st.fim||''),x+8,y+18);k++}}
+if(q.get('info'))console.warn('calls',r.info.render.calls,'tris',r.info.render.triangles);c.remove();o.id='c';document.body.append(o);document.title='ok';
+</script>
