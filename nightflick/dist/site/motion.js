@@ -35,7 +35,7 @@ export class Actor {
   unwind() { const T2 = 2 * PI; for (const c of ['B', 'L', 'R', 'P']) for (let i = c === 'P' ? 4 : 3; i < (c === 'P' ? 7 : 6); i++) this.x[c][i] -= T2 * Math.round((this.x[c][i] - (this.st[c] ? this.st[c][i] || 0 : 0)) / T2) }
   get dur() { return this.clip.d / (this.clip.free ? 1 : this.speed) }
   target(ch, t) {
-    const d = this.def(ch), tr = this.tr[ch]; if (!tr) return d; const D = this.clip.d; let a = [0, null], b = [D, null]; for (const k of tr) { if (k[0] <= t) a = k; else { b = k; break } } const g = k => { const o = d.slice(); if (k[1]) for (let i = 0; i < o.length; i++) { const v = k[1][i]; if (v !== undefined && v !== null) o[i] = (ch === 'L' || ch === 'R') && i < 3 ? v : (ch === 'P' && i === 3) ? v : (ch === 'e' || ch === 'q' || ch === 'c' || ch === 'g' || ch === 'P') ? v : d[i] + v } return o };
+    const d = this.def(ch), tr = this.tr[ch]; if (!tr) return d; const D = this.clip.d; let a = [0, null], b = [D, null]; for (const k of tr) { if (k[0] <= t) a = k; else { b = k; break } } if (a[0] >= D) b = a; const g = k => { const o = d.slice(); if (k[1]) for (let i = 0; i < o.length; i++) { const v = k[1][i]; if (v !== undefined && v !== null) o[i] = (ch === 'L' || ch === 'R') && i < 3 ? v : (ch === 'P' && i === 3) ? v : (ch === 'e' || ch === 'q' || ch === 'c' || ch === 'g' || ch === 'P') ? v : d[i] + v } return o };
     const A = g(a), Bv = g(b), s = b[0] - a[0], u = s > 0 ? clamp((t - a[0]) / s, 0, 1) : 1, w = u * u * (3 - 2 * u); return A.map((v, i) => v + (Bv[i] - v) * w)
   }
   solve(cq, root, hip, tg, lim, S, side) { // dois ossos; retorna rotações no espaço do modelo

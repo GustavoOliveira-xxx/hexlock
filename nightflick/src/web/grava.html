@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><script type=module>
+// Grava os sete estados em faixas locais por osso (30 quadros por segundo) para exportar no GLB
+import {T,loadSkin} from './look.js';import {Actor} from './motion.js';const q=new URLSearchParams(location.search);const N=['lobby_idle','entrada','poder','travessura','vitoria','impacto','finalizacao'],E=['idle','enter','power','prank','win','brake','fin'];
+const b64=a=>{const u=new Uint8Array(new Float32Array(a).buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+window.gravar=async id=>{const s=await loadSkin('../../dist/glb/'+String(id).padStart(2,'0')+'.glb'),a=new Actor(s),B=s.bones,ns=Object.keys(B).filter(n=>B[n]?.isObject3D),out=[];for(let i=0;i<60;i++)a.update(1/60);
+ for(let e=0;e<7;e++){if(E[e]==='brake'){a.play('dash',true);for(let i=0;i<30;i++)a.update(1/60)}else{a.play('idle',true);for(let i=0;i<90;i++)a.update(1/60)}a.time=0;a.play(E[e],E[e]==='idle');const D=E[e]==='idle'?Math.max(a.dur,4):a.dur,n=Math.round(D*30),tr={};for(const m of ns)tr[m]={p:[],r:[],s:[]};
+  for(let k=0;k<=n;k++){if(k){a.update(1/60);a.update(1/60)}for(const m of ns){const o=B[m],t=tr[m];t.p.push(...o.position.toArray());let r=o.quaternion.toArray();const L=t.r.length;if(L&&r[0]*t.r[L-4]+r[1]*t.r[L-3]+r[2]*t.r[L-2]+r[3]*t.r[L-1]<0)r=r.map(v=>-v);t.r.push(...r);t.s.push(...o.scale.toArray())}}
+  const fx={};for(const m of ns)fx[m]=[tr[m].p,tr[m].r,tr[m].s].map(b64);out.push({nome:N[e],clipe:a.names()[E[e]],n,golpe:a.clip.hit?+(a.clip.hit/(a.clip.free?1:a.speed)).toFixed(3):null,fx})}return out};document.title='ok';</script>
