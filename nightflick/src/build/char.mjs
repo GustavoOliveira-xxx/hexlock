@@ -1,3 +1,4 @@
+import fs from 'fs';
 import * as T from 'three';import zlib from 'zlib';
 import {Document,NodeIO,Accessor} from '@gltf-transform/core';import {ALL_EXTENSIONS,KHRMaterialsEmissiveStrength} from '@gltf-transform/extensions';import {meshopt} from '@gltf-transform/functions';
 import {MeshoptEncoder,MeshoptDecoder,MeshoptSimplifier as MS} from 'meshoptimizer';
@@ -135,4 +136,4 @@ export class Char{
   this.rigInfo={hs:this.hs,chains:this.chains,item:!!this.hasItem,itemSide:this.itemSide,...this.meta};d.getRoot().setExtras({nightflick:{id:this.id,nome:this.name,tris:this.tris,...this.rigInfo}});
   if(clips)for(const c of clips){const an=d.createAnimation(c.name);const ti=d.createAccessor().setType('SCALAR').setArray(new Float32Array(c.t)).setBuffer(buf);for(const tr of c.tracks){if(!nodes[tr.n])continue;const sm=d.createAnimationSampler().setInput(ti).setOutput(d.createAccessor().setType(tr.p==='rotation'?'VEC4':'VEC3').setArray(new Float32Array(tr.v)).setBuffer(buf)).setInterpolation('LINEAR');an.addSampler(sm).addChannel(d.createAnimationChannel().setTargetNode(nodes[tr.n]).setTargetPath(tr.p).setSampler(sm))}}
   await d.transform(meshopt({encoder:MeshoptEncoder,level:'high',quantizePosition:14,quantizeNormal:10,quantizeTexcoord:12,quantizeColor:8}));
-  const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});await io.write(path,d);return path}}
+  const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});await io.write(path+'.tmp.glb',d);fs.renameSync(path+'.tmp.glb',path);return path}}

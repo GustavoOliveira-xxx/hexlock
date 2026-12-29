@@ -3,7 +3,33 @@ import * as T from './vendor/three.module.min.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {MeshoptDecoder} from './vendor/meshopt.js';
 export {T};
-export const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+// Decodificador: WebAssembly quando a página permite, JavaScript puro quando não permite
+let decoder = MeshoptDecoder;
+const pronto = (MeshoptDecoder.ready || Promise.reject()).catch(async () => { decoder = (await import('./vendor/meshopt-js.js')).MeshoptDecoder; await decoder.ready; });
+export const loader = new GLTFLoader();
+loader.setMeshoptDecoder({ supported: true, ready: pronto, decodeGltfBuffer: (...a) => decoder.decodeGltfBuffer(...a) });
+// Paletas de 32 x 1 lidas direto do GLB, sem pedido de rede
+async function imagem(bytes, tipo) {
+  const blob = new Blob([bytes], { type: tipo });
+  try { return await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); } catch { }
+  const im = new Image(); im.src = URL.createObjectURL(blob); await im.decode(); return im;
+}
+loader.register(parser => ({
+  name: 'NF_paleta',
+  async loadTexture(i) {
+    const im = parser.json.images[parser.json.textures[i].source], buf = await parser.getDependency('bufferView', im.bufferView);
+    const t = new T.Texture(await imagem(buf, im.mimeType)); t.name = im.name || ''; t.flipY = false; t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; parser.associations.set(t, { textures: i }); return t;
+  }
+}));
+// Leitura de arquivos: embutidos (versão offline) ou ao lado da página
+const guardados = new Map();
+export async function bytes(url) {
+  if (guardados.has(url)) return guardados.get(url);
+  const dentro = globalThis.NF_ARQUIVOS?.[url]; let ab;
+  if (dentro) { const b = atob(dentro), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); ab = u.buffer; }
+  else { const r = await fetch(url); if (!r.ok) throw Error(url + ' ' + r.status); ab = await r.arrayBuffer(); }
+  guardados.set(url, ab); if (guardados.size > 16) guardados.delete(guardados.keys().next().value); return ab;
+}
 export const shared = { uTime: { value: 0 }, uRim: { value: new T.Color('#9fc4ff') }, uRimK: { value: .55 }, uDet: { value: 1 } };
 
 const GLSL_NOISE = `
@@ -52,5 +78,16 @@ export function lights(scene, o = {}) {
   const rim = new T.DirectionalLight('#8fb8ff', 1.7); rim.position.set(-3.5, 3.6, -4); const rim2 = new T.DirectionalLight('#ffc9a0', .8); rim2.position.set(4.5, 2, -3); const h = new T.HemisphereLight('#c9d8ff', '#4a3d4a', .65);
   scene.add(key, key.target, rim, rim2, h); return { key, rim, rim2, h };
 }
-export async function loadSkin(url) { const g = await loader.loadAsync(url); return prepare(g); }
+export async function loadSkin(url) { const g = await loader.parseAsync(await bytes(url), ''); return prepare(g); }
+export function soltar(s) { s.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.skeleton?.dispose(); for (const k of ['map', 'metalnessMap', 'roughnessMap', 'emissiveMap']) o.material[k]?.dispose(); o.material.dispose(); } }); }
+// Peça fixa (sem esqueleto) para repetir em vários ladrilhos
+export function estatico(s, n) {
+  const g = new T.Group();
+  s.scene.traverse(o => {
+    if (!o.isSkinnedMesh) return; const src = o.geometry, inv = o.skeleton.boneInverses[0], nm = new T.Matrix3().getNormalMatrix(inv), geo = new T.BufferGeometry(), P = src.attributes.position, N = src.attributes.normal, p = new Float32Array(P.count * 3), q = new Float32Array(P.count * 3), v = new T.Vector3();
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(inv).toArray(p, i * 3); v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize().toArray(q, i * 3); }
+    geo.setAttribute('position', new T.BufferAttribute(p, 3)); geo.setAttribute('normal', new T.BufferAttribute(q, 3)); geo.setAttribute('uv', src.attributes.uv); geo.setAttribute('color', src.attributes.color); geo.setIndex(src.index);
+    const m = new T.InstancedMesh(geo, o.material.clone(), n); dress(m); g.add(m);
+  }); return g;
+}
 export function prepare(g) { const bones = {}; let info = {}; g.scene.traverse(o => { if (o.isMesh) dress(o); if (o.isBone || o.name) bones[o.name] = o; }); info = g.scene.userData?.nightflick || g.parser?.json?.extras?.nightflick || g.userData?.nightflick || {}; return { scene: g.scene, bones, info, gltf: g }; }

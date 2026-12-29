@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Galeria NightFliCK</title>
+<meta name="claude:search" content="Galeria 3D interativa das 86 skins do NightFliCK, um quebra-cabeça de deslizar. A pessoa escolhe um personagem, gira, aproxima rosto, mãos e poder, assiste a sete animações por skin, compara com a versão anterior e joga três fases com a skin escolhida. Visual de palco colorido, com cartaz grande e coleção de bonecos cartoon. Outros nomes: visualizador de personagens, seleção de skins, model viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--h:164;--s:42%;--luz:hsl(var(--h) var(--s) 40%);--fundo:hsl(var(--h) var(--s) 20%);--mesa:hsl(var(--h) calc(var(--s)*.7) 12%);--peca:hsl(var(--h) calc(var(--s)*.6) 24%);--creme:#fff3d8;--fraco:#e2dac6;--tinta:#1c1712}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mesa);color:var(--creme);font:500 16px/1.4 "Familjen Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 384px;transition:background .5s}
+h1,h2,.marca{font-family:"Bowlby One",Impact,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:0 14px;background:var(--peca);cursor:pointer;touch-action:manipulation}
+button:hover{background:hsl(var(--h) calc(var(--s)*.6) 31%)}
+button[aria-pressed=true],button.forte{background:var(--creme);color:var(--tinta)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#palco{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+#cena{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 62% at 50% 46%,var(--luz),var(--fundo) 78%);transition:background .5s}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+.topo{position:absolute;inset:16px 16px auto;display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+.topo>*{pointer-events:auto}
+.marca{font-size:20px}
+.modos,.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#ficha{position:absolute;left:24px;top:76px;max-width:min(340px,42%);pointer-events:none}
+#ficha h1{font-size:clamp(32px,3.6vw,52px);overflow-wrap:normal;text-wrap:balance}
+#ficha p{margin:8px 0 0;color:var(--creme)}
+#ficha b{font-weight:700}
+#foco{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
+#antes{position:absolute;left:24px;bottom:20px;margin:0;width:min(210px,34%);border-radius:16px;overflow:hidden;background:#0c1018}
+#antes div{aspect-ratio:210/240;background:url(antigas.webp) 0 0/1000% 900%}
+#antes figcaption{padding:8px 12px;font-size:14px}
+#aviso{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--creme);color:var(--tinta);border-radius:12px;padding:10px 16px;max-width:90%;text-align:center}
+body.jogando #aviso{bottom:auto;top:66px;width:max-content}
+#aviso button{background:var(--tinta);color:var(--creme);margin:6px 0 0 8px}
+.grito{position:absolute;left:0;top:0;font:400 clamp(26px,4.4vw,46px)/1 "Bowlby One",Impact,sans-serif;color:var(--creme);-webkit-text-stroke:9px var(--tinta);paint-order:stroke fill;pointer-events:none;white-space:nowrap;animation:grito .95s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes grito{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}18%{transform:translate(-50%,-60%) scale(1.15) rotate(-6deg);opacity:1}70%{transform:translate(-50%,-80%) scale(1) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-110%) scale(.9) rotate(-6deg);opacity:0}}
+#mesa{padding:12px 16px 14px;display:grid;gap:10px;background:var(--mesa);transition:background .5s}
+#estados{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#estados button{padding:0 4px;font-weight:700}
+.linha input[type=range]{flex:1 1 140px;height:44px;accent-color:var(--creme)}
+select,input[type=search]{min-height:44px;border:0;border-radius:12px;background:var(--peca);padding:0 12px;font-size:16px;width:100%}
+.linha select{width:auto}
+option{background:#26221c;color:#fff3d8}
+::placeholder{color:var(--fraco);opacity:1}
+#elenco{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--mesa);transition:background .5s}
+#busca{padding:16px 16px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fecha{font:700 16px "Familjen Grotesk",system-ui,sans-serif}
+#busca h2{grid-column:1/-1;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+#lista{margin:0;padding:4px 16px 24px;list-style:none;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;scrollbar-width:thin}
+#lista button{display:block;width:100%;padding:0 0 8px;overflow:hidden;background:hsl(var(--ch) var(--cs) 25%);border-radius:14px;font-size:14px;line-height:1.15;text-align:center}
+#lista button:hover{background:hsl(var(--ch) var(--cs) 34%)}
+#lista button[aria-current=true]{background:hsl(var(--ch) var(--cs) 42%);box-shadow:inset 0 0 0 3px var(--creme)}
+#lista i{display:block;aspect-ratio:176/208;background:url(miniaturas.webp) 0 0/1000% 900%}
+#lista span{display:block;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vazio{padding:16px;grid-column:1/-1}
+#todas,#fecha{display:none}
+#carga{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;pointer-events:none}
+#carga progress{width:220px;height:12px;accent-color:var(--creme)}
+#cruz{display:grid;grid-template-columns:repeat(4,44px);gap:8px}
+#cruz button{padding:0}#cruz svg{width:22px;height:22px;vertical-align:middle}
+#painelJogo p{margin:0}#painelJogo{align-content:start}
+@media(max-width:1180px){body{grid-template-columns:minmax(0,1fr) 288px}#lista{grid-template-columns:repeat(2,minmax(0,1fr))}#busca{grid-template-columns:1fr}#estados{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px),(max-height:520px) and (max-width:900px){
+body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+.topo{inset:10px 12px auto;flex-wrap:nowrap}.marca{font-size:16px}
+#ficha{left:14px;top:62px;max-width:58%}#ficha h1{font-size:clamp(24px,7.4vw,34px)}#ficha p{font-size:14px;margin-top:4px}
+#foco{inset:auto 0 8px;transform:none;display:flex;gap:6px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}#foco button{flex:none;padding:0 13px;font-size:15px}
+#antes{left:12px;bottom:62px;width:112px}#aviso{bottom:62px;width:max-content}#antes figcaption{font-size:13px;padding:6px 8px}
+#mesa{padding:10px 12px 8px;gap:8px}
+#opcoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#opcoes button{flex:none}
+#estados{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}#estados button{flex:none;padding:0 14px;scroll-snap-align:start}
+#elenco{height:auto;display:block}
+#busca{display:none}
+#lista{display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;padding:4px 12px 12px;scrollbar-width:none}
+#lista li{flex:none;width:92px;scroll-snap-align:start}
+#todas{display:block}
+body.aberto #elenco{position:fixed;inset:0;z-index:5;display:grid;height:100%}
+body.aberto #busca{display:grid;grid-template-columns:1fr 1fr}body.aberto #fecha{display:block}
+body.aberto #lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden auto;scroll-snap-type:none}body.aberto #lista li{width:auto}
+.linha select{flex:none}#painelJogo{min-height:170px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.grito{animation:none;transform:translate(-50%,-80%)}}
+</style>
+</head>
+<body>
+<main id="palco">
+  <section id="cena" aria-label="Palco 3D">
+    <canvas id="tela" tabindex="0" aria-label="Personagem em 3D. Arraste para girar, use a roda ou a pinça para aproximar."></canvas>
+    <div class="topo"><span class="marca">NightFliCK</span><div class="modos"><button id="todas">Ver as 86</button><button id="irPalco" aria-pressed="true">Palco</button><button id="irJogo" aria-pressed="false">Jogar</button></div></div>
+    <div id="ficha"><h1 id="nome">86 skins em 3D</h1><p id="sobre">Personagens reconstruídos um a um, com sete animações cada.</p><p id="extra"></p></div>
+    <div id="foco" role="group" aria-label="Aproximar"></div>
+    <figure id="antes" hidden><div></div><figcaption>Versão anterior</figcaption></figure>
+    <p id="aviso" role="status" hidden></p>
+    <div id="carga"><progress id="barra" max="1" value="0" aria-label="Carregando"></progress><span id="cargaTexto">Abrindo o palco</span></div>
+  </section>
+  <section id="mesa">
+    <div id="painelPalco" style="display:grid;gap:10px">
+      <div id="estados" role="group" aria-label="Animações"></div>
+      <div class="linha"><button id="toca" aria-pressed="false">Pausar</button><input id="tempo" type="range" min="0" max="1" step="0.001" value="0" aria-label="Posição na animação"><select id="vel" aria-label="Velocidade"><option value="1">1x</option><option value="0.5">0,5x</option><option value="0.25">0,25x</option></select></div>
+      <div class="linha" id="opcoes"><button id="repete" aria-pressed="false">Repetir</button><button id="compara" aria-pressed="false">Comparar com a anterior</button><button id="camJogo" aria-pressed="false">Câmera do jogo</button><button id="passa" aria-pressed="false">Desfile</button></div>
+    </div>
+    <div id="painelJogo" class="linha" hidden>
+      <select id="fase" aria-label="Fase"></select><p id="placar" role="status" style="flex:1 1 170px"></p>
+      <div id="cruz" role="group" aria-label="Direções"></div>
+      <button id="proxima" class="forte" hidden>Próxima fase</button><button id="volta">Desfazer</button><button id="zera">Reiniciar</button><button id="ajuda">Dica</button>
+    </div>
+  </section>
+</main>
+<aside id="elenco" aria-label="Skins"><div id="busca"><h2><span id="conta">86 skins</span><button id="fecha">Fechar</button></h2><input id="procura" type="search" placeholder="Buscar skin" aria-label="Buscar skin"><select id="colecao" aria-label="Coleção"><option value="">Todas as coleções</option></select></div><ul id="lista"></ul></aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

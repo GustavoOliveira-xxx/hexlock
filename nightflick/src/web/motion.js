@@ -13,8 +13,10 @@ function frame(dir, nor, out) { const z = v3.copy(nor).addScaledVector(dir, -nor
 export class Actor {
   constructor(s) {
     this.b = s.bones; this.info = s.info; this.scene = s.scene; const b = this.b, md = this.info; this.R = {}; s.scene.updateMatrixWorld(true);
+    if (s.descanso) { this.R = s.descanso; for (const n in this.R) { const o = b[n], q = this.R[n]; o.position.copy(q.lp); o.quaternion.copy(q.lq); o.scale.set(1, 1, 1); } }
     const inv = b.root.parent ? b.root.parent.matrixWorld.clone().invert() : new T.Matrix4();
-    for (const n in b) { const o = b[n]; if (!o || !o.position) continue; const m = inv.clone().multiply(o.matrixWorld), p = V(), q = Qn(), sc = V(); m.decompose(p, q, sc); this.R[n] = { p, q, lp: o.position.clone(), lq: o.quaternion.clone() } }
+    if (!s.descanso) for (const n in b) { const o = b[n]; if (!o || !o.position) continue; const m = inv.clone().multiply(o.matrixWorld), p = V(), q = Qn(), sc = V(); m.decompose(p, q, sc); this.R[n] = { p, q, lp: o.position.clone(), lq: o.quaternion.clone() } }
+    s.descanso = this.R;
     this.st = { ...STANCE.base, ...(STANCE[md.st || md.idle] || {}), ...(md.stance || {}) }; if (md.len) { const t = this.st.L[3] || 0; this.st = { ...this.st, L: [this.st.L[0], md.len * cos(t) + .02, this.st.L[2], ...this.st.L.slice(3)] } }
     this.w = md.weight ?? 1; this.fluid = md.fluid ?? 1; this.step = md.step ?? 1; this.fly = !!md.fly; this.side = md.itemSide || 'L'; this.open = { L: !b.item || !md.item, R: true };
     this.v = {}; this.x = {}; for (const c in CH) { this.x[c] = this.def(c); this.v[c] = this.x[c].map(() => 0) }
@@ -29,7 +31,8 @@ export class Actor {
   }
   def(c) { const s = this.st[c]; return s ? s.slice() : CH[c] ? Array.from({ length: CH[c][0] }, (_, i) => (c === 'e' || c === 'q' || (c === 'P' && i === 3)) ? 1 : 0) : [] }
   names() { const m = this.info; return { idle: m.idle, enter: m.enter || 'drop', power: m.power, prank: m.prank, win: m.win, brake: m.brake, fin: m.fin, dash: m.fly ? 'flydash' : (m.dash || 'dash'), turn: 'turn', bump: 'bump' } }
-  play(state, loop) { const nm = this.names()[state] || state, set = CLIPS[state] || CLIPS.power; let c = (CLIPS[state] || {})[nm] || Object.values(CLIPS[state] || CLIPS.idle)[0]; if (typeof c === 'function') c = c(this); this.state = state; this.clip = c; this.t = 0; this.loop = loop ?? (state === 'idle' || state === 'dash'); this.done = false; this.hit = false; this.tr = {}; for (const [t, k] of c.k || []) for (const ch in k) (this.tr[ch] ||= []).push([t, k[ch]]); return c.d }
+  play(state, loop) { this.unwind(); const nm = this.names()[state] || state, set = CLIPS[state] || CLIPS.power; let c = (CLIPS[state] || {})[nm] || Object.values(CLIPS[state] || CLIPS.idle)[0]; if (typeof c === 'function') c = c(this); this.state = state; this.clip = c; this.t = 0; this.loop = loop ?? (state === 'idle' || state === 'dash'); this.done = false; this.hit = false; this.tr = {}; for (const [t, k] of c.k || []) for (const ch in k) (this.tr[ch] ||= []).push([t, k[ch]]); return c.d }
+  unwind() { const T2 = 2 * PI; for (const c of ['B', 'L', 'R', 'P']) for (let i = c === 'P' ? 4 : 3; i < (c === 'P' ? 7 : 6); i++) this.x[c][i] -= T2 * Math.round((this.x[c][i] - (this.st[c] ? this.st[c][i] || 0 : 0)) / T2) }
   get dur() { return this.clip.d / (this.clip.free ? 1 : this.speed) }
   target(ch, t) {
     const d = this.def(ch), tr = this.tr[ch]; if (!tr) return d; const D = this.clip.d; let a = [0, null], b = [D, null]; for (const k of tr) { if (k[0] <= t) a = k; else { b = k; break } } const g = k => { const o = d.slice(); if (k[1]) for (let i = 0; i < o.length; i++) { const v = k[1][i]; if (v !== undefined && v !== null) o[i] = (ch === 'L' || ch === 'R') && i < 3 ? v : (ch === 'P' && i === 3) ? v : (ch === 'e' || ch === 'q' || ch === 'c' || ch === 'g' || ch === 'P') ? v : d[i] + v } return o };
@@ -39,9 +42,11 @@ export class Actor {
     const d = v1.copy(tg).sub(hip); let L = d.length(); const mx = (lim.l1 + lim.l2) * .998, mn = abs(lim.l1 - lim.l2) + .02; L = clamp(L, mn, mx); d.normalize(); const pole = V().copy(lim.pole); if (cq) pole.applyQuaternion(cq); if (this.poleUp && lim.sg) pole.y += this.poleUp; const p = pole.addScaledVector(d, -pole.dot(d)).normalize(); const ca = clamp((lim.l1 * lim.l1 + L * L - lim.l2 * lim.l2) / (2 * lim.l1 * L), -1, 1), sa = Math.sqrt(1 - ca * ca); const elbow = V().copy(hip).addScaledVector(d, ca * lim.l1).addScaledVector(p, sa * lim.l1), end = V().copy(hip).addScaledVector(d, L);
     const nrm = p.clone(); const a = elbow.clone().sub(hip).normalize(), c = end.clone().sub(elbow).normalize(); const qa = frame(a, nrm, Qn()).multiply(lim.r1), qb = frame(c, nrm, Qn()).multiply(lim.r2); return { qa: qa.clone(), qb: qb.clone(), elbow, end }
   }
+  // avanço rápido usado pela linha do tempo: só calcula as molas, sem posar
+  quieto(dt) { this.sim(dt) }
   update(dt) { dt = min(dt, .1); const n = max(1, Math.ceil(dt * 60 - .01)); for (let i = 0; i < n; i++) this.sim(dt / n); this.pose(dt) }
   sim(h) {
-    const sp = this.clip.free ? 1 : this.speed; this.t += h * sp; this.time += h; const D = this.clip.d; if (this.clip.hit && !this.hit && this.t >= this.clip.hit) { this.hit = true; this.evt && this.evt('hit', this) } if (this.t >= D) { if (this.loop) this.t -= D; else { this.t = D; if (!this.done) { this.done = true; this.evt && this.evt('end', this) } } }
+    const sp = this.clip.free ? 1 : this.speed; this.t += h * sp; this.time += h; const D = this.clip.d; if (this.clip.hit && !this.hit && this.t >= this.clip.hit) { this.hit = true; this.evt && this.evt('hit', this) } if (this.t >= D) { if (this.loop) { this.t -= D; this.unwind() } else { this.t = D; if (!this.done) { this.done = true; this.evt && this.evt('end', this) } } }
     const tg = {}; for (const c in CH) tg[c] = this.target(c, this.t);
     // camada viva: respiração, peso e flutuação
     const tt = this.time * sp + this.seed, idle = this.clip.live ?? 1, br = sin(tt * 2.1) * idle, f = this.fly; tg.C[0] += br * .018; tg.B[1] += f ? sin(tt * 1.7) * .06 : 0; tg.H[1] += f ? 0 : br * .008 - .004; tg.N[1] += sin(tt * 2.1 - .7) * .018 * idle + (f ? sin(tt * 1.7 - 1) * .025 : 0); tg.N[5] += sin(tt * .9) * .025 * idle; tg.N[4] += sin(tt * .53) * .06 * idle; tg.L[1] += br * .006; tg.R[1] += sin(tt * 2.1 - .5) * .014 * idle; if (f) { tg.B[3] += sin(tt * 1.1) * .03; tg.B[5] += sin(tt * .8) * .035 }

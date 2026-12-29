@@ -1,0 +1,1 @@
+import {metas} from './check.mjs';import {CLIPS} from '../web/clips.js';for(const i in metas)for(const s of ['idle','power','enter','prank','win','brake','fin']){const n=metas[i][s]||'drop';if(!(CLIPS[s]||{})[n])console.log('clipe inexistente',i,s,n)}

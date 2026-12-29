@@ -1,0 +1,2 @@
+import {metas} from './check.mjs';import fs from 'fs';const o={};for(const i in metas)for(const s of ['idle','power','enter','prank','win','brake','fin']){((o[s]||={})[metas[i][s]||'drop']||=[]).push(+i)}
+for(const s in o){console.log(s,Object.entries(o[s]).map(([k,v])=>k+':'+v.join('/')).join('  '));fs.writeFileSync(process.env.R+'/'+s+'.set',Object.values(o[s]).map((v,i)=>v[i%v.length]+':'+s).join(','))}
