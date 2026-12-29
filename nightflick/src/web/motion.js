@@ -57,7 +57,7 @@ export class Actor {
   }
   pose(dt) {
     const { b, R, x } = this, set = (n, p, q, s) => { const o = b[n]; if (!o) return; if (p) o.position.copy(p); if (q) o.quaternion.copy(q); if (s) o.scale.copy(s) };
-    const X = this._ || (this._ = {}); const B = x.B, H = x.H, C = x.C, N = x.N; const qB = Qn().setFromEuler(e1.set(B[3], B[4], B[5], 'YXZ')); const sq = clamp(x.q[0], .45, 1.7), sw = 1 / Math.sqrt(sq);
+    const X = this._ || (this._ = {}); const B = x.B, H = x.H, C = x.C, N = x.N; const qB = Qn().setFromEuler(e1.set(B[3], B[4], B[5], 'YXZ')); const sq = clamp(x.q[0], this.state === 'enter' || (this.state === 'power' && [23, 57].includes(this.info.id)) ? .45 : .62, 1.7), sw = 1 / Math.sqrt(sq);
     set('body', V(B[0], max(B[1], this.fly ? -9 : -.02), B[2]), qB, V(sw, sq, sw));
     const qH = Qn().setFromEuler(e1.set(H[3], H[4], H[5])), pH = R.hips.p.clone().add(V(H[0], min(H[1], .1), H[2])); set('hips', pH.clone().sub(R.body.p), qH);
     const qCl = Qn().setFromEuler(e1.set(C[0], C[1], C[2])), qC = qH.clone().multiply(qCl), pC = R.chest.p.clone().sub(R.hips.p).applyQuaternion(qH).add(pH); set('chest', null, qCl);
