@@ -8,9 +8,9 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 |---|---|
 | Integridade dos GLB (cabeçalho, esqueleto, metadados) | 86 de 86 |
 | Sete animações gravadas por skin, com encaixes de mão e poder | 86 de 86 |
-| Varredura numérica de 86 skins × 7 estados | nenhum valor inválido, vilão sempre finalizado, nenhum pé afunda no chão |
-| Lobby e poder exclusivos por skin | 86 lobbies e 86 poderes diferentes entre si, comparados por curva |
-| Combinação dos outros cinco estados | 86 combinações sem repetição |
+| Varredura numérica de 86 skins, sete estados | nenhum valor inválido, vilão sempre finalizado |
+| Pose de segurar e partituras de movimento | 86 poses e 86 partituras em cada um dos sete estados, mais o impulso, sem repetição por curva |
+| Movimento medido (trajetória de corpo, cabeça e mãos) | nenhum par idêntico; o par mais próximo é o lobby de Dragão Imperial e Monarca |
 | Inspeção visual de rosto, mão do item, poder e costas | 86 skins, folhas `fichas/detalhes-*.jpg` |
 | Inspeção visual de um quadro de cada estado de ação | 86 skins, folhas `fichas/estados-*.jpg` |
 | Demo jogada até o fim pelo resolvedor | 3 fases × 5 skins, com desfazer |
@@ -21,10 +21,11 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 
 ## Limites e falhas conhecidas
 
-- **Peso para celular:** média de 60 mil triângulos, máximo de 104 mil (Leão). Doze skins passam de 80 mil: Carmesim, Faraó Digital, Ronin, Xogum, Carnívora, Geada, Sketch, Extinção, Ópera, Leão, Fênix e Florada. Não há versões de menor detalhe (LOD).
-- **Movimentos:** lobby e poder são exclusivos de cada skin. Entrada, travessura, vitória, impacto e finalização vêm de uma biblioteca comum, com postura, ritmo, peso e efeitos próprios.
+- **Peso para celular:** média de 64 mil triângulos, máximo de 110 mil (Leão). Há 19 skins acima de 80 mil. Não há versões de menor detalhe (LOD).
+- **Movimentos:** cada skin tem partitura própria nos sete estados. O motor que as executa (respiração, inércia, encaixe do item na mão) é comum a todas.
+- **Pés:** em cinco skins (Kitsune, Micélio, Toxic, Inkborn e Pixel) a referência do pé desce até 0,16 abaixo do chão enquanto o corpo achata.
 - **Inspeção por quadros:** cada estado de ação foi visto em um quadro por skin, e alguns movimentos em sequência. Atravessamentos rápidos podem existir.
-- **Pegada:** em parte das skins o item desliza até 0,11 unidade dentro da mão (altura do boneco: cerca de 2,8).
+- **Item e corpo:** o item é afastado do corpo por cálculo, mas cerca de 27 skins ainda têm contato breve em golpes rápidos, segundo um volume aproximado. Os maiores: Carnívora (travessura), Colheita (finalização), Origami e Demolidor (vitória), Xogum (finalização).
 - **GLB animado:** o vilão, as partículas e as onomatopeias são do motor da página e não estão dentro do GLB.
 - **Som:** não há áudio.
 - **Aprovação artística final:** pendente, é do Gustavo.
