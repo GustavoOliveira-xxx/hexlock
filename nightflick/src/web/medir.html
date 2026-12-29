@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><script type=module>
+import {T,loadSkin} from './look.js';const out=[];
+for(let i=0;i<86;i++){const s=await loadSkin('../../dist/glb/'+String(i).padStart(2,'0')+'.glb'),b=s.bones;s.scene.updateMatrixWorld(true);const B={};
+ s.scene.traverse(o=>{if(!o.isSkinnedMesh)return;const g=o.geometry,P=g.attributes.position,J=g.attributes.skinIndex,W=g.attributes.skinWeight,sk=o.skeleton,v=new T.Vector3();const top=sk.bones.map(x=>{let y=x;while(y){if(y.name==='item'||y.name==='power')return y.name;y=y.parent}return null});const inv={};for(const n of ['item','power'])if(b[n])inv[n]=b[n].matrixWorld.clone().invert();
+  for(let k=0;k<P.count;k++){let m=0,mi=0;for(let e=0;e<4;e++){const w=W.getComponent(k,e);if(w>m){m=w;mi=J.getComponent(k,e)}}const n=top[mi];if(!n)continue;v.fromBufferAttribute(P,k).applyMatrix4(sk.boneInverses[mi]).applyMatrix4(sk.bones[mi].matrixWorld).applyMatrix4(inv[n]);(B[n]||=new T.Box3()).expandByPoint(v)}});
+ const f=x=>x?[...x.min.toArray(),...x.max.toArray()].map(q=>+q.toFixed(2)).join(' '):'-';out.push(i+' '+(s.info.nome||'')+' | item '+f(B.item)+' | poder '+f(B.power))}
+window.saida=out;document.title='ok'</script>

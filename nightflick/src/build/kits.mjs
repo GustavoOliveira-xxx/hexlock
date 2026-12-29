@@ -69,7 +69,8 @@ export function pauldron(k,mats,o={}){const n=o.n??3,r=o.r??.2,a=o.a??1.25,g=o.g
 export function tail(k,name,pts,m,o={}){const P=pts.map(p=>p.slice(0,3)),c=k.chain(name,P,o.par||'hips',{k:o.k??55,c:o.c??6,amp:o.amp??.2,sp:o.sp??1,ax:o.ax??'z',ph:o.ph??0,g:o.g??0});let f=Tube(pts,5);if(o.fx)f=o.fx(f);k.add(f,m,c[0],{world:1,w:[o.par||'hips',...c],soft:o.soft??.12,h:o.h??.013,err:o.err??.0019});return {c,f}}
 export function wings(k,o={}){const P=o.pts||[[.14,1.3,-.24],[.5,1.58,-.36],[.95,1.72,-.42],[1.35,1.6,-.46]];for(const s of ['L','R']){const sg=s==='L'?1:-1;k.chain('wing'+s,P.map(p=>[p[0]*sg,p[1],p[2]]),'chest',{kind:'wing',amp:o.amp??.12,sp:o.sp??.5,ax:o.ax??'y',g:o.g??.35})}return P}
 export const alongP=(P,t)=>{const n=P.length-1,i=min(n-1,floor(t*n)),f=t*n-i;return P[i].map((v,k)=>lerp(v,P[i+1][k],f))};const {floor}=Math;
-export function wingAdd(k,g,m,i,o={}){k.pair(g,m,'wingL'+i,{world:1,...o});}
+// sem índice de osso, a peça é pesada ao longo de toda a cadeia da asa
+export function wingAdd(k,g,m,i,o={}){if(i&&typeof i==='object'){o=i;i=undefined}if(i===undefined){const w=[0,1,2,3,4].map(j=>'wingL'+j).filter(b=>k.seg[b]);k.pair(g,m,w[0],{world:1,w,soft:.16,...o})}else k.pair(g,m,'wingL'+i,{world:1,...o})}
 export {meshSDF};
 export {Q,Char,M,T,join,xf,sheet,lathe,flat};
 // ---------- flores, engrenagens, notas

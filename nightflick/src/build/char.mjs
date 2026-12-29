@@ -40,7 +40,10 @@ export class Char{
  // corrente dinâmica: pts no espaço do modelo
  chain(n,pts,par,o={}){const l=[];pts.forEach((p,i)=>{if(i===pts.length-1)return;this.bone(n+i,p,i?n+(i-1):par);this.seg[n+i]=[p,pts[i+1]];l.push(n+i)});this.chains.push({n:l,tip:pts.at(-1),k:o.k??90,c:o.c??9,g:o.g??0,amp:o.amp??0,sp:o.sp??1,ax:o.ax??'z',ph:o.ph??0,kind:o.kind||'spring'});return l}
  // ---------- luvas e punhos esculpidos (polegar em +X; espelhado para a esquerda)
- hand(side,kind,m,o={}){if(!this.done)this.fin();const h=o.s??this.hs,sg=side==='R'?1:-1,b='hand'+side,sq=o.sq??0,fr=o.fr??1,nf=o.n??3,xs=nf===3?[.084,0,-.084]:nf===4?[.093,.031,-.031,-.093]:[.06,-.06],rr=(nf===4?.041:nf===2?.066:.052)*fr;
+ // a mão do item tem duas formas: punho (segurando) e aberta (item ainda não chegou ou foi solto); a atuação troca uma pela outra
+ hand(side,kind,m,o={}){if(!this.done)this.fin();
+  if(side==='L'&&kind==='fist'&&!o.bn&&!o.so){for(const n of ['fistL','maoL'])this.bone(n,this.J.handL,'handL',{rot:this.F.handL.clone()});this.oculto='maoL';const r=this.hand('L','fist',m,{...o,bn:'fistL'});const {fx,claw,rh,back,...q}=o;this.hand('L','open',m,{...q,bn:'maoL',back:back??.006,claw:claw||undefined,h:(o.h??.0105)*1.12});return r}
+  const h=o.s??this.hs,sg=side==='R'?1:-1,b=o.bn||'hand'+side,sq=o.sq??0,fr=o.fr??1,nf=o.n??3,xs=nf===3?[.084,0,-.084]:nf===4?[.093,.031,-.031,-.093]:[.06,-.06],rr=(nf===4?.041:nf===2?.066:.052)*fr;
   const fl=f=>{f=sg<0?flipX(f):f;return Q.sc(f,h)},w=[b];let mesh,bk;const claws=[];
   if(kind==='fist'){const rh=o.rh??.04,cy=.15,cz=.085,a=rh+rr*.96;
    const pts=[[0,.17,-.03],[0,cy+a*.95,cz-.045],[0,cy+a*.93,cz+.045],[0,cy+a*.25,cz+a],[0,cy-a*.62,cz+a*.72],[0,cy-a*.85,cz+.005]];
@@ -114,7 +117,7 @@ export class Char{
   const names=Object.keys(this.par).filter(n=>this.J[n]||this.F[n]);const bi=Object.fromEntries(names.map((n,i)=>[n,i]));
   const out=[0,1].map(()=>({p:[],n:[],c:[],u:[],j:[],w:[],i:[]}));let tris=0;
   for(const p of P){const o=out[p.al?1:0],g=p.g,mt=this.pal[p.m];const n=g.pos.length/3;let y0=1e9,y1=-1e9;for(let i=0;i<n;i++){y0=min(y0,g.pos[i*3+1]);y1=max(y1,g.pos[i*3+1])}const lo=mt.g0??.78,hi=mt.g1??1.08;
-   const W2=p.o.w?p.o.w.map(b=>({b,s:this.seg[b]||[this.J[b],this.J[b]]})):null;const L={p:[],n:[],c:[],u:[],j:[],w:[]};
+   if(bi[p.b]===undefined)console.log('ERRO osso inexistente',p.b);const W2=p.o.w?p.o.w.map(b=>({b,s:this.seg[b]||[this.J[b],this.J[b]]})):null;const L={p:[],n:[],c:[],u:[],j:[],w:[]};
    for(let i=0;i<n;i++){const x=g.pos[i*3],y=g.pos[i*3+1],z=g.pos[i*3+2],a=g.nor[i*3],b=g.nor[i*3+1],c=g.nor[i*3+2];let k=1;
     if(!mt.ng&&p.b!=='power'){let oc=0,w=1;for(const h of [.022,.055,.11,.2]){oc+=(h-max(-.02,min(h,W(x+a*h,y+b*h,z+c*h))))/h*w;w*=.72}k=clamp(1-oc*.36,.2,1);
      if(p.sdf&&p.o.cav!==0){const F=p.F.elements;/* curvatura: realce de aresta */const e=.02;const q=W(x-a*e,y-b*e,z-c*e)+e;k*=1+clamp(q*9,-.05,.16)*(k>.75?1:.2)}}
@@ -126,7 +129,7 @@ export class Char{
   this.tris=tris;this.names=names;this.out=out;if(this.pal.length>64)throw Error('paleta '+this.pal.length);if(log)console.log(String(this.id).padStart(2,'0'),this.name,'tris',tris,'partes',P.length,'ossos',names.length,'mat',this.pal.length,((Date.now()-t0)/1000).toFixed(1)+'s');return this}
  restM(n){return this.F[n]||new T.Matrix4().setPosition(V(this.J[n]))}
  async glb(path,clips){const d=new Document(),buf=d.createBuffer(),sc=d.createScene(this.name);d.getRoot().setDefaultScene(sc);const nodes={};
-  for(const n of this.names){const p=this.par[n],m=(p?this.restM(p).clone().invert():new T.Matrix4()).multiply(this.restM(n)),t=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();m.decompose(t,q,s);nodes[n]=d.createNode(n).setTranslation(t.toArray()).setRotation(q.toArray());if(p)nodes[p].addChild(nodes[n]);else sc.addChild(nodes[n])}
+  for(const n of this.names){const p=this.par[n],m=(p?this.restM(p).clone().invert():new T.Matrix4()).multiply(this.restM(n)),t=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();m.decompose(t,q,s);nodes[n]=d.createNode(n).setTranslation(t.toArray()).setRotation(q.toArray()).setScale(n===this.oculto?[.001,.001,.001]:[1,1,1]);if(p)nodes[p].addChild(nodes[n]);else sc.addChild(nodes[n])}
   const ib=[];for(const n of this.names)ib.push(...this.restM(n).clone().invert().elements);const skin=d.createSkin('rig').setSkeleton(nodes.root).setInverseBindMatrices(d.createAccessor().setType('MAT4').setArray(new Float32Array(ib)).setBuffer(buf));this.names.forEach(n=>skin.addJoint(nodes[n]));
   const px=(f)=>png(64,1,Buffer.from(Array.from({length:64},(_,i)=>f(this.pal[i]||{c:'#000000',m:0,r:1})).flat()));
   const tx=(n,f)=>d.createTexture(n).setMimeType('image/png').setImage(new Uint8Array(px(f)));const bc=tx('paleta',m=>[...srgb(m.c),Math.round((m.a??1)*255)]),mr=tx('superficie',m=>[(m.d||0)*16,Math.round(m.r*255),Math.round(m.m*255),255]),mxs=1.25,em=tx('emissao',m=>m.e?[...srgb(m.e).map(v=>{const l=(v/255)**2.2*min(1,(m.s??1)/mxs);return Math.round(255*l**(1/2.2))}),255]:[0,0,0,255]);
