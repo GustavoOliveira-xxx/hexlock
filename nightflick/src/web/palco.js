@@ -1,5 +1,5 @@
 // Palco: uma skin, sete estados e câmera livre. Todo estado é reproduzível por passo fixo, então a linha do tempo pode voltar.
-import { T, lights } from './look.js'; import { Actor } from './motion.js'; import { Efeitos, eventos, ambiente } from './fx.js'; import { Inimigo, REACAO, SOM, DURA } from './inimigo.js';
+import { T, lights } from './look.js'; import { Actor } from './motion.js'; import { Efeitos, eventos, ambiente } from './fx.js'; import { carregarFinal } from './final.js'; import { FINAIS } from './finais.js';
 const { sin, cos, PI, min, max, abs, exp, tan } = Math, faixa = (t, a, b) => min(1, max(0, (t - a) / (b - a))), suave = u => u * u * (3 - 2 * u), DT = 1 / 60;
 const SOM_PODER = ['TCHARÃ!', 'PLIM!', 'VUOOM!', '...!', 'TÓIM!', 'OPA!', 'PUM!', 'FSSSH!', 'VUUM!', 'POU! POU!', 'BLUP!', 'SQUISH!', 'ZÁS!', 'SPLASH!', 'CHUÁÁÁ!', 'FIU... ZÁS!', 'FUÓÓÓ!', 'RRRUÁ!', 'FUUUSH!', 'CRACABUM!', 'ESCUREÇA!', 'BRILHE!', 'FLUTUUU...', 'VUÓÓÓM!', 'FIUUU!', 'TUM! CRÉC!', 'TLIM-TLIM!', 'TIC... TAC!', 'EU ORDENO!', 'ALELUIA!', 'FLOFT!', 'NHAC!', 'PUF-PUF!', 'UFFF...', 'GLUB BUM!', 'TUM-TUM-TUM!', 'DISCO!', 'SHHH...', 'FORTÍSSIMO!', 'FOOOLE!', 'ZIIIP!', 'CEIFA!', 'BRRR!', 'CRISTAAAL!', 'BUUU!', 'SPLOF!', 'RISC-RISC!', 'TOY-OY-OING!', 'FLIP-FLAP!', 'PLIM 1UP!', 'IIIRRÁ!', 'JULGADO!', 'CRAAACK!', 'SLIM! SLAM!', 'BZZZT!', 'TODAS NA MESA!', 'BRAVO!', 'SUMIU!', 'BOBO, EU?', 'SEIS E SEIS!', 'UUUUH...', 'PSSSST!', 'CRÁS!', 'BOA NOITE!', 'FAROOOL!', 'GRRRÁÁÁ!', 'FLAP-FLAP!', 'MUUUU!', 'RENASÇA!', 'TSSSSS...', 'CLANG!', 'CABUUUM!', 'POF!', 'FLUUUI!', 'CLIQUE!', 'JUSTIÇA!', 'CHOMP!', 'DOCINHO!', 'CLAC! CLAC!', 'LUUUZ!', 'BIP. TRUM!', 'TRAVESSURA!', 'UÍÍÍN!', 'FLORESÇA!', 'BRUUUM!', 'AO SEU DISPOR!'];
 export class Palco {
@@ -17,13 +17,15 @@ export class Palco {
   vestir(s, em) {
     this.h.clear(); this.s = s; this.h.add(s.scene); this.em = em; this.a = new Actor(s); this.forma = this.a.st.forma || s.info.shape || 'star'; for (let i = 0; i < 60; i++) this.a.update(DT); const b = new T.Box3(); this.h.position.set(0, 0, 0); this.h.rotation.set(0, 0, 0); s.scene.updateMatrixWorld(true); s.scene.traverse(o => { if (o.isSkinnedMesh) { o.computeBoundingBox(); b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); this.alt = max(2.3, b.max.y); this.larg = max(1.35, min(2, max(-b.min.x, b.max.x))); this.cores(em[0]); this.tocar('idle');
   }
+  // traz os adereços da finalização desta skin
+  async preparar() { const id = this.a.info.id; const p = await carregarFinal(id); if (this.a.info.id === id) this.props = p; return p; }
   // duração total do estado, já somando deslocamento ou reação do vilão
-  get dur() { const a = this.a, d = a.dur; if (this.estado === 'brake') return .62 + a_dur(a, 'brake') + .35; if (this.estado === 'fin') return max(d, this.golpe + DURA[this.reacao] + .7); return d; }
+  get dur() { const a = this.a, d = a.dur; if (this.estado === 'brake') return .62 + a_dur(a, 'brake') + .35; if (this.estado === 'fin') return max(d, this.golpe + FINAIS[a.info.id].d + .35); return d; }
   tocar(estado) {
     this.estado = estado; this.t = 0; this.fx.limpar(11 + (this.s.info.id || 0)); this.h.position.set(0, 0, 0); this.h.rotation.set(0, 0, 0); this.feito = {}; const a = this.a; a.evt = null; a.time = 0;
-    if (this.inimigo) this.inimigo.g.visible = false;
+    if (this.inimigo) { this.inimigo.voltar(); this.inimigo.g.visible = false; }
     if (estado === 'brake') { this.a.play('dash', true); this.h.rotation.y = PI / 2; this.h.position.x = -3.4; this.reset(); }
-    else if (estado === 'fin') { a.play('fin', false); this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.reacao = REACAO[a.names().fin] || a.names().fin || 'voa'; this.h.position.z = -.75; if (this.inimigo) { const e = this.inimigo; e.voltar(); e.g.position.set(0, 0, .9); e.g.rotation.y = PI - .5; e.a.time = 0; } }
+    else if (estado === 'fin') { a.play('fin', false); this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.h.position.z = -.75; if (this.inimigo) { const e = this.inimigo; e.g.visible = true; e.g.position.set(0, 0, .9); e.g.rotation.y = PI - .5; e.a.time = 0; } }
     else { a.play(estado, estado === 'idle'); if (estado === 'enter') this.reset(); }
     this.a.update(DT);
   }
@@ -36,9 +38,9 @@ export class Palco {
       const p = .62; if (t < p) { const u = t / p; this.h.position.x = -3.4 + 3.4 * u; this.h.position.y = 0; if (((t * 60) | 0) % 5 === 0) fx.jato(new T.Vector3(this.h.position.x - .4, .08, 0), 'dust', ['#efe6d6', em[1] || em[0]], { n: 2, vel: 1, vida: .45, grav: -.4, tam: .7, dir: new T.Vector3(-1, .4, 0), abre: .3 }); }
       else { this.uma('freio', () => { a.play('brake', false); fx.jato(new T.Vector3(.35, .08, 0), 'dust', ['#efe6d6', '#cfc4b4'], { n: 16, vel: 2.8, vida: .6, grav: .5, dir: new T.Vector3(1, .35, 0), abre: .55 }); fx.jato(new T.Vector3(.4, .1, 0), this.forma, em, { n: 9, vel: 2.6, vida: .8 }); fx.onda(new T.Vector3(.1, .05, 0), em[0], { ate: 1.3 }); this.fala(a.clip.som || 'TAC!', new T.Vector3(.9, .9, 0)); }); const u = t - p; this.h.position.x = .3 * (1 - exp(-u * 13)) * (1 - suave(faixa(u, .55, 1.15))); this.h.rotation.y = PI / 2 * (1 - suave(faixa(u, .85, 1.45))); }
     } else if (this.estado === 'fin') {
-      const e = this.inimigo; if (t > this.golpe - .45 && e) e.assustar();
-      if (t >= this.golpe) this.uma('golpe', () => { const p = new T.Vector3(0, .85, .9); if (e) { const al = this.reacao === 'engole' ? new T.Vector3(0, 1.9, .55) : this.reacao === 'laco' ? new T.Vector3(0, .4, -.75) : new T.Vector3(0, 1.1, .85); const loc = al.sub(e.g.position).divideScalar(e.esc).applyAxisAngle(new T.Vector3(0, 1, 0), -e.g.rotation.y); if (this.reacao === 'voa') e.g.rotation.y = PI; e.reagir(this.reacao, loc); } fx.jato(p, this.forma, em, { n: 26, vel: 3.8, vida: .9 }); fx.jato(p, 'spark', ['#fff6dc', em[0]], { n: 12, vel: 4.6, vida: .45, grav: 0, tam: .9 }); fx.onda(new T.Vector3(0, .06, .9), em[0], { ate: 1.7 }); if (this.reacao === 'voa') fx.raio(new T.Vector3(0, 1.05, -.1), new T.Vector3(0, .95, 3.4), em[0], { r: .13 }); this.fala(a.clip.som || SOM[a.names().fin] || 'POF!', new T.Vector3(0, 2.0, 1.1), 1); });
-      if (e && !e.fora) { const era = e.fora; e.passo(dt, fx, em, this.forma); if (e.fora && !era) this.fala('POF!', e.in.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, .5, 0))); }
+      const e = this.inimigo; if (e && t > this.golpe - .45) e.assustar();
+      if (t >= this.golpe) this.uma('golpe', () => { const p = new T.Vector3(0, .85, .9); if (e) e.finalizar(a.info.id, this.props, this.cena, { yaw: 0, plateia: 1.02, em, forma: this.forma, fx, fala: (x, q, f) => this.fala(x, q, f), heroi: a }); fx.jato(p, this.forma, em, { n: 18, vel: 3.8, vida: .8 }); fx.jato(p, 'spark', ['#fff6dc', em[0]], { n: 10, vel: 4.6, vida: .45, grav: 0, tam: .9 }); fx.onda(new T.Vector3(0, .06, .9), em[0], { ate: 1.7 }); this.fala(a.clip.som || 'POF!', new T.Vector3(0, 2.0, .3), 1); });
+      if (e && !e.fora) e.passo(dt, posar);
     } else {
       const h = a.clip.hit; if (this.estado === 'power' && h && t * (a.clip.free ? 1 : a.speed) >= h) this.uma('poder', () => { const p = a.b.power ? a.b.power.getWorldPosition(new T.Vector3()) : new T.Vector3(0, 1.6, .8); fx.jato(p, this.forma, em, { n: 30, vel: 3.4, vida: 1.2, grav: 1.6, raio: .25 }); fx.jato(p, 'spark', ['#fff6dc', em[0]], { n: 10, vel: 4, vida: .5, grav: 0 }); fx.onda(new T.Vector3(0, .05, 0), em[0], { ate: 2.1, vida: .7 }); this.fala(a.clip.som || SOM_PODER[a.info.id] || 'ZUM!', p.clone().add(new T.Vector3(0, .45, 0)), 1); });
     }
