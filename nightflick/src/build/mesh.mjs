@@ -5,7 +5,7 @@ const {ceil,max,min,abs,hypot}=Math;
 export function meshSDF(f,o={}){
  const h=f.h||o.h||.014,b=f.b,m=h*2.2,N=f.N?f.N.map(n=>n-1):[0,1,2].map(i=>max(3,ceil((b[i+3]-b[i]+2*m)/h))),O=f.org||[b[0]-m,b[1]-m,b[2]-m];
  const [nx,ny,nz]=N,sx=nx+1,sy=ny+1,sz=nz+1;if(sx*sy*sz>4e7)throw Error('grade enorme '+N);
- const V=new Float32Array(sx*sy*sz).fill(1e3),K=8,R=K*h*.87*1.5+h;const act=[];
+ const V=new Float32Array(sx*sy*sz).fill(1e3),K=8,R=K*h*.87*(o.larga?3:1.5)+h;const act=[];
  for(let k=0;k<nz;k+=K)for(let j=0;j<ny;j+=K)for(let i=0;i<nx;i+=K){
   const d=f(O[0]+(i+K/2)*h,O[1]+(j+K/2)*h,O[2]+(k+K/2)*h);if(abs(d)>R&&!(f.grade&&d<0))continue;act.push([i,j,k]);
   for(let c=k;c<=min(k+K,nz);c++)for(let q=j;q<=min(j+K,ny);q++)for(let a=i;a<=min(i+K,nx);a++){const id=a+sx*(q+sy*c);if(V[id]===1e3)V[id]=f(O[0]+a*h,O[1]+q*h,O[2]+c*h)}}

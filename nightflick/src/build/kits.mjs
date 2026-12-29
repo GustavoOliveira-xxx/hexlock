@@ -74,6 +74,10 @@ export {meshSDF};
 export {Q,Char,M,T,join,xf,sheet,lathe,flat};
 // ---------- flores, engrenagens, notas
 export const rose=(R,o={})=>{const n=o.n??15,l=[];for(let i=0;i<n;i++){const t=i/(n-1),a=i*2.4,r=R*(.1+.32*t),L=R*(.62+.5*t),W=R*(.34+.34*t);l.push(xf(petal(L,W,{a:.02+t*.55*(o.open??1),curl:.12+.4*t*(o.open??1),cup:.9-.4*t,wav:.012*R/.2}),mx(0,0,0,0,a,0).multiply(mx(0,-R*.35*t*.4,r*.55))))}return l};
+// aba de chapéu: superfície contínua com borda enrolada; w(x,z,r,a)=altura, R(a)=raio externo
+export const aba=(w,R,r0=.28,o={})=>{const Rf=typeof R==='function'?R:()=>R,t=o.t??.034,e=o.e??.022,P=(a,r)=>{const x=r*sin(a)*(o.sx??1),z=r*cos(a)*(o.sz??1)+(o.dz??0);return [x,w(x,z,r,a),z]};const n=o.n??88;const f=(u,v)=>{const a=PI+u*2*PI;return P(a,lerp(r0,Rf(a),v))};return {f:sheet(f,n,9,t),b:tuboF(Array.from({length:n},(_,i)=>f(i/n,1)),e)}};
+// tubo fechado em malha direta (bordas e vivos lisos)
+export const tuboF=(p,r,m=9)=>{const n=p.length,P=[],N=[],I=[],V=T.Vector3,q=p.map(v=>new V(...v)),up=new V(0,1,0);for(let i=0;i<n;i++){const t=q[(i+1)%n].clone().sub(q[(i+n-1)%n]).normalize(),s=new V().crossVectors(up,t).normalize(),u=new V().crossVectors(t,s);for(let j=0;j<m;j++){const a=j/m*2*PI,d=s.clone().multiplyScalar(cos(a)).addScaledVector(u,sin(a));N.push(d.x,d.y,d.z);P.push(q[i].x+d.x*r,q[i].y+d.y*r,q[i].z+d.z*r)}}for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m,c=((i+1)%n)*m+j,d=((i+1)%n)*m+(j+1)%m;I.push(a,b,d,a,d,c)}return {pos:new Float32Array(P),nor:new Float32Array(N),idx:new Uint32Array(I)}};
 export const flower=(R,n,o={})=>Array.from({length:n},(_,i)=>xf(petal(R,o.w??R*2.6/n,{a:o.a??1.0,curl:o.curl??.12,cup:o.cup??.5,tip:o.tip??0}),mx(0,0,0,0,i/n*2*PI+(o.off||0),0).multiply(mx(0,0,R*.08))));
 export const note2=(s)=>u2(t2(circ(.26*s,0,0,1.35),-.32*s,-.62*s,.35),poly([[-.06*s,-.55*s],[.06*s,-.55*s],[.06*s,.75*s],[-.06*s,.75*s]]),cpoly([[-.06*s,.78*s],[.12*s,.5*s],[.42*s,.3*s],[.5*s,-.05*s],[.34*s,.12*s],[.06*s,.3*s]],4));
 export const cloverTrim=0;

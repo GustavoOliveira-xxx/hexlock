@@ -21,7 +21,7 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 
 ## Limites e falhas conhecidas
 
-- **Peso para celular:** média de 69 mil triângulos, máximo de 91 mil (Fênix). Ficou mais pesado que a versão anterior (média de 47 mil). Dez skins passam de 80 mil: Carmesim, Faraó Digital, Dragão Imperial, Monarca, Carnívora, Revenant, Extinção, Ópera, Leão e Fênix. Não há versões de menor detalhe (LOD).
+- **Peso para celular:** média de 60 mil triângulos, máximo de 104 mil (Leão). Doze skins passam de 80 mil: Carmesim, Faraó Digital, Ronin, Xogum, Carnívora, Geada, Sketch, Extinção, Ópera, Leão, Fênix e Florada. Não há versões de menor detalhe (LOD).
 - **Movimentos:** lobby e poder são exclusivos de cada skin. Entrada, travessura, vitória, impacto e finalização vêm de uma biblioteca comum, com postura, ritmo, peso e efeitos próprios.
 - **Inspeção por quadros:** cada estado de ação foi visto em um quadro por skin, e alguns movimentos em sequência. Atravessamentos rápidos podem existir.
 - **Pegada:** em parte das skins o item desliza até 0,11 unidade dentro da mão (altura do boneco: cerca de 2,8).

@@ -4,14 +4,15 @@
 - `dist/animados/NN.glb`: skin com malha, esqueleto e sete animações. `dist/manifesto.json` descreve todas.
 - `dist/glb/NN.glb`: skin sem animação gravada, usada pela galeria (o movimento é calculado na página).
 - `dist/blender/`: cinco skins em `.blend`. As demais saem com os comandos abaixo.
-- `src/molde/`: fonte editável dos personagens. Parte do gerador original do projeto (`projeto-original.js`, sem alteração) e funde as peças em volumes contínuos; `rostos.js` tem as expressões e `skins.mjs` os ajustes por personagem.
+- `src/dna/` e `src/skins/`: fonte editável de 79 personagens, cada um com corpo, rosto e roupa próprios. `src/skins/*.mjs` tem o desenho de cada um, `src/dna/base.mjs` o acabamento comum (malha, mangas, calças, botas) e `src/dna/costas.mjs` os detalhes das costas.
+- `src/molde/`: fonte dos outros 7 (Esmeralda, Overclock, Singularidade, Extinção, Original, Ferrão e Demolidor), feitos sobre o gerador original do projeto (`projeto-original.js`, sem alteração).
 - `src/web/atos.js`: lobby e poder exclusivos de cada skin. `src/web/clips.js`: biblioteca dos outros cinco estados.
-- `src/skins/`, `src/build/build.mjs` e `src/build/sets.mjs`: primeira versão da coleção, guardada só como histórico. Não rode, ela sobrescreve `dist/glb/`.
+- `src/build/build.mjs` e `src/build/sets.mjs`: histórico. Não rode, sobrescrevem `dist/glb/`.
 - `docs/MATRIZ.md`, `docs/RELATORIO-QA.md`, `docs/fichas/`: catálogo, testes e folhas de revisão.
 
 Comandos, dentro desta pasta, após `npm install`:
 
-- Refazer uma skin: `node src/molde/build.mjs 37`
+- Refazer uma skin: `node src/dna/build.mjs 37`. Para 0, 6, 23, 52, 75, 78 e 80, use `node src/molde/build.mjs 0`. Rodar o `molde` com outro número troca o personagem pela versão antiga.
 - Gravar animações: `node src/build/grava.mjs`
 - Conferir: `node src/build/clipcheck.mjs` e `node src/build/varre.mjs`
 - Atualizar a matriz: `node src/build/matriz.mjs`
