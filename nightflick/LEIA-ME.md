@@ -1,6 +1,6 @@
 # NightFliCK: 86 skins, finalizações, inimigos, cenários e fases
 
-- `dist/NightFliCK-offline.html`: protótipo com as seis abas em um único arquivo (cerca de 63 MB), abre sem internet.
+- `dist/NightFliCK-offline.html`: protótipo com as sete abas em um único arquivo (cerca de 63 MB), abre sem internet.
 - `dist/animados/NN.glb`: skin com malha, esqueleto e sete animações. `dist/manifesto.json` descreve todas.
 - `dist/glb/NN.glb`: skin sem animação gravada, usada pela galeria (o movimento é calculado na página).
 - `dist/blender/`: cinco skins em `.blend`. As demais saem com os comandos abaixo.
@@ -8,8 +8,10 @@
 - `src/molde/`: fonte dos outros 7 (Esmeralda, Overclock, Singularidade, Extinção, Original, Ferrão e Demolidor), feitos sobre o gerador original do projeto (`projeto-original.js`, sem alteração).
 - `src/atuacao/*.txt`: a pose e as partituras de movimento de cada skin, nos sete estados. `node src/build/atos.mjs` gera `src/web/atos.js` a partir delas. `src/web/motion.js` executa as partituras e `src/web/clips.js` é só reserva antiga.
 - `src/web/finais-{a,b,c,d}.js`: as 86 finalizações. `src/web/final.js` é o palco delas e `src/finais/` esculpe os adereços (`dist/finais/`).
-- `src/inimigos/`: os 14 inimigos (`dist/inimigos/`). `src/cenarios/`: os dez mundos (`dist/cenarios/`), montados por `src/web/cenario.js`.
+- `src/inimigos/`: os 14 inimigos e a gata Ticket (`dist/inimigos/`). `src/cenarios/`: os dez mundos (`dist/cenarios/`), montados por `src/web/cenario.js`.
 - `src/web/regras.js`: regras do jogo e resolvedor. `src/web/fases.js`: as 30 fases. `src/web/jogo.js`: o jogo na tela. `src/web/textos.js`: textos das abas.
+- `src/web/cinema.js`: a cena Final Cut do último inimigo. `src/web/saque.js`: como cada skin pega o item. `src/web/plano.js` e `src/web/desbloqueio.js`: as duas propostas. `src/build/economia.mjs`: simulação do desbloqueio (gera `src/web/economia.js`).
+- `src/idioma/`: nomes, golpes e onomatopeias em inglês. `src/build/gerar.mjs` procura fases novas e `src/build/montafases.mjs` monta as 30.
 - `src/build/build.mjs` e `src/build/sets.mjs`: histórico. Não rode, sobrescrevem `dist/glb/`.
 - `docs/MATRIZ.md`, `docs/RELATORIO-QA.md`, `docs/fichas/`: catálogo, testes e folhas de revisão.
 

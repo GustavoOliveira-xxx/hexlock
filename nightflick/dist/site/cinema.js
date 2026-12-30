@@ -10,7 +10,7 @@ else if(modo<2.5){vec2 q=mat2(.8,-.6,.6,.8)*p*13.;q.y-=t*.7;vec2 c=fract(q)-.5;k
 else if(modo<3.5){float f=p.x*.5+p.y;f=fract(f*2.2-t*.18);float m=step(.12,f)*step(f,.88);float s=step(.35,fract((p.x-p.y*.5)*9.+t*.4));k=m*.55+(1.-m)*s;}
 else if(modo<4.5){float z=abs(fract(p.x*2.6+.5)-.5)*.5;k=smoothstep(.0,.03,sin((p.y+z)*22.-t*2.4));}
 else{float s=floor(g*26.);float q=fract(h(vec2(s,1.))+r*.55-t*(.5+h(vec2(s,3.))));k=smoothstep(.9,1.,q)*step(.35,h(vec2(s,7.)))*smoothstep(.08,.3,r);}
-vec3 c=mix(a,b,k*(.12+.22*forca));c+=b*.34*forca*exp(-r*2.6);c*=1.-.6*smoothstep(.3,1.15,r);gl_FragColor=vec4(c,1.);
+vec3 c=mix(a,b,k*(.12+.22*forca));c+=b*.34*forca*exp(-r*2.6);float n=0.,q=.5;vec2 u=p*2.2+vec2(t*.05,-t*.09);for(int i=0;i<4;i++){vec2 e=floor(u),f=fract(u);f=f*f*(3.-2.*f);n+=q*mix(mix(h(e),h(e+vec2(1,0)),f.x),mix(h(e+vec2(0,1)),h(e+vec2(1,1)),f.x),f.y);u=u*2.1+3.7;q*=.5;}c*=mix(.16,.95,smoothstep(.28,.72,n)*(1.-.72*smoothstep(.15,1.05,r)));gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`;
 export class Cinema {

@@ -13,12 +13,14 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 | Movimento medido (trajetória de corpo, cabeça e mãos) | nenhum par idêntico; o par mais próximo é o lobby de Dragão Imperial e Monarca |
 | Inspeção visual de rosto, mão do item, poder e costas | 86 skins, folhas `fichas/detalhes-*.jpg` |
 | Inspeção visual de um quadro de cada estado de ação | 86 skins, folhas `fichas/estados-*.jpg` |
-| Item na mão | nenhuma skin com item dentro do corpo acima de 0,06; um só toque acima de 0,03 (Micélio, travessura, 0,059) |
-| Finalizações | 86 de 86 sem valor inválido, sem erro e com o inimigo fora de cena no fim, cada uma contra um dos 14 inimigos (`finais.mjs`); todas vistas em sequência de quadros contra a Sombra |
+| Item na mão | nenhum item surge na mão: as skins com item fazem o gesto de pegar, medido quadro a quadro (`audita.mjs`), e nenhuma mão gira de repente |
+| Finalizações | 86 de 86 sem valor inválido, sem erro e com o inimigo fora de cena no fim, cada uma contra dois dos 14 inimigos (`finais.mjs`); todas vistas em sequência de quadros contra a Sombra |
 | Trinta fases | mínimo de jogadas provado por busca (`fases.mjs`) e cada fase vencida na página com o mínimo, com 10 skins, desfazer e reiniciar (`joga.mjs`) |
-| As quatro derrotas (visto, buraco, trem, alcançado) | mostram o motivo e desfazer devolve o jogo (`joga.mjs derrotas`) |
-| Seis abas, troca rápida, endereço de cada aba | passaram (`teste.mjs`, `teste2.mjs`) |
+| As cinco derrotas (visto, buraco, trem, alcançado, gata) | mostram o motivo e desfazer devolve o jogo (`joga.mjs derrotas`) |
+| Sete abas, troca rápida, endereço de cada aba | passaram (`teste.mjs`, `teste2.mjs`) |
 | Página em 1280, 720 e 390 px, todas as abas | sem erro, sem rolagem lateral, botões com 44 px |
+| Cena final (Final Cut) | vista em quadros com 9 skins (Vintage, Ronin, Ferreiro, Eclipse, Maestro, Obsidiana, Acordeão, Arcade, Mamute), em pé e deitado; nas outras 77 só roda sem erro o que elas dividem com a finalização |
+| Tela de jogo no celular | vista em pé (390 × 844) e deitada (844 × 390), sem texto sobre o tabuleiro |
 | Controles (teclado, giro, zoom, linha do tempo, busca) | passaram |
 | Versão offline aberta por arquivo, sem rede | passou |
 | Leitura no Blender | 5 skins (0, 1, 2, 8, 43), 7 ações cada; as outras 81 não foram abertas |
@@ -27,6 +29,9 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 
 - **Peso para celular:** média de 64 mil triângulos, máximo de 110 mil (Leão). Há 19 skins acima de 80 mil. Não há versões de menor detalhe (LOD).
 - **Movimentos:** cada skin tem partitura própria nos sete estados. O motor que as executa (respiração, inércia, encaixe do item na mão) é comum a todas.
+- **Item encostando no corpo:** no freio de Shogun (0,13) e parado de Comet (0,08) o item ainda toca o quadril de leve.
+- **Punhos:** 16 skins passam de 115 graus por um instante, quase sempre no primeiro quadro do freio.
+- **Economia do desbloqueio:** é simulação com tempos supostos, não medição de jogadores.
 - **Pés:** em cinco skins (Kitsune, Micélio, Toxic, Inkborn e Pixel) a referência do pé desce até 0,16 abaixo do chão enquanto o corpo achata.
 - **Inspeção por quadros:** cada estado de ação foi visto em um quadro por skin, e alguns movimentos em sequência. Atravessamentos rápidos podem existir.
 - **Item e corpo:** medido contra um volume aproximado do corpo, a cada 1/30 s. Contato com roupa solta não entra na medida.
