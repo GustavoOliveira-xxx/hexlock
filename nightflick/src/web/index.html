@@ -173,7 +173,7 @@ body.emCena #cena{position:fixed;inset:0;z-index:5}body.emCena #painelJogo,body.
 #titulo span{display:inline-block;margin-top:14px;padding:7px 16px;background:#fff3d8;color:#120d1a;font:400 clamp(18px,5vw,30px)/1.1 "Bowlby One",Impact,sans-serif;border-radius:8px;animation:bate .5s .28s cubic-bezier(.2,1.5,.4,1) both}#titulo p{margin:12px 0 0;font-weight:700;text-shadow:0 1px 6px #000;animation:bate .4s .5s both}
 @keyframes bate{from{transform:scale(2.4);opacity:0}}
 #cine.fecha::after{content:"";position:absolute;inset:0;background:#08060e;animation:escurece .28s both}@keyframes escurece{from{opacity:0}}
-/* moedas, prêmio, coleção e máquina de bolinha */
+/* moedas, prêmio, coleção e máquina */
 .saldo{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:17px}.saldo svg,#moedaHud svg,.linhaMoeda svg,#mapa em svg{width:26px;height:26px;flex:none}
 #placa{grid-column:1/-1;justify-self:center;display:flex;gap:6px;align-items:center;margin-top:2px}#placa #alvos{margin:0}
 #moedaHud{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 9px;border-radius:14px;background:#4a4166d9;font-size:14px}#moedaHud:not(.tem) svg{filter:grayscale(1) brightness(.75)}#moedaHud.tem{background:#6b4a12e6}#moedaHud b{font-weight:700;white-space:nowrap}#cena:has(#fimFase:not([hidden])) #placa{visibility:hidden}
@@ -269,7 +269,7 @@ body[data-v=colecao]{grid-template-rows:auto minmax(0,42fr) minmax(0,58fr)}body[
     <div id="painelPalco" style="display:grid;gap:10px">
       <div id="estados" role="group" aria-label="Animations"></div>
       <div class="linha" id="linhaFinal" hidden><button id="verCena" class="forte">Watch the Final Cut</button><button id="denovo">Watch again</button><button id="antesSkin">Previous</button><button id="depoisSkin">Next</button><select id="alvo" aria-label="Enemy taking the hit"></select><button id="todosFinais" aria-pressed="false">Play them all</button></div>
-      <div class="linha" id="linhaColecao" hidden><button id="equipa" class="forte">Equip</button><button id="verFicha">Card</button><button id="jogaColecao">Play</button><button id="verPoder">See power</button></div>
+      <div class="linha" id="linhaColecao" hidden><button id="equipa" class="forte">Equip</button><button id="verFicha">Card</button><button id="jogaColecao">Play</button><button id="verPoder">Power</button></div>
       <div class="linha" id="linhaTempo"><button id="toca" aria-pressed="false">Pause</button><input id="tempo" type="range" min="0" max="1" step="0.001" value="0" aria-label="Animation position"><select id="vel" aria-label="Speed"><option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select></div>
       <div class="linha" id="opcoes"><button id="todas">See all 86</button><button id="repete" aria-pressed="false">Loop</button><button id="compara" aria-pressed="false">Compare with previous</button><button id="camJogo" aria-pressed="false">Game camera</button><button id="passa" aria-pressed="false">Parade</button></div>
     </div>

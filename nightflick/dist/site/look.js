@@ -26,7 +26,8 @@ const guardados = new Map();
 export async function bytes(url) {
   if (guardados.has(url)) return guardados.get(url);
   const dentro = globalThis.NF_ARQUIVOS?.[url]; let ab;
-  if (dentro) { const b = atob(dentro), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); ab = u.buffer; }
+  if (dentro) { const b = atob(dentro), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); ab = u.buffer;
+    if (u[0] === 31 && u[1] === 139) ab = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
   else { const r = await fetch(url); if (!r.ok) throw Error(url + ' ' + r.status); ab = await r.arrayBuffer(); }
   guardados.set(url, ab); if (guardados.size > 16) guardados.delete(guardados.keys().next().value); return ab;
 }

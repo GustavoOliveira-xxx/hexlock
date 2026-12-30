@@ -8,7 +8,7 @@
 | Quadros e fragmentos de skin | Removidos |
 | Daily Show, presença diária | Removido |
 | Oito skins pagas e Director's Pass | Removidos. As oito passaram para o gacha gratuito |
-| Audition, skins por estrelas | Removida. Estrelas ficaram só como recorde pessoal |
+| Audition, skins por estrelas | Removida. Depois, as estrelas saíram do jogo inteiro |
 | Skins secretas | Removidas. Origem e prévia de todas ficam à vista |
 | Lançamento com 40 skins e 46 em eventos | Removido. As 86 entram juntas |
 | Uma skin por mundo, na fase 12 | Virou duas por mundo, nas fases 6 e 12 |
@@ -22,7 +22,7 @@ Arquivos apagados: `src/web/desbloqueio.js`, `src/web/economia.js`, `src/build/e
 - Mundo 1 completo: 12 fases com moeda e marcos em 1-06 (Vintage) e 1-12 (Inkborn).
 - Uma fase avançada, "Double Exposure", com luz própria e peças de outros mundos.
 - Peças novas: moeda, carrinho de pipoca que empurra, chiclete, cordão de mão única, porta de rolo e susto que passa adiante.
-- Aba Collection: 86 skins, origem, prévia em 3D, filtros, equipar, máquina de bolinha e ficha de cada personagem.
+- Aba Collection: 86 skins, origem, prévia em 3D, filtros, equipar, máquina de tokens, token e carta de cada personagem.
 - Aba Progressão: tabela, simulador e modo de demonstração que não toca no progresso real.
 - Mapa com moedas pendentes, prêmio visível antes de jogar e painel de fim de fase com a skin nova.
 
@@ -31,7 +31,7 @@ Arquivos apagados: `src/web/desbloqueio.js`, `src/web/economia.js`, `src/build/e
 - 36 fases oficiais novas (2-01 a 4-12), uma moeda em cada, skins fixas nas fases 6 e 12. Os ensaios antigos desses mundos saíram.
 - Peças novas: segundo trilho, mala, catraca, trem expresso, regador e terra molhada, planta carnívora, pólen, cipó que cresce, balão, argola, cabines, algodão-doce, carrinho que repete a direção e o pódio.
 - Travamento do Play corrigido. Causa: uma jogada feita durante a animação era guardada e apagada no mesmo instante, e o jogo ficava esperando para sempre. Agora ela entra quando o turno acaba, e há uma rede de proteção que devolve o controle se uma animação falhar.
-- Gacha virou máquina de bolinha em 3D: uma bolinha por skin que falta. A skin é gravada antes de a manivela girar, e a cena pode ser pulada. Sem contagem regressiva, quase-acerto ou aposta de habilidade.
+- Gacha é a Cast-O-Matic (nome de trabalho): uma máquina própria do jogo, com dois rolos de filme que são os olhos e um tambor com um token por skin que falta. A skin é gravada antes de a manivela girar, e a cena pode ser pulada. Sem contagem regressiva, quase-acerto ou aposta de habilidade.
 - Ficha dos 86 personagens: título, história curta, item, poder, golpe final, do que gosta e o que detesta. Textos em `src/idioma/fichas-en.txt`.
 
 ## Testes rodados
@@ -67,4 +67,4 @@ As sequências normal e com moeda de cada fase estão em `solucoes.md`.
 4. **"Wet Floor" virou "Bubblegum".** O piso molhado não mudava nada, porque quem foge já corre até a borda.
 5. **"Pass It On"** agora é o susto que passa de uma Sombra para outra ao esbarrar. A regra anterior já acontecia sozinha.
 6. **A campanha avançada abre após o mundo 1 no protótipo.** No jogo completo, só após o mundo 10.
-7. **Estrelas** ficam como recorde pessoal, sem prêmio: aprovado.
+7. **Estrelas** saíram do jogo a pedido do Gustavo: não há nota por número de jogadas.

@@ -14,7 +14,9 @@ O que o jogo usa de verdade está em `src/web/colecao.js` (origens, custo e quan
 | Moeda | Uma por fase, com ID próprio, 200 no total. Só vale se a fase for vencida com ela na mão |
 | Abertura | 2 moedas. Uma skin do gacha que ainda falta, mesma chance para todas |
 | Sobra | 70 moedas, guardadas sem prazo para extras por escolha direta |
-| Estrelas | Recorde pessoal. Não dão nada |
+| Estrelas | Não existem. O jogo não dá nota por número de jogadas |
+| Token | Broche redondo com a cabeça do personagem. Pegar o token é liberar o personagem |
+| Golpe | O herói para na casa anterior à do inimigo derrotado, em todas as fases |
 | Skins | Não mudam alcance, colisão, número de jogadas nem solução |
 
 Não existe farm, tarefa diária, compra, anúncio, passe, fragmento, repetida nem evento com prazo. A campanha segue mesmo sem pegar moeda nenhuma, e a moeda esquecida pode ser buscada depois.
@@ -37,7 +39,7 @@ Conferido com o código do jogo em `simulacao-economia.md`: 9 de 86 ao fim do mu
 
 | Etapa | Entrega | Só avança quando |
 |---|---|---|
-| 1. Protótipo (feito) | Mundo 1 com 12 fases, dois marcos, uma fase avançada, coleção, máquina de bolinha e gravação | 20 skins aprovadas |
+| 1. Protótipo (feito) | Mundo 1 com 12 fases, dois marcos, uma fase avançada, coleção, máquina de tokens e gravação | 20 skins aprovadas |
 | 2. Teste com pessoas | Mundo 1 jogado por gente que nunca viu o jogo, no iPhone | A pessoa entende a moeda e a abertura sem explicação, e nenhuma fase trava a maioria |
 | 3. Mundos 2 a 4 (feito, falta sua revisão) | 36 fases com moeda | Cada fase com as duas soluções provadas e revisão sua por mundo |
 | 4. Mundos 5 a 7 | 36 fases | O mesmo |

@@ -15,11 +15,14 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 | Inspeção visual de um quadro de cada estado de ação | 86 skins, folhas `fichas/estados-*.jpg` |
 | Item na mão | nenhum item surge na mão: as skins com item fazem o gesto de pegar, medido quadro a quadro (`audita.mjs`), e nenhuma mão gira de repente |
 | Finalizações | 86 de 86 sem valor inválido, sem erro e com o inimigo fora de cena no fim, cada uma contra dois dos 14 inimigos (`finais.mjs`); todas vistas em sequência de quadros contra a Sombra |
-| Quarenta fases | mínimo de jogadas provado por busca (`fases.mjs`), com e sem moeda nas 13 prontas, e cada fase vencida na página com o mínimo, com 10 skins, desfazer e reiniciar (`joga.mjs`) |
+| 67 fases com a regra nova (herói para na casa anterior ao inimigo) | solução provada por busca (`fases.mjs`), com e sem moeda nas 49 prontas, e cada fase vencida na página, com desfazer e reiniciar (`joga.mjs`) |
 | As cinco derrotas (visto, buraco, trem, alcançado, gata) | mostram o motivo e desfazer devolve o jogo (`joga.mjs derrotas`) |
 | Oito abas, troca rápida, endereço de cada aba | passaram (`teste.mjs`, `teste2.mjs`) |
+| Tela inicial, ingresso, mapa, máquina e revelação | vistos em 390 × 844; tela inicial e ingresso também em 1280 × 800 e 844 × 390 |
 | Página em 1280, 720 e 390 px, todas as abas | sem erro, sem rolagem lateral, botões com 44 px |
-| Cena final (Final Cut) | vista em quadros com 9 skins (Vintage, Ronin, Ferreiro, Eclipse, Maestro, Obsidiana, Acordeão, Arcade, Mamute), em pé e deitado; nas outras 77 só roda sem erro o que elas dividem com a finalização |
+| Cena final (Final Cut) | 86 cenas próprias, todas vistas em folha de quadros contra a Sombra e rodadas do começo ao fim na página (`cenas.mjs`); 5 vistas contra outro inimigo e 4 em formato largo |
+| Tokens | 86 vistos um a um; 640 px cada um, e folha de 240 px por token para as listas |
+| Corridas | 86 ciclos próprios, com aura e rastro por skin |
 | Economia, gravação e gacha | 22 testes de regra (`progresso.mjs`) e 31 na página (`fluxo.mjs`): toque triplo, recarregar no meio, falta de espaço, moeda recuperada depois |
 | Skins não mudam o puzzle | a fase 1-01 vencida com as 86, mesmo resultado no tabuleiro (`elenco.mjs`) |
 | Tela de jogo no celular | vista em pé (390 × 844) e deitada (844 × 390), sem texto sobre o tabuleiro |
@@ -29,7 +32,7 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 
 ## Limites e falhas conhecidas
 
-- **Peso para celular:** média de 64 mil triângulos, máximo de 110 mil (Leão). Há 19 skins acima de 80 mil. Não há versões de menor detalhe (LOD).
+- **Peso para celular:** média de 64 mil triângulos, máximo de 110 mil (Leão). Há 19 skins acima de 80 mil. No tabuleiro o jogo usa versões leves (`dist/leve`), e a completa só aparece de perto.
 - **Movimentos:** cada skin tem partitura própria nos sete estados. O motor que as executa (respiração, inércia, encaixe do item na mão) é comum a todas.
 - **Item encostando no corpo:** no freio de Shogun (0,13) e parado de Comet (0,08) o item ainda toca o quadril de leve.
 - **Punhos:** 16 skins passam de 115 graus por um instante, quase sempre no primeiro quadro do freio.
@@ -39,7 +42,8 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 - **Item e corpo:** medido contra um volume aproximado do corpo, a cada 1/30 s. Contato com roupa solta não entra na medida.
 - **Finalizações contra outros inimigos:** a checagem automática cobre um inimigo por skin. A combinação completa (86 × 14) não foi testada.
 - **Fases:** 49 das 200 estão prontas, mais 18 ensaios sem moeda. O mínimo de jogadas é provado, mas a dificuldade para uma pessoa ainda não foi testada com jogadores.
-- **Peso do jogo:** um cenário com personagem e inimigos passa de 170 mil triângulos, chegando a cerca de 300 mil. Precisa de versão leve antes do celular.
+- **Peso do jogo:** com as versões leves, uma fase desenha entre 160 mil e 317 mil triângulos, com menos de 1 ms de processamento por quadro no contêiner. Falta medir no iPhone.
+- **Vídeo de referência:** o YouTube bloqueou a reprodução daqui. A comparação com o jogo do Jason usou quatro imagens do vídeo, texto da Wikipédia e a descrição do Gustavo.
 - **GLB animado:** os inimigos, os adereços das finalizações, as partículas e as onomatopeias são do motor da página e não estão dentro do GLB.
 - **Som:** não há áudio.
 - **Aprovação artística final:** pendente, é do Gustavo.
