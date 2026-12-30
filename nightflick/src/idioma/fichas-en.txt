@@ -1,0 +1,87 @@
+# id|title|bio|loves|hates  fichas de personagem mostradas no jogo
+0|The First Trick|Walked on stage one night to pull a card and never left. Every show starts and ends with the hat.|A front row that gasps|People who say "I know how you did it"
+1|The Velvet Goodbye|Sends roses before every visit. Nobody has ever dared to send them back.|Handwritten letters|Plastic flowers
+2|Keeper of the Sky Map|Reads tomorrow in the stars and still arrives late today.|Cloudless nights|Streetlights
+3|The Last Silent Star|Stepped out of a reel from 1922. Has not said a word since, and has never needed one.|Live piano|Talking in the theater
+4|Nobody's Puppet|Cut the strings years ago and kept them as a souvenir.|Improvising|Being told where to stand
+5|King of the Last Lap|Smells like rubber and trouble. Brakes are a personal insult.|Hairpin turns|Speed bumps
+6|The Overheated Genius|Runs four times faster than recommended and explains it eight times faster.|A cold fan at 3 a.m.|"Have you tried turning it off?"
+7|The Low-Count Legend|Every edge is on purpose. Smooth surfaces are for people with nothing to say.|Perfect symmetry|Rounding errors
+8|Ruler of the Neon Nile|Slept four thousand years and woke up with better reception than anyone.|Gold cables|Pop-up curses
+9|The One-Coin Champion|Finished the cabinet, signed the high score and moved in.|Attract mode music|Sticky buttons
+10|The Quiet Below|Lives where light gives up. Comes up only when the surface gets too loud.|Total darkness|Snorkels
+11|The Reason Ships Turn Around|Too many arms, not enough hugs. Still working on the approach.|Whole fleets|Being called calamari
+12|Captain of Nothing Left|Lost the ship, the crew and the map. Kept the hat and the attitude.|Treasure with a story|Fresh water
+13|The Living Reef|Grows a little every tide. Fish ask permission before moving in.|Slow currents|Anchors
+14|The Wave That Waited|Pulls back politely first. That is the part to worry about.|A full moon|Sandcastles with flags
+15|The One-Cut Wanderer|Draws once, sits down and pours the tea.|Rain on a tin roof|Long speeches
+16|The Mountain in Armor|Never raised a voice. Never had to.|Polished steel|Crooked banners
+17|The Emperor's Storm|Guards one pearl and remembers everyone who looked at it twice.|High clouds|Paper dragons
+18|Nine Tails of Mischief|Rings a bell, takes your shape and pays the bill with leaves.|Fried tofu|Dogs that know better
+19|The Walking Forecast|Hair always standing up. Weather apps have stopped trying.|Tall metal poles|Umbrellas
+20|The Noon That Went Dark|Shows up in the middle of the day and takes the light along.|A held breath|Flashlights
+21|The Day in Person|Has never seen a shadow from the front.|Balconies|Blackout curtains
+22|Farthest From Home|Went out for a quick repair in orbit. The hatch had other plans.|The view|Small talk about gravity
+23|What the Light Fears|Weighs more than a city and moves like a whisper. Things nearby tend to leave the universe.|Silence, all of it|Personal space
+24|The Wish on the Run|You have two seconds to make a wish. Make it a good one.|Rooftops in August|Landing
+25|The Slow Earthquake|Thinks for a century, then moves once.|A flat horizon|Jackhammers
+26|The Priceless One|Hand-painted, fired twice and extremely aware of the shelf.|White gloves|Elbows
+27|The Borrowed Hour|Steals a minute from everyone. Has an extra Tuesday saved up.|Fresh oil|Snooze buttons
+28|By Royal Order|Signed the decree, wrote the decree and disagrees with the decree.|A long red carpet|Queues
+29|The Unblinking Choir|Arrives with music nobody else can hear. Leaves everyone a little nicer.|Stained windows|Excuses
+30|The Sleepy Garden|Looks harmless. The bees have signed a warning.|Afternoon naps|Lawnmowers
+31|The Hungry Bloom|Ate the greenhouse label first, then the greenhouse.|Uninvited guests|Salads
+32|The Underground Friend|Knows everything that happens in the forest, because the forest told them.|Damp mornings|Boots
+33|A Thousand Dry Years|Remembers this place as a lake. Will not discuss it.|Long shadows|Being watered
+34|Please Do Not Touch|The barrel said danger. The barrel was being polite.|Bubbling noises|Clean labels
+35|The Perfect Pitch|Hums one note and the windows agree.|Empty halls|Phone speakers
+36|The Last One Dancing|The floor closed at two. Nobody told the floor.|Mirrors that spin|Sitting this one out
+37|The Lullaby Thief|Plays so softly that whole streets forget to wake up.|A silver tide|Alarm clocks
+38|Baton of the Black Tie|Conducts traffic, storms and dinner. All in four-four.|A perfect rest|Clapping between movements
+39|The Crooked Waltz|One step forward, two steps sideways, and the whole street follows.|Village weddings|Metronomes
+40|The Careful Hand|Everything can be mended. Some things should not be.|Good thread|Scissors left open
+41|Scarecrow on Strike|Quit scaring crows. They run the farm together now.|October dirt|Lit matches
+42|The First Snow|Draws lace on every window and signs in the corner.|Hot chocolate, from a distance|April
+43|Minus Everything|Stopped moving once, out of curiosity. The room stopped too.|Total stillness|Warm handshakes
+44|Back by No Demand|Left something unfinished and forgot what it was.|Candles that relight|Shovels
+45|The Spill That Smiled|Fell off a drawing table and kept the grin.|Blank paper|Erasers
+46|The Rough Draft|Drawn in one night, never finished and proud of it.|Loose lines|Rulers
+47|The Top Shelf Terror|Wind it up and step back. Then step back again.|Birthday mornings|Missing pieces
+48|A Thousand Folds|Was a love letter, then a crane, then a problem.|Sharp creases|Rain
+49|The Glitch in Row Nine|Sixteen colors and no patience. Falls in place exactly when needed.|Clean lines|Anti-aliasing
+50|The Law at Noon|Has arrested three trains and a sunset.|Creaky doors|Saddle sores
+51|The Honest Scale|Weighs one heart a night and never comments on the result.|A light conscience|Fingers on the scale
+52|The Bad News From Above|Met the dinosaurs. Once.|Dramatic entrances|Telescopes
+53|The Black Mirror|Born in one second, sharp forever.|Volcano season|Fingerprints
+54|The Golden Roller|Pushes the sun uphill every night and never asks for a day off.|A smooth slope|Shoes
+55|The Extra Ace|There are four aces in a deck. Do not count them near this one.|A straight face|A fresh deck
+56|The Whole Opera|Sings every part, moves the scenery and throws the roses too.|Balcony seats|Coughing in the quiet bit
+57|The Trick With No Bottom|Put a hand in the hat once. Still falling, enjoying the view.|Empty boxes|Being asked what is inside
+58|Two Bells, No Plan|Laughs first and thinks of the joke later.|A serious audience|Explaining it
+59|Lucky Twelve|Has never made a decision without rolling for it.|Long odds|Uneven tables
+60|The Passenger Without a Ticket|Boarded the last train and missed every stop since.|Cold corridors|Ticket inspectors
+61|The Doctor Is Out|Has a cure for everything. Has not asked if you wanted one.|Lavender|Second opinions
+62|The Rooftop Regular|Sat on the same tower for six centuries. Finally got bored.|Thunder|Pigeons
+63|The Perfect Host|Dinner is at midnight. Do not ask what is on the menu.|Heavy curtains|Brunch
+64|The Light on the Cliff|Has guided a thousand ships home and never left the stairs.|Fog, honestly|Moths
+65|King of the Carousel|Came down from the golden pole and kept the crown.|Being announced|House cats
+66|Drawn to the Lamp|Knows it is a bad idea. Goes anyway, beautifully.|Porch lights|Wool prices
+67|Charge First|Sees red, sees blue, sees any color. Charges.|Open gates|China shops
+68|Here We Go Again|Has died eleven times and complained about ten.|A warm nest|Fire drills
+69|Look Into My Eyes|You were about to leave. Now you are not.|A slow flute|Sunglasses
+70|The Engine's Heart|Keeps the ghost train running with one hammer and no sleep.|Orange steel|Cold coffee
+71|Short Temper, Long Memory|Quiet for ninety years. That was the warning.|Tectonic gossip|Being poked
+72|The Golden Mistake|Turned lead into gold by accident and lunch into gold on purpose.|Unlabeled bottles|Stainless steel
+73|The Sky's Ribbon|Shows up unannounced, stays ten minutes and changes your year.|Frozen lakes|City glow
+74|The Way Out Is Left|Designed a labyrinth without an exit. Visits often.|Dead ends|Shortcuts
+75|One of the First Five|Was here before the stage, the lights and the name on the door.|A clean start|Being called retro
+76|Shallow Water Trouble|Swims in puddles, if the puddle deserves it.|A nervous beach|Pool ladders
+77|Sweet to a Point|Smells like a birthday. Bites like a dentist's bill.|Extra sprinkles|Sugar-free
+78|Desert Etiquette|Polite until stepped on. Check your boots.|Warm stones|Sandals
+79|The Window That Walked|Watched the same square for eight hundred years, then went to see the rest.|Late sun|Football
+80|Two Tons of Tidy|Leaves every place flatter than before. Calls it cleaning.|Scrap day|Parking tickets
+81|October in Person|Hired for one night a year. Refuses to go home.|Loose teeth on the porch|November
+82|Turn It Up|Plugged in once and the neighborhood moved.|The front row|Unplugged versions
+83|The Gentle Storm|Every step grows something. Every sneeze grows a forest.|Picnics|Pruning season
+84|The Mountain's Shoulder|Hugs like an avalanche, because it usually is one.|A fresh trail|Hot tubs
+85|Three Wishes, Fine Print|Grants exactly what you said, never what you meant.|Vague wording|Lawyers
