@@ -1,4 +1,5 @@
 // Regras do NightFliCK. Tudo é determinístico e por turno: o herói desliza, depois o mundo e os inimigos respondem.
+// O golpe acontece da casa anterior: quem derrota fica onde parou, ao lado do inimigo, e não entra na casa dele.
 // Piso: . livre  # obstáculo  R cristal  T trilho  c cipó  f gelo fino  o buraco  > < ^ v correnteza  1 2 portais  p porta aberta em jogada ímpar  q porta aberta em jogada par  b botão  x cortina fechada  y cortina aberta
 // k balde que anda uma casa  g chiclete que prende quem foge  L U N Z cordão que só abre num sentido (esquerda, cima, baixo, direita)  D porta que abre quando sobra um inimigo. F.moeda = casa da moeda. F.passa: quem foge e esbarra em outra Sombra passa o susto adiante
 // 3 par de telefones  A armário que tomba  B armário caído  l interruptor  j trampolim  e fita de eco. F.u = [inimigo, casa]: o último, que só surge no holofote quando os outros caem. F.calmo: ninguém se assusta
@@ -37,7 +38,7 @@ function turno(F, st, d0) {
       if (e.t === 'casca' && !e.u) { if (!corre) break; valeu = true; if (e.h > 1) { e.h--; ev.push({ t: 'racha', k: e.k, d }); break; } }
       if (e.t === 'friagem' && !e.u) { let q = e.p, l = 0, foi = false; for (; ;) { const w = vizinho(q, d); if (w < 0 || fechado(s, w) || quem(w)) break; q = w; l++; if (g[q] === 'o') { foi = true; break; } } if (l) { ev.push({ t: 'empurra', k: e.k, de: e.p, para: q, d }); e.p = q; valeu = true; if (foi) cai(e, 'buraco'); break; } }
       if (CHEFE[e.t] && e.h > 1) { e.h--; valeu = true; ev.push({ t: 'fere', k: e.k, h: e.h, d }); const era = e.p; if (e.t === 'realejo') { s.gi = -s.gi; salta(e); } else if (e.t === 'madame') { salta(e); if (era !== e.p && g[era] === '.') { g[era] = '#'; sinc(); ev.push({ t: 'lustre', i: era }); } } else salta(e); break; }
-      sai(p); p = n; corre++; valeu = true; ev.push({ t: 'anda', i: n, d }); if ((e.t === 'riso' || e.t === 'pranto') && !e.u) { const o = s.v.find(q => q !== e && q.h > 0 && (q.t === 'riso' || q.t === 'pranto')); if (o && !o.ca) { e.ca = 3; ev.push({ t: 'golpe', k: e.k, d, volta: 1 }); break; } if (o) o.h = 0; } e.h = 0; ev.push({ t: 'golpe', k: e.k, d }); break;
+      valeu = true; if ((e.t === 'riso' || e.t === 'pranto') && !e.u) { const o = s.v.find(q => q !== e && q.h > 0 && (q.t === 'riso' || q.t === 'pranto')); if (o && !o.ca) { e.ca = 3; ev.push({ t: 'golpe', k: e.k, d, i: n, volta: 1 }); break; } if (o) o.h = 0; } e.h = 0; ev.push({ t: 'golpe', k: e.k, d, i: n }); break;
     }
     sai(p); p = n; corre++; valeu = true; ev.push({ t: 'anda', i: n, d }); const c = g[n];
     if (c === 'o') { s.fim = 'caiu'; ev.push({ t: 'buraco', i: n }); } else if (c === 'R') cristal(n);
@@ -80,7 +81,7 @@ function turno(F, st, d0) {
 // a moeda é apanhada ao passar por cima ou parar nela; não muda nenhuma outra regra
 export function mover(F, st, d0) {
   const n = turno(F, st, d0); if (!n || F.moeda === undefined || st.mo) return n; let k = n.ev.findIndex(e => ((e.t === 'anda' || e.t === 'leva') && e.i === F.moeda) || ((e.t === 'portal' || e.t === 'mola') && e.para === F.moeda)); if (k < 0) return n;
-  if (n.ev[k + 1]?.t === 'golpe') k++; n.ev.splice(k + 1, 0, { t: 'moeda', i: F.moeda }); n.mo = 1; return n;
+  n.ev.splice(k + 1, 0, { t: 'moeda', i: F.moeda }); n.mo = 1; return n;
 }
 const chave = s => s.p + '|' + s.m + '|' + s.n % 6 + s.alt + s.gi + s.noite + s.eco + s.ecoN + s.po + s.arg + '.' + s.cr + '|' + s.v.map(e => e.h > 0 ? e.p + ',' + e.h + ',' + e.d + ',' + e.i + ',' + e.ca + e.an : '').join(';');
 // Busca em largura: devolve a menor sequência de direções, [] se já venceu, null se não há saída

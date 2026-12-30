@@ -1,10 +1,10 @@
 // Procura as fases do Mundo 1 e da Plot Twist, com moeda. Cada fase precisa usar mesmo a sua ideia e ter duas soluções provadas: normal e com a moeda.
 // uso: node src/build/gerar1.mjs [segundos] [semente] [fases separadas por vírgula]. Guarda as melhores em dist/fases/m1-NN.json e soma com o que já havia.
 import {inicio,mover,resolver,vizinho,vista} from '../web/regras.js';import {fork} from 'child_process';import fs from 'fs';
-const FIXA={1:{mapa:['#.....','....#.','..#...','..#.#.','.@....','......'],v:[['sombra',27],['sombra',29]],u:['sombra',19],calmo:1},2:{mapa:['......','......','..@...','.#....','.#...#','..#..#'],v:[['sombra',11],['sombra',4],['sombra',18]],u:['sombra',31]},4:{mapa:['##@...','.#...R','...#..','.....R','..#...','......'],v:[['sombra',33],['sombra',34],['sombra',9],['sombra',4]],u:['sombra',20]}};
+const FIXA={};
 // n: mínimo de jogadas, o: obstáculos, v: inimigos, p: peças, q: acontecimentos exigidos, prova: [peça, troca, efeito]
 export const REC={
- 1:{fixa:1,folga:[0,0]},2:{fixa:1,folga:[1,3]},4:{fixa:1,folga:[1,3]},
+ 1:{folga:[0,2],n:[3,5],o:[5,8],v:{sombra:2},p:{},q:{},calmo:1},2:{folga:[1,2],n:[4,6],o:[5,8],v:{sombra:2},p:{},q:{foge:2}},4:{folga:[1,3],n:[5,7],o:[5,8],v:{sombra:4},p:{R:[2,2]},q:{cristal:1,luz:2},prova:[['R','.','mais']]},
  3:{folga:[1,2],n:[5,6],o:[5,7],v:{sombra:3},p:{},q:{canto:1,foge:2}},
  5:{folga:[1,2],n:[5,6],o:[4,7],v:{sombra:3},p:{k:[1,2]},q:{balde:2},prova:[['k','#','mais'],['k','.','muda']]},
  6:{folga:[1,3],n:[6,8],o:[3,6],v:{sombra:5},p:{},q:{passou:1},flag:1},
@@ -21,7 +21,7 @@ if(process.send){const f=+process.argv[2],lim=+process.argv[3]*1000,C=REC[f];let
  if(C.fixa){const F=FIXA[f],h=resolver(F,inicio(F)),m=moeda(F,h);if(m)ok.push({nota:99,F:{...F,moeda:m[1]},min:h.length,minM:m[2],ct:conta(F,h).ct});process.send({f,ok,tent:1});process.exit(0)}
  while(Date.now()-T0<lim){tent++;const g=Array(36).fill('.'),v=[],vago=()=>{for(;;){const i=ri(0,35);if(g[i]==='.'&&!v.some(e=>e[1]===i))return i}};for(let k=ri(...C.o);k--;)g[vago()]='#';
   for(const t in C.p)for(let k=ri(...C.p[t]);k--;)g[vago()]=t==='corda'?'LUNZ'[ri(0,3)]:t;const at=vago();g[at]='@';for(const t in C.v)for(let k=C.v[t];k--;){const e=[t,vago()];if(t==='vigia')e.push(ri(0,3));v.push(e)}
-  const F={mapa:rng6(g),v};if(f>=6)F.passa=1;let u=at;if(!C.volta){do u=vago();while(u===at)}F.u=[C.ult||'sombra',u];const s0=inicio(F);if(s0.v.some(e=>e.t==='sombra'&&!e.u&&[0,1,2,3].some(j=>vizinho(s0.p,j)===e.p)))continue;if(s0.v.some(e=>e.t==='vigia'&&!e.u&&(vista(s0,e).includes(s0.p)||vista(s0,e).length<2)))continue;
+  const F={mapa:rng6(g),v};if(f>=6)F.passa=1;if(C.calmo)F.calmo=1;let u=at;if(!C.volta){do u=vago();while(u===at)}F.u=[C.ult||'sombra',u];const s0=inicio(F);if(s0.v.some(e=>e.t==='sombra'&&!e.u&&[0,1,2,3].some(j=>vizinho(s0.p,j)===e.p)))continue;if(s0.v.some(e=>e.t==='vigia'&&!e.u&&(vista(s0,e).includes(s0.p)||vista(s0,e).length<2)))continue;
   const h=resolver(F,s0,f>11?30000:9000);if(!h||h.length<C.n[0]||h.length>C.n[1])continue;const est=resolver.vistos,{ct}=conta(F,h);if(Object.entries(C.q).some(([k,n])=>(ct[k]||0)<n))continue;
   let peso=0,cai=0;for(const [t,x,como] of C.prova||[]){const G={...F,mapa:F.mapa.map(l=>[...l].map(c=>t.includes(c)?x:c).join(''))},o=resolver(G,inicio(G),20000),l=o?o.length:99;if(como==='mais'?l<=h.length:como==='menos'?l>=h.length:l===h.length){cai=1;break}peso+=Math.min(4,Math.abs(l-h.length))}if(cai)continue;if(C.flag){const G={...F,passa:0},o=resolver(G,inicio(G),20000);if(o&&o.length<=h.length)continue;peso+=3}
   let largo=0;{let q=s0;for(const d of h){for(let j=0;j<4;j++)if(mover(F,q,j))largo++;q=mover(F,q,d)}largo/=h.length}if(largo<1.8)continue;const nota=(ct.golpe||0)*2+new Set(h).size*1.5+Math.min(6,Math.log2(est))+Object.keys(C.q).reduce((a,k)=>a+Math.min(3,ct[k]||0),0)+peso+(ct.foge||0)*.5+largo;if(ok.length===3&&nota<=ok[2].nota)continue;const m=moeda(F,h);if(!m)continue;ok.push({nota:+nota.toFixed(2),F:{...F,moeda:m[1]},min:h.length,minM:m[2],ct});ok.sort((a,b)=>b.nota-a.nota);ok.length=Math.min(3,ok.length)}

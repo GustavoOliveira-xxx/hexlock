@@ -5,6 +5,7 @@ import * as T from './vendor/three.module.min.js';
 import { CLIPS, STANCE } from './clips.js';
 import { ATOS, POSES } from './atos.js';
 import { SAQUES, planejar, situar } from './saque.js';
+import { correr } from './corridas.js';
 const { sin, cos, PI, max, min, abs, hypot, exp, sqrt } = Math, TAU = 2 * PI;
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Qn = () => new T.Quaternion();
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u) };
@@ -61,7 +62,7 @@ export class Actor {
   def(c) { const s = this.st[c], n = CH[c][0], o = Array.from({ length: n }, (_, i) => (c === 'e' || c === 'q' || ((c === 'P' || c === 'I') && i === 3)) ? 1 : 0); if (s) for (let i = 0; i < n; i++) if (s[i] !== undefined && s[i] !== null) o[i] = s[i]; return o }
   names() { const m = this.info, i = String(m.id).padStart(2, '0'); if (this.atos) return Object.fromEntries(['idle', 'enter', 'power', 'prank', 'win', 'brake', 'fin', 'dash', 'bump', 'turn'].map(e => [e, e === 'fin' ? (this.atos.fin?.tipo || m.fin) : e + '-' + i])); return { idle: m.idle, prank: m.prank, dash: 'dash' } }
   play(state, loop) {
-    this.unwind(); this.mix = null; if (this.atos && this.state && state !== 'enter') { this.mix = { x: {}, u: 0, d: state === 'brake' ? .16 : state === 'dash' ? .12 : .2 }; for (const q in CH) this.mix.x[q] = this.x[q].slice() } this.sq = null; this.desv?.set(0, 0, 0); let c = this.atos?.[state]; if (!c && this.atos && state === 'bump') c = this.atos.brake; if (!c) { const nm = this.names()[state]; c = (CLIPS[state] || {})[nm] || Object.values(CLIPS[state] || CLIPS.idle)[0] } if (typeof c === 'function') c = c(this);
+    this.unwind(); this.mix = null; if (this.atos && this.state && state !== 'enter') { this.mix = { x: {}, u: 0, d: state === 'brake' ? .16 : state === 'dash' ? .12 : .2 }; for (const q in CH) this.mix.x[q] = this.x[q].slice() } this.sq = null; this.desv?.set(0, 0, 0); let c = this.atos?.[state]; if (!c && this.atos && state === 'bump') c = this.atos.brake; if (!c) { const nm = this.names()[state]; c = (CLIPS[state] || {})[nm] || Object.values(CLIPS[state] || CLIPS.idle)[0] } if (typeof c === 'function') c = c(this); if (state === 'dash' && this.atos) c = correr(this.info.id, c);
     this.state = state; this.clip = c; this.t = 0; this.loop = loop ?? (state === 'idle' || state === 'dash'); this.done = false; this.hit = false; this.tr = {}; this.efx = 0; const D = c.d;
     for (const [t, k, pas] of c.k || []) for (const ch in k) (this.tr[ch] ||= [{ t: 0, v: this.def(ch) }]).push({ t, v: this.abs(ch, k[ch]), pas });
     for (const ch in this.tr) this.tr[ch] = this.compila(ch, this.tr[ch], D); if (state === 'enter' && this.temItem && this.atos && SAQUES[this.info.id]) this.saca(c); return this.clip.d;
@@ -117,7 +118,7 @@ export class Actor {
     // mecânica do corpo: braço alto ergue o ombro, braço à frente gira o tronco, golpe para baixo dobra a coluna
     if (this.atos) { const l = tg.L, r = tg.R, L0 = st.L, R0 = st.R, ly = l[1] - L0[1], ry = r[1] - R0[1], lz = l[2] - L0[2], rz = r[2] - R0[2], lx = l[0] - L0[0], rx = r[0] - R0[0]; tg.C[2] += clamp((ly - ry) * .13, -.16, .16); tg.C[1] += clamp((rz - lz) * .22, -.2, .2); tg.C[0] += clamp(-(ly + ry) * .07, -.12, .12); tg.H[0] += clamp(-(lx + rx) * .05, -.05, .05); tg.N[5] -= tg.C[2] * .25; tg.H[4] += sin(tg.C[1]) * .18; const vy = this.v.B[1]; tg.q[0] += clamp(vy * .05, -.12, .14) }
     if (this.sq) this.olha(tg); if (this.mix) { const m = this.mix; m.u += h / m.d; if (m.u >= 1) this.mix = null; else { const w = ss(m.u); for (const c in CH) if (m.x[c]) for (let i = 0; i < tg[c].length; i++) tg[c][i] = m.x[c][i] + (tg[c][i] - m.x[c][i]) * w } }
-    const fl = this.fluid; for (const c in CH) { const [n, fr, z] = CH[c], x = this.x[c], v = this.v[c], w = TAU * fr * .62 / sqrt(c === 'I' ? 1 : W), zz = clamp(z / (c === 'I' ? 1 : fl), .3, 1.2); for (let i = 0; i < n; i++) { v[i] += (w * w * (tg[c][i] - x[i]) - 2 * zz * w * v[i]) * h; x[i] += v[i] * h } }
+    const fl = this.fluid; for (const c in CH) { const [n, fr, z] = CH[c], x = this.x[c], v = this.v[c], w = min(48, TAU * fr * .62 / sqrt(c === 'I' ? 1 : W) * (this.clip.rijo || 1)), zz = clamp(z / (c === 'I' ? 1 : fl), .3, 1.2); for (let i = 0; i < n; i++) { v[i] += (w * w * (tg[c][i] - x[i]) - 2 * zz * w * v[i]) * h; x[i] += v[i] * h } }
     this.passos(h); this.maos(h);
     this.blinkT -= h; if (this.blinkT < 0) { this.blink = 1; this.blinkT = 1.6 + 3.2 * abs(sin(this.time * 7.3 + this.seed)) } this.blink = max(0, this.blink - h * 6.5)
   }

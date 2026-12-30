@@ -33,8 +33,8 @@ export class Cinema {
     while (!M.fim && M.t < 7.2) { M.t += j.dtReal; const u = (M.t / 1.8) % 1; M.r = 1 - .92 * u; if (j.demo && M.t > 1.9 && abs(M.r - M.a) < .03) M.fim = true; j.palcoTela?.('raio', M.r); yield; }
     const bom = M.fim && abs(M.r - M.a) <= M.tol * 1.15; this.mira = null; j.nota = bom ? 'cut' : 'ok'; j.palcoTela?.('decidiu', bom); if (!bom) { yield* this.espera(.35); this.fechar(false); return false; }
     // ---- palco próprio
-    yield* this.espera(.28); const some = [j.cen.g, j.b, ...j.v_.filter(e => e !== q).map(e => e.g)].map(o => [o, o.visible]); for (const [o] of some) o.visible = false; fx.limpar(7 + id); this.g.visible = true; const H = {}; new T.Color(em[0]).getHSL(H); this.u.modo.value = Math.floor(sorte(id + 5) * 6); this.u.a.value.setHSL(H.h, min(.55, H.s), .07); this.u.b.value.set(em[0]); this.u.forca.value = .55; this.mc.color.setHSL(H.h, min(.45, H.s), .035); this.ma.color.set(em[0]); this.ma.emissive.set(em[0]);
-    const s = sorte(id + 40) < .5 ? 1 : -1; h.position.set(0, .0, -.4); j.rot = j.alvoRot = 0; q.g.position.set(0, .0, .44); q.g.rotation.set(0, PI, 0); q.alvoY = null; const cab = () => a.b.head.getWorldPosition(V()), volta = f => { for (const [o, v] of some) o.visible = v; this.g.visible = false; h.position.copy(pos); j.rot = j.alvoRot = rot; if (f) q.g.position.copy(qp); };
+    yield* this.espera(.28); const some = [j.cen.g, j.b, ...j.v_.filter(e => e !== q).map(e => e.g)].map(o => [o, o.visible]); for (const [o] of some) o.visible = false; fx.limpar(7 + id); this.g.visible = true; j.nitido(true); const H = {}; new T.Color(em[0]).getHSL(H); this.u.modo.value = Math.floor(sorte(id + 5) * 6); this.u.a.value.setHSL(H.h, min(.55, H.s), .07); this.u.b.value.set(em[0]); this.u.forca.value = .55; this.mc.color.setHSL(H.h, min(.45, H.s), .035); this.ma.color.set(em[0]); this.ma.emissive.set(em[0]);
+    const s = sorte(id + 40) < .5 ? 1 : -1; h.position.set(0, .0, -.4); j.rot = j.alvoRot = 0; q.g.position.set(0, .0, .44); q.g.rotation.set(0, PI, 0); q.alvoY = null; const cab = () => a.b.head.getWorldPosition(V()), volta = f => { for (const [o, v] of some) o.visible = v; this.g.visible = false; j.nitido(false); h.position.copy(pos); j.rot = j.alvoRot = rot; if (f) q.g.position.copy(qp); };
     // plano 1: o herói enche a tela e mostra o poder dele
     j.palcoTela?.('faixa', true); q.g.visible = false; a.play('power', false); const hp = a.clip.hit || 1; a.t = max(0, hp - .75); for (const c in a.x) { a.x[c] = a.target(c, a.t); a.v[c].fill(0); } this.corte({ alvo: cab().add(V(0, -.08, 0)), yaw: .5 * s, pitch: -.16, alt: .62, larg: .52, k: 3 }); this.v.para = { yaw: .22 * s, alt: .5, larg: .44 }; yield* this.plano(1.15, u => { const c = cab(); this.v.alvo.lerp(c.add(V(0, -.06, 0)), .12); this.u.forca.value = .5 + .5 * u; });
     // plano 2: a cara de quem percebeu
@@ -50,7 +50,7 @@ export class Cinema {
     j.palcoTela?.('fecha'); yield* this.espera(.3); volta(false); h.position.copy(pos); a.play('idle', true); fx.limpar(3); this.fechar(true); return true;
   }
   fechar(foi) { this.ativo = false; this.tempo = 1; this.v = null; this.treme = 0; this.mira = null; this.j.v.d = foi ? NaN : this.j.v.d; this.j.palcoTela?.('fim'); }
-  largar() { if (!this.ativo && !this.g.visible) return; this.g.visible = false; this.j.h.visible = true; for (const o of [this.j.cen?.g, this.j.b]) if (o) o.visible = true; this.fechar(true); }
+  largar() { if (!this.ativo && !this.g.visible) return; this.g.visible = false; this.j.nitido(false); this.j.h.visible = true; for (const o of [this.j.cen?.g, this.j.b]) if (o) o.visible = true; this.fechar(true); }
   *espera(s) { let t = 0; while (t < s) { t += this.j.dtReal; yield; } }
   *plano(s, f) { let t = 0; while (t < s && !this.pular) { t += this.j.dt; f?.(min(1, t / s)); yield; } }
   corte(v) { this.v = { ...v, alvo: v.alvo.clone(), corta: true }; }
