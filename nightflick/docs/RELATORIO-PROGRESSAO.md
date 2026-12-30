@@ -34,9 +34,12 @@ Arquivos apagados: `src/web/desbloqueio.js`, `src/web/economia.js`, `src/build/e
 | Mínimo de jogadas das 40 fases, e com moeda nas 13 prontas (`fases.mjs`) | 40 de 40 |
 | Fases jogadas na página com desfazer e reiniciar (`joga.mjs`) | 40 de 40 |
 | Caminho completo clicando na página, em quatro tamanhos de tela (`fluxo.mjs`) | 31 de 31 |
+| Fase 1-01 vencida com cada uma das 86 skins, mesma sequência e mesmo tabuleiro final (`elenco.mjs`) | 86 de 86 |
 | Regras antigas contra as novas nas fases que já existiam | 56.123 jogadas iguais |
 
 O caminho completo usa o resolvedor para vencer as fases e adianta o relógio do jogo. No teste do mundo 1, as fases 1-01, 1-02, 1-06, 1-12 e a avançada são vencidas na tela; as outras são lançadas direto no progresso.
+
+As sequências normal e com moeda de cada fase estão em `solucoes.md`.
 
 ## O que falta
 

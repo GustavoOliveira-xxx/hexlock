@@ -21,6 +21,7 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 | Página em 1280, 720 e 390 px, todas as abas | sem erro, sem rolagem lateral, botões com 44 px |
 | Cena final (Final Cut) | vista em quadros com 9 skins (Vintage, Ronin, Ferreiro, Eclipse, Maestro, Obsidiana, Acordeão, Arcade, Mamute), em pé e deitado; nas outras 77 só roda sem erro o que elas dividem com a finalização |
 | Economia, gravação e gacha | 22 testes de regra (`progresso.mjs`) e 31 na página (`fluxo.mjs`): toque triplo, recarregar no meio, falta de espaço, moeda recuperada depois |
+| Skins não mudam o puzzle | a fase 1-01 vencida com as 86, mesmo resultado no tabuleiro (`elenco.mjs`) |
 | Tela de jogo no celular | vista em pé (390 × 844) e deitada (844 × 390), sem texto sobre o tabuleiro |
 | Controles (teclado, giro, zoom, linha do tempo, busca) | passaram |
 | Versão offline aberta por arquivo, sem rede | passou |

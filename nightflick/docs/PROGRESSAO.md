@@ -47,4 +47,4 @@ Conferido com o código do jogo em `simulacao-economia.md`: 9 de 86 ao fim do mu
 
 ## Critérios de aceitação
 
-Os 11 critérios do documento estão testados em `simulacao-economia.md` (`node src/build/progresso.mjs`) e na página real (`node src/build/fluxo.mjs a` até `e`). O critério 9, duas soluções por fase, vale hoje para as 13 fases prontas. As outras 187 ainda não existem.
+Os 11 critérios do documento estão testados em `simulacao-economia.md` (`node src/build/progresso.mjs`) e na página real (`node src/build/fluxo.mjs a` até `e`). O critério 9, duas soluções por fase, vale hoje para as 13 fases prontas. As sequências estão em `solucoes.md`. As outras 187 ainda não existem.

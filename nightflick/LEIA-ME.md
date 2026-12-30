@@ -14,7 +14,7 @@
 - `src/web/colecao.js`: origem das 86 skins, custo e quantidades. `src/web/progresso.js`: moedas, sorteio e gravação. `src/web/progressao.js`: a aba Progressão. Regras em `docs/PROGRESSAO.md`.
 - `src/idioma/`: nomes, golpes e onomatopeias em inglês. `src/build/gerar.mjs` e `src/build/gerar1.mjs` procuram fases novas e `src/build/montafases.mjs` monta o arquivo final.
 - `src/build/build.mjs` e `src/build/sets.mjs`: histórico. Não rode, sobrescrevem `dist/glb/`.
-- `docs/PROGRESSAO.md`, `docs/RELATORIO-PROGRESSAO.md`, `docs/MATRIZ-ORIGEM.md`, `docs/simulacao-economia.md`: regras, mudanças, origem das skins e contas.
+- `docs/PROGRESSAO.md`, `docs/RELATORIO-PROGRESSAO.md`, `docs/MATRIZ-ORIGEM.md`, `docs/simulacao-economia.md`, `docs/solucoes.md`: regras, mudanças, origem das skins, contas e soluções das fases.
 - `docs/MATRIZ.md`, `docs/RELATORIO-QA.md`, `docs/fichas/`: catálogo, testes e folhas de revisão.
 
 Comandos, dentro desta pasta, após `npm install`:
@@ -24,7 +24,7 @@ Comandos, dentro desta pasta, após `npm install`:
 - Conferir: `node src/build/clipcheck.mjs` (poses e partituras sem repetição) e `node src/build/varre.mjs` (mede o movimento)
 - Refazer adereços, inimigos ou cenários: `node src/finais/build.mjs 0-85`, `node src/inimigos/build.mjs`, `node src/cenarios/build.mjs cine`
 - Capas das listas: `node src/build/capas.mjs`
-- Conferir o jogo: `node src/build/fases.mjs`, `node src/build/finais.mjs`, `node src/build/joga.mjs 0-9`, `node src/build/teste.mjs t desk 1`, `node src/build/fluxo.mjs a` (até `e`)
+- Conferir o jogo: `node src/build/fases.mjs`, `node src/build/finais.mjs`, `node src/build/joga.mjs 0-9`, `node src/build/teste.mjs t desk 1`, `node src/build/fluxo.mjs a` (até `e`), `node src/build/elenco.mjs 0-28`
 - Conferir a economia: `node src/build/progresso.mjs`
 - Atualizar as matrizes: `node src/build/matriz.mjs`
 - Montar a galeria: `node src/build/site.mjs` e `node src/build/offline.mjs`
