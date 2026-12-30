@@ -28,7 +28,6 @@ export class Progresso {
   tem(i) { return this.d.skins.includes(i); }
   temMoeda(f) { return this.d.moedas.includes(f); }
   fez(f) { return !!this.d.fases[f]; }
-  estrelas(f) { return this.d.fases[f]?.e || 0; }
   podeAbrir() { return this.saldo >= REGRA.custo && this.faltam.length > 0; }
   // ---------- mudanças
   // chamada só quando a fase foi vencida. A skin do marco não depende da moeda

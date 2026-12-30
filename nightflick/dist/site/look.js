@@ -91,3 +91,6 @@ export function estatico(s, n) {
   }); return g;
 }
 export function prepare(g) { const bones = {}; let info = {}; g.scene.traverse(o => { if (o.isMesh) dress(o); if (o.isBone || o.name) bones[o.name] = o; }); info = g.scene.userData?.nightflick || g.parser?.json?.extras?.nightflick || g.userData?.nightflick || {}; return { scene: g.scene, bones, info, gltf: g }; }
+
+// a galeria é transparente sobre o fundo da página: luz somada não pode deixar o fundo opaco, senão vira um quadrado preto
+export function luzSemCaixa(r) { const g = r.getContext(), s = g.blendFuncSeparate.bind(g), f = g.blendFunc.bind(g); g.blendFuncSeparate = (a, b, c, d) => b === g.ONE && d === g.ONE ? s(a, b, g.ZERO, g.ONE) : s(a, b, c, d); g.blendFunc = (a, b) => b === g.ONE ? s(a, b, g.ZERO, g.ONE) : f(a, b); }

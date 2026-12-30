@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#333"><canvas id=c></canvas><script type=module>
+// Token de cada personagem: broche redondo de metal e esmalte com a cabeça da skin, desenhado do modelo de verdade.
+import{T,studio,lights,loadSkin}from'./look.js';import{Actor}from'./motion.js';
+const q=new URLSearchParams(location.search),ids=q.get('ids').split(',').map(Number),S=+q.get('s')||640,col=+q.get('col')||ids.length,TAU=Math.PI*2,{sin,cos,min,max}=Math;
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);const Q=S*2;r.setSize(Q,Q,false);r.setClearColor(0,0);const sc=new T.Scene();sc.environment=studio(r);lights(sc);
+c.width=S*col;c.height=S*Math.ceil(ids.length/col);const G=c.getContext('2d');
+const hs=(x,l,s)=>{const h={};new T.Color(x).getHSL(h);return`hsl(${h.h*360} ${min(88,max(s??52,h.s*100))}% ${l}%)`};
+// padrões de esmalte, um por coleção
+const PAD=[(g,i)=>{for(let k=0;k<20;k+=2){g.beginPath();g.moveTo(0,0);g.arc(0,0,2,k/20*TAU,(k+1)/20*TAU);g.fill()}},(g)=>{for(let y=-9;y<10;y++)for(let x=-9;x<10;x++){const X=(x+(y&1)*.5)*.14,Y=y*.12;g.beginPath();g.arc(X,Y,max(.004,.012+.034*(Y+.9)/1.8),0,TAU);g.fill()}},(g)=>{for(let k=1;k<7;k++){g.lineWidth=.05;g.beginPath();g.arc(0,.1,k*.15,0,TAU);g.stroke()}},(g)=>{g.save();g.rotate(.7);for(let k=-9;k<9;k+=1)g.fillRect(k*.2,-2,.1,4);g.restore()},(g)=>{for(let y=-7;y<8;y++){g.lineWidth=.035;g.beginPath();for(let x=-20;x<21;x++){const X=x*.05;g[x===-20?'moveTo':'lineTo'](X,y*.15+.04*sin(x*.8))}g.stroke()}},(g,i)=>{for(let k=0;k<26;k++){const a=(k*2.4)+i,d=.16+.031*k,s=.03+.02*((k*7)%3);g.save();g.translate(d*cos(a),d*sin(a));g.rotate(a);g.beginPath();for(let j=0;j<10;j++){const R=j&1?s*.42:s,b=j/10*TAU;g[j?'lineTo':'moveTo'](R*cos(b),R*sin(b))}g.fill();g.restore()}}];
+const D=await(await fetch('../../dist/site/dados.json')).json(),COLE=[...new Set(D.map(d=>d.colecao))];
+for(let n=0;n<ids.length;n++){const id=ids[n],s=await loadSkin('../../dist/glb/'+String(id).padStart(2,'0')+'.glb');sc.add(s.scene);const a=new Actor(s);for(let k=0;k<50;k++)a.update(1/60);s.scene.updateMatrixWorld(true);
+ // caixa da cabeça: vértices presos ao osso da cabeça (e filhos)
+ const hb=s.bones.head,filho=new Set();hb.traverse(o=>filho.add(o));const bx=new T.Box3(),pt=[],v=new T.Vector3();s.scene.traverse(o=>{if(!o.isSkinnedMesh)return;const P=o.geometry.attributes.position,J=o.geometry.attributes.skinIndex,w=o.geometry.attributes.skinWeight;for(let i=0;i<P.count;i+=2){let m=0,k=0;for(let j=0;j<4;j++){const x=w.getComponent(i,j);if(x>m){m=x;k=J.getComponent(i,j)}}if(!filho.has(o.skeleton.bones[k]))continue;o.getVertexPosition(i,v).applyMatrix4(o.matrixWorld);bx.expandByPoint(v);pt.push(v.x,v.y,v.z)}});
+ const hp=hb.getWorldPosition(new T.Vector3()),cx=(bx.min.x+bx.max.x)/2,larg=bx.max.x-bx.min.x,alt=bx.max.y-bx.min.y,h=min(1.5,max(1.02,alt*.98,larg*.94)),cy=(bx.min.y+bx.max.y)/2-.02;
+ const cam=new T.PerspectiveCamera(20,1,.1,40),yaw=-.24,d=6;cam.position.set(cx+sin(yaw)*d,cy+.09*d,cos(yaw)*d);cam.lookAt(cx,cy,0);cam.updateMatrixWorld(true);
+ // enquadra pela cabeça projetada: corta 1,5% das pontas (antenas, plumas) e centra
+ const px=[],py=[];for(let i=0;i<pt.length;i+=3){v.set(pt[i],pt[i+1],pt[i+2]).project(cam);px.push(v.x);py.push(v.y)}px.sort((a,b)=>a-b);py.sort((a,b)=>a-b);const pc=(l,u)=>l[Math.floor((l.length-1)*u)],x0=pc(px,.015),x1=pc(px,.985),y0=pc(py,.01),y1=pc(py,.99),lado=max(.24,(x1-x0)*.9,(y1-y0)*.94)/2*1.36,mx=(x0+x1)/2,my=(y0+y1)/2-.012;cam.setViewOffset(1,1,(mx-lado)/2+.5,.5-(my+lado)/2,lado,lado);r.render(sc,cam);
+ // composição
+ const X=(n%col)*S,Y=Math.floor(n/col)*S,em=s.info.em,A=em[0],B=em[1]||em[0],k=document.createElement('canvas');k.width=k.height=Q;const g=k.getContext('2d');g.translate(Q/2,Q/2+Q*.025);g.scale(Q/2*.95,Q/2*.95);
+ const disco=(R)=>{g.beginPath();g.arc(0,0,R,0,TAU)},metal=(R,claro)=>{const m=g.createConicGradient(-2.2,0,0);const M=claro?['#fff6cf','#f2c45a','#b87a1e','#f7d47a','#fff3c2','#c98f2c','#8a5412','#e9b548','#fff6cf']:['#8a5412','#5f370a','#c98f2c','#8a5412','#5f370a','#b87a1e','#e9b548','#8a5412','#8a5412'];M.forEach((x,i)=>m.addColorStop(i/(M.length-1),x));g.fillStyle=m;disco(R);g.fill()};
+ // borda recortada como película, com furinhos
+ g.save();g.shadowColor='#0007';g.shadowBlur=Q*.02;g.shadowOffsetY=Q*.012;g.fillStyle='#4a2a08';g.beginPath();for(let i=0;i<=240;i++){const t=i/240*TAU,R=.965+.02*Math.tanh(5*cos(t*24));g[i?'lineTo':'moveTo'](R*cos(t),R*sin(t))}g.fill();g.restore();
+ g.save();g.beginPath();for(let i=0;i<=240;i++){const t=i/240*TAU,R=.945+.02*Math.tanh(5*cos(t*24));g[i?'lineTo':'moveTo'](R*cos(t),R*sin(t))}g.clip();metal(1.1,1);g.restore();metal(.885);g.fillStyle=hs(A,24,60);disco(.868);g.fill();
+ for(let i=0;i<24;i++){const t=(i+.5)/24*TAU;g.save();g.rotate(t);g.fillStyle=hs(A,62,70);g.beginPath();g.roundRect(.795,-.03,.045,.06,.014);g.fill();g.restore()}
+ metal(.768,1);metal(.748);
+ const f=g.createRadialGradient(-.1,-.25,.05,0,0,.86);f.addColorStop(0,hs(B,66,60));f.addColorStop(.55,hs(A,46,62));f.addColorStop(1,hs(A,22,62));g.fillStyle=f;disco(.73);g.fill();
+ g.save();disco(.73);g.clip();g.fillStyle=g.strokeStyle='#ffffff26';PAD[COLE.indexOf(D[id].colecao)%PAD.length](g,id);const so=g.createRadialGradient(0,-.06,.5,0,0,.75);so.addColorStop(0,'#0000');so.addColorStop(1,'#0008');g.fillStyle=so;disco(.75);g.fill();g.restore();
+ // cabeça: presa pelo aro embaixo, saltando para fora em cima
+ const im=r.domElement,t=.96*1.3;g.save();g.beginPath();g.rect(-1.2,-1.2,2.4,1.2);g.arc(0,0,.73,0,Math.PI);g.closePath();g.moveTo(-1.2,-1.2);g.clip();
+ g.save();const cl=new Path2D();cl.arc(0,0,.73,0,Math.PI,false);cl.lineTo(-.73,-.1);cl.lineTo(-.9,-.34);cl.lineTo(-1.04,-1.04);cl.lineTo(1.04,-1.04);cl.lineTo(.9,-.34);cl.lineTo(.73,-.1);cl.closePath();g.clip(cl);g.shadowColor='#000a';g.shadowBlur=Q*.022;g.shadowOffsetY=Q*.012;g.drawImage(im,-t/2*1.32,-t/2*1.32+.03,t*1.32,t*1.32);g.restore();g.restore();
+ // brilho do esmalte por cima do fundo, sem lavar o rosto
+ g.save();disco(.73);g.clip();g.globalCompositeOperation='soft-light';const b=g.createLinearGradient(-.6,-.7,.3,.5);b.addColorStop(0,'#ffffffb0');b.addColorStop(.42,'#ffffff30');b.addColorStop(.43,'#fff0');g.fillStyle=b;g.fillRect(-1,-1,2,2);g.restore();
+ g.save();g.lineCap='round';g.strokeStyle='#fffdf0';g.lineWidth=.018;g.globalAlpha=.9;g.beginPath();g.arc(0,0,.915,-2.75,-2.15);g.stroke();g.beginPath();g.arc(0,0,.915,-2.02,-1.94);g.stroke();g.globalAlpha=.5;g.beginPath();g.arc(0,0,.915,.55,.95);g.stroke();g.restore();
+ G.imageSmoothingQuality='high';G.drawImage(k,X,Y,S,S);sc.remove(s.scene);s.scene.traverse(o=>{o.geometry?.dispose();if(o.material)[].concat(o.material).forEach(m=>{m.map?.dispose();m.dispose()})})}
+document.title='ok';</script>

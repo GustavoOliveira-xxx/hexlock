@@ -13,8 +13,8 @@ export class Cinema {
     const j = this.j, a = j.a, id = a.info.id, fx = j.fx, h = j.h, em = j.em, pos = h.position.clone(), rot = j.rot, qp = q.g.position.clone(); this.pular = false; this.rel = 0; this.ativo = true;
     // ---- a íris: aproxima, tudo para, um toque decide
     const lado = V(-cos([-PI / 2, PI, 0, PI / 2][d]), 0, sin([-PI / 2, PI, 0, PI / 2][d])), meio = pos.clone().lerp(qp, .5).setY(.5); a.play('idle', true); q.assustar();
-    const M = this.mira = { t: 0, r: 1, a: .26 + .3 * sorte(id * 3.7 + j.f * 1.9 + j.st.n), tol: .06, fim: false }; j.palcoTela?.('mira', { alvo: M.a, tol: M.tol }); const yawM = Math.atan2(lado.x, lado.z), yM = abs(yawM) > 1.6 ? yawM + PI : yawM; this.v = { alvo: meio, yaw: yM * .55, pitch: .3, alt: .78, larg: .72, k: 7 };
-    while (!M.fim && M.t < 7.2) { M.t += j.dtReal; const u = (M.t / 1.8) % 1; M.r = 1 - .92 * u; if (j.demo && M.t > 1.9 && abs(M.r - M.a) < .03) M.fim = true; j.palcoTela?.('raio', M.r); yield; }
+    const M = this.mira = { t: 0, r: 1, a: .26 + .3 * sorte(id * 3.7 + (j.f || 0) * 1.9 + j.st.n), tol: .06, fim: false }; j.palcoTela?.('mira', { alvo: M.a, tol: M.tol }); const yawM = Math.atan2(lado.x, lado.z), yM = abs(yawM) > 1.6 ? yawM + PI : yawM; this.v = { alvo: meio, yaw: yM * .55, pitch: .3, alt: .78, larg: .72, k: 7 };
+    while (!M.fim && M.t < 7.2) { M.t += j.dtReal; const u = (M.t / 1.8) % 1; M.r = 1 - .92 * u; if (this.direto) { M.r = M.a; M.fim = true; } if (j.demo && M.t > 1.9 && abs(M.r - M.a) < .03) M.fim = true; j.palcoTela?.('raio', M.r); yield; }
     const bom = M.fim && abs(M.r - M.a) <= M.tol * 1.15; this.mira = null; j.nota = bom ? 'cut' : 'ok'; j.palcoTela?.('decidiu', bom); if (!bom) { yield* this.espera(.35); this.fechar(false); return false; }
     // ---- a cena da skin
     yield* this.espera(.28); const some = [j.cen.g, j.b, ...j.v_.filter(e => e !== q).map(e => e.g)].map(o => [o, o.visible]); for (const [o] of some) o.visible = false; fx.limpar(7 + id); this.g.visible = true; j.nitido(true); j.palcoTela?.('faixa', true); q.susto = 0; q.assustar();
