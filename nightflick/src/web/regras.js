@@ -1,28 +1,31 @@
 // Regras do NightFliCK. Tudo é determinístico e por turno: o herói desliza, depois o mundo e os inimigos respondem.
 // Piso: . livre  # obstáculo  R cristal  T trilho  c cipó  f gelo fino  o buraco  > < ^ v correnteza  1 2 portais  p porta aberta em jogada ímpar  q porta aberta em jogada par  b botão  x cortina fechada  y cortina aberta
+// k balde que anda uma casa  g chiclete que prende quem foge  L U N Z cordão que só abre num sentido (esquerda, cima, baixo, direita)  D porta que abre quando sobra um inimigo. F.moeda = casa da moeda. F.passa: quem foge e esbarra em outra Sombra passa o susto adiante
 // 3 par de telefones  A armário que tomba  B armário caído  l interruptor  j trampolim  e fita de eco. F.u = [inimigo, casa]: o último, que só surge no holofote quando os outros caem. F.calmo: ninguém se assusta
 import { FASES, MUNDOS } from './fases.js';
 export { FASES, MUNDOS };
-export const LADO = 6, DIRS = [[-1, 0, 'esquerda'], [0, -1, 'cima'], [0, 1, 'baixo'], [1, 0, 'direita']], OPOSTO = [3, 2, 1, 0], GIRA = [1, 3, 0, 2];
+export const LADO = 6, DIRS = [[-1, 0, 'esquerda'], [0, -1, 'cima'], [0, 1, 'baixo'], [1, 0, 'direita']], CORDA = { L: 0, U: 1, N: 2, Z: 3 }, OPOSTO = [3, 2, 1, 0], GIRA = [1, 3, 0, 2];
 const MEDROSO = { sombra: 1, gato: 1 }, SETA = { '<': 0, '^': 1, v: 2, '>': 3 }, CHEFE = { realejo: 3, madame: 3, penumbra: 4 };
 export const xy = i => [i % LADO, Math.floor(i / LADO)];
 export function vizinho(p, d) { const x = p % LADO + DIRS[d][0], y = Math.floor(p / LADO) + DIRS[d][1]; return x < 0 || x >= LADO || y < 0 || y >= LADO ? -1 : y * LADO + x; }
-export function inicio(F) { const z = F.mapa.join(''); const v = F.v.slice(); if (F.u) v.push([F.u[0], F.u[1]]); return { p: z.indexOf('@'), m: z.replace('@', '.'), n: 0, alt: 0, gi: 1, noite: 0, tb: [], eco: -1, ecoN: 0, fim: '', v: v.map(([t, p, x], k) => ({ k, t, p, h: CHEFE[t] || (t === 'casca' ? 2 : 1), d: typeof x === 'number' ? x : 2, r: Array.isArray(x) ? x : null, i: 0, ca: 0, ...(F.u && k === F.v.length ? { u: 1, ca: 9 } : {}) })) }; }
+export function inicio(F) { const z = F.mapa.join(''); const v = F.v.slice(); if (F.u) v.push([F.u[0], F.u[1]]); return { p: z.indexOf('@'), m: z.replace('@', '.'), n: 0, mo: 0, alt: 0, gi: 1, noite: 0, tb: [], eco: -1, ecoN: 0, fim: '', v: v.map(([t, p, x], k) => ({ k, t, p, h: CHEFE[t] || (t === 'casca' ? 2 : 1), d: typeof x === 'number' ? x : 2, r: Array.isArray(x) ? x : null, i: 0, ca: 0, ...(F.u && k === F.v.length ? { u: 1, ca: 9 } : {}) })) }; }
 export const portaAberta = (c, n) => c === 'p' ? n % 2 === 1 : n % 2 === 0;
-export function fechado(s, i) { const c = s.m[i]; return c === '#' || c === 'A' || c === 'B' || s.eco === i || ((c === 'p' || c === 'q') && !portaAberta(c, s.n)) || (c === 'x' && !s.alt) || (c === 'y' && s.alt === 1); }
+export const restam = s => s.v.filter(e => e.h > 0 && !e.u && e.t !== 'gato').length;
+export function fechado(s, i, d) { const c = s.m[i]; return c === '#' || c === 'A' || c === 'B' || c === 'k' || (CORDA[c] !== undefined && CORDA[c] !== d) || (c === 'D' && restam(s) > 1) || s.eco === i || ((c === 'p' || c === 'q') && !portaAberta(c, s.n)) || (c === 'x' && !s.alt) || (c === 'y' && s.alt === 1); }
 export const cheio = s => s.n % 2 === 0; // baiacu inchado nas jogadas pares
 export function vista(s, e) { const l = []; if (s.noite) return l; let i = e.p; while ((i = vizinho(i, e.d)) >= 0 && !fechado(s, i)) { l.push(i); if (s.v.some(q => q !== e && q.h > 0 && !q.ca && q.p === i)) break; } return l; }
 export const proximoTrem = s => 3 - s.n % 3;
-export function mover(F, st, d0) {
+function turno(F, st, d0) {
   const s = { ...st, v: st.v.map(e => ({ ...e })) }, ev = []; const passou = new Set(); let d = d0, p = s.p, corre = 0, valeu = false, para = false; const g = s.m.split(''), sinc = () => { s.m = g.join(''); }, quem = i => i < 0 ? undefined : s.v.find(e => e.h > 0 && !e.ca && e.p === i);
   const cai = (e, como) => { e.h = 0; ev.push({ t: 'cai', k: e.k, como, em: e.p }); }, livre = i => i >= 0 && !fechado(s, i) && !quem(i) && i !== p && g[i] !== 'o' && g[i] !== '1' && g[i] !== '2';
   const salta = e => { const r = e.r; for (let j = 0; j < r.length; j++) { e.i = (e.i + 1) % r.length; const q = r[e.i]; if (q !== e.p && livre(q)) { ev.push({ t: 'salta', k: e.k, de: e.p, para: q }); e.p = q; return; } } };
-  const cristal = i => { const f = [i]; for (let a = 0; a < f.length; a++) { g[f[a]] = '.'; ev.push({ t: 'cristal', i: f[a], onda: a }); for (let j = 0; j < 4; j++) { let q = f[a]; while ((q = vizinho(q, j)) >= 0 && g[q] !== '#') { if (g[q] === 'A' || g[q] === 'B') break; if (g[q] === 'R' && !f.includes(q)) f.push(q); const e = quem(q); if (e && !CHEFE[e.t] && e.t !== 'casca' && e.t !== 'gato' && !e.u) cai(e, 'luz'); } } } sinc(); };
+  const cristal = i => { const f = [i]; for (let a = 0; a < f.length; a++) { g[f[a]] = '.'; ev.push({ t: 'cristal', i: f[a], onda: a }); for (let j = 0; j < 4; j++) { let q = f[a]; while ((q = vizinho(q, j)) >= 0 && g[q] !== '#') { if (g[q] === 'A' || g[q] === 'B' || g[q] === 'k' || (g[q] === 'D' && restam(s) > 1)) break; if (g[q] === 'R' && !f.includes(q)) f.push(q); const e = quem(q); if (e && !CHEFE[e.t] && e.t !== 'casca' && e.t !== 'gato' && !e.u) cai(e, 'luz'); } } } sinc(); };
   const ligou = []; let ecoEm = -1;
   for (let lim = 0; lim < 48 && !para && !s.fim; lim++) {
     const ch = p * 4 + d; if (passou.has(ch)) break; passou.add(ch); const n = vizinho(p, d);
     if (n >= 0 && g[n] === 'A' && corre) { const w = vizinho(n, d); if (w >= 0 && (g[w] === '.' || g[w] === 'o') && w !== s.eco) { const e = quem(w); if (!e || (!CHEFE[e.t] && e.t !== 'gato' && !e.u)) { const tapa = g[w] === 'o'; g[n] = '.'; g[w] = tapa ? '.' : 'B'; sinc(); s.tb = [...s.tb, [n, w, d, tapa]]; ev.push({ t: 'tomba', i: n, para: w, d, tapa }); if (e) cai(e, 'armario'); valeu = true; } } break; }
-    if (n < 0 || fechado(s, n)) break; const e = quem(n);
+    if (n >= 0 && g[n] === 'k') { const w = vizinho(n, d); if (w >= 0 && g[w] === '.' && !quem(w) && w !== s.eco && (w !== F.moeda || s.mo) && !(F.u && w === F.u[1])) { g[n] = '.'; g[w] = 'k'; sinc(); valeu = true; ev.push({ t: 'balde', i: n, para: w, d }); } break; }
+    if (n < 0 || fechado(s, n, d)) break; const e = quem(n);
     if (e) {
       if (e.t === 'gato') { s.fim = 'gato'; ev.push({ t: 'gato', k: e.k }); valeu = true; break; }
       if (e.t === 'vigia' && e.d === OPOSTO[d] && !e.u && !s.noite) { s.fim = 'visto'; ev.push({ t: 'visto', k: e.k }); valeu = true; break; }
@@ -46,7 +49,8 @@ export function mover(F, st, d0) {
   // telefone: quem enxerga o outro aparelho em linha reta vai atender; o mais perto primeiro
   for (const o of ligou) { let m = null; for (let j = 0; j < 4; j++) { let q = o, k = 0; while ((q = vizinho(q, j)) >= 0) { k++; const e = quem(q); if (e) { if (!CHEFE[e.t] && !e.u && (!m || k < m.k)) m = { e, k, d: OPOSTO[j] }; break; } if (!livre(q) && g[q] !== 'o') break; } } if (m && o !== p && !quem(o)) { const e = m.e, de = e.p; let q = e.p, foi = false; while (q !== o) { q = vizinho(q, m.d); if (g[q] === 'o' && e.t !== 'gato') { foi = true; break; } } e.p = q; e.d = m.d; ev.push({ t: 'atende', k: e.k, de, para: q, d: m.d }); if (foi) cai(e, 'buraco'); } }
   // susto: a sombra que fica ao lado do herói dispara para longe até bater em algo
-  if (!F.calmo && !s.noite) for (let j = 0; j < 4; j++) { const e = quem(vizinho(p, j)); if (!e || !MEDROSO[e.t] || e.u) continue; const de = e.p; let foi = false; for (; ;) { const w = vizinho(e.p, j); if (w >= 0 && g[w] === 'o' && !quem(w) && e.t !== 'gato') { e.p = w; foi = true; break; } if (!livre(w)) break; e.p = w; if (g[w] === 'c') break; } if (de !== e.p) ev.push({ t: 'foge', k: e.k, de, para: e.p, d: j }); if (foi) cai(e, 'buraco'); }
+  const foge = (e, j, de0) => { const de = e.p; let foi = false, w; if (g[e.p] === 'g') return; for (; ;) { w = vizinho(e.p, j); if (w >= 0 && g[w] === 'o' && !quem(w) && e.t !== 'gato') { e.p = w; foi = true; break; } if (!livre(w)) break; e.p = w; if (g[w] === 'c' || g[w] === 'g') break; } if (de !== e.p) ev.push({ t: 'foge', k: e.k, de, para: e.p, d: j, ...(de0 ? { passou: 1 } : {}), ...(g[e.p] === 'g' ? { gruda: 1 } : {}) }); if (foi) { cai(e, 'buraco'); return; } if (F.passa && de !== e.p && g[e.p] !== 'g') { const o = quem(w); if (o && MEDROSO[o.t] && !o.u && w >= 0) foge(o, j, 1); } };
+  if (!F.calmo && !s.noite) for (let j = 0; j < 4; j++) { const e = quem(vizinho(p, j)); if (!e || !MEDROSO[e.t] || e.u) continue; foge(e, j); }
   ev.push({ t: 'mundo' });
   if (F.giros) for (const a of F.giros) { const c = [a, a + 1, a + LADO + 1, a + LADO], r = i => { const j = c.indexOf(i); return j < 0 ? i : c[(j + s.gi + 4) % 4]; }; ev.push({ t: 'gira', i: a, s: s.gi }); if (r(p) !== p) { p = r(p); ev.push({ t: 'leva', i: p }); } for (const e of s.v) if (e.h > 0 && r(e.p) !== e.p) { const de = e.p; e.p = r(e.p); if (e.t === 'vigia') e.d = s.gi > 0 ? GIRA[e.d] : GIRA.indexOf(e.d); ev.push({ t: 'levaV', k: e.k, de, para: e.p }); } } s.p = p;
   const passoAte = e => { const al = s.eco >= 0 ? s.eco : p, [x, y] = xy(e.p), [a, b] = xy(al), dx = a - x, dy = b - y, op = []; if (dx) op.push([Math.abs(dx), dx > 0 ? 3 : 0]); if (dy) op.push([Math.abs(dy) + .5 * (Math.abs(dy) >= Math.abs(dx)), dy > 0 ? 2 : 1]); op.sort((m, n) => n[0] - m[0]); for (const [, q] of op) { const w = vizinho(e.p, q); if (w === p) { ev.push({ t: 'passo', k: e.k, de: e.p, para: w, d: q }); e.p = w; s.fim = 'pego'; return; } if (livre(w)) { ev.push({ t: 'passo', k: e.k, de: e.p, para: w, d: q }); e.p = w; e.d = q; return; } } };
@@ -61,10 +65,16 @@ export function mover(F, st, d0) {
   if (!s.fim) for (const e of s.v) if (e.t === 'vigia' && e.h > 0 && !e.u && vista(s, e).includes(p)) { s.fim = 'visto'; ev.push({ t: 'visto', k: e.k }); break; }
   fecha(); return { ...s, ev };
 }
+// a moeda é apanhada ao passar por cima ou parar nela; não muda nenhuma outra regra
+export function mover(F, st, d0) {
+  const n = turno(F, st, d0); if (!n || F.moeda === undefined || st.mo) return n; let k = n.ev.findIndex(e => ((e.t === 'anda' || e.t === 'leva') && e.i === F.moeda) || ((e.t === 'portal' || e.t === 'mola') && e.para === F.moeda)); if (k < 0) return n;
+  if (n.ev[k + 1]?.t === 'golpe') k++; n.ev.splice(k + 1, 0, { t: 'moeda', i: F.moeda }); n.mo = 1; return n;
+}
 const chave = s => s.p + '|' + s.m + '|' + s.n % 6 + s.alt + s.gi + s.noite + s.eco + s.ecoN + '|' + s.v.map(e => e.h > 0 ? e.p + ',' + e.h + ',' + e.d + ',' + e.i + ',' + e.ca : '').join(';');
 // Busca em largura: devolve a menor sequência de direções, [] se já venceu, null se não há saída
-export function resolver(F, e, lim = 60000) {
-  if (e.fim) return e.fim === 'venceu' ? [] : null; const visto = new Set([chave(e)]), q = [{ s: e, a: -1, d: -1 }];
-  for (let i = 0; i < q.length && i < lim; i++) for (let d = 0; d < 4; d++) { const n = mover(F, q[i].s, d); if (!n) continue; if (n.fim === 'venceu') { const h = [d]; for (let j = i; q[j].a >= 0; j = q[j].a) h.unshift(q[j].d); resolver.vistos = q.length; return h; } if (n.fim) continue; delete n.ev; const c = chave(n); if (visto.has(c)) continue; visto.add(c); q.push({ s: n, a: i, d }); }
+// moeda = true exige terminar com a moeda na mão
+export function resolver(F, e, lim = 60000, moeda = false) {
+  if (e.fim) return e.fim === 'venceu' && (!moeda || e.mo) ? [] : null; const chv = moeda ? s => s.mo + chave(s) : chave; const visto = new Set([chv(e)]), q = [{ s: e, a: -1, d: -1 }];
+  for (let i = 0; i < q.length && i < lim; i++) for (let d = 0; d < 4; d++) { const n = mover(F, q[i].s, d); if (!n) continue; if (n.fim === 'venceu' && (!moeda || n.mo)) { const h = [d]; for (let j = i; q[j].a >= 0; j = q[j].a) h.unshift(q[j].d); resolver.vistos = q.length; return h; } if (n.fim) continue; delete n.ev; const c = chv(n); if (visto.has(c)) continue; visto.add(c); q.push({ s: n, a: i, d }); }
   resolver.vistos = q.length; return null;
 }

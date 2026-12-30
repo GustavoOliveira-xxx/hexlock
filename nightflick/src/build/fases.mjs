@@ -1,2 +1,2 @@
-// Prova as 30 fases: resolve, repete a solução e confere o mínimo de jogadas
-import {FASES,inicio,mover,resolver} from '../web/regras.js';let ok=0;for(const F of FASES){const h=resolver(F,inicio(F),200000);let s=inicio(F);for(const d of h||[])s=mover(F,s,d);const b=h&&h.length===F.min&&s.fim==='venceu';ok+=b;if(!b)console.log('FALHA',F.nome,h?.length,F.min)}console.log('fases ok',ok,'de',FASES.length)
+// Prova todas as fases: resolve, repete a solução e confere o mínimo de jogadas, sem e com a moeda
+import {FASES,inicio,mover,resolver} from '../web/regras.js';let ok=0;for(const F of FASES){let b=1;for(const mo of F.moeda===undefined?[false]:[false,true]){const h=resolver(F,inicio(F),200000,mo);let s=inicio(F);for(const d of h||[])s=mover(F,s,d);if(!(h&&h.length===(mo?F.minMoeda:F.min)&&s.fim==='venceu'&&(!mo||s.mo))){b=0;console.log('FALHA',F.id,mo?'com moeda':'',h?.length)}}ok+=b}console.log('fases ok',ok,'de',FASES.length)
