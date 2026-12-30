@@ -38,7 +38,7 @@ Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado 
 - **Inspeção por quadros:** cada estado de ação foi visto em um quadro por skin, e alguns movimentos em sequência. Atravessamentos rápidos podem existir.
 - **Item e corpo:** medido contra um volume aproximado do corpo, a cada 1/30 s. Contato com roupa solta não entra na medida.
 - **Finalizações contra outros inimigos:** a checagem automática cobre um inimigo por skin. A combinação completa (86 × 14) não foi testada.
-- **Fases:** 13 das 200 estão prontas, mais 27 ensaios sem moeda. O mínimo de jogadas é provado, mas a dificuldade para uma pessoa ainda não foi testada com jogadores.
+- **Fases:** 49 das 200 estão prontas, mais 18 ensaios sem moeda. O mínimo de jogadas é provado, mas a dificuldade para uma pessoa ainda não foi testada com jogadores.
 - **Peso do jogo:** um cenário com personagem e inimigos passa de 170 mil triângulos, chegando a cerca de 300 mil. Precisa de versão leve antes do celular.
 - **GLB animado:** os inimigos, os adereços das finalizações, as partículas e as onomatopeias são do motor da página e não estão dentro do GLB.
 - **Som:** não há áudio.

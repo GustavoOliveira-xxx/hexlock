@@ -9,10 +9,10 @@
 - `src/atuacao/*.txt`: a pose e as partituras de movimento de cada skin, nos sete estados. `node src/build/atos.mjs` gera `src/web/atos.js` a partir delas. `src/web/motion.js` executa as partituras e `src/web/clips.js` é só reserva antiga.
 - `src/web/finais-{a,b,c,d}.js`: as 86 finalizações. `src/web/final.js` é o palco delas e `src/finais/` esculpe os adereços (`dist/finais/`).
 - `src/inimigos/`: os 14 inimigos e a gata Ticket (`dist/inimigos/`). `src/cenarios/`: os dez mundos (`dist/cenarios/`), montados por `src/web/cenario.js`.
-- `src/web/regras.js`: regras do jogo e resolvedor. `src/web/fases.js`: as 40 fases jogáveis (mundo 1 com 12, uma avançada e 27 ensaios). `src/web/jogo.js`: o jogo na tela. `src/web/textos.js`: textos das abas.
+- `src/web/regras.js`: regras do jogo e resolvedor. `src/web/fases.js`: as 67 fases jogáveis (mundos 1 a 4 com 48, uma avançada e 18 ensaios). `src/web/jogo.js`: o jogo na tela. `src/web/textos.js`: textos das abas.
 - `src/web/cinema.js`: a cena Final Cut do último inimigo. `src/web/saque.js`: como cada skin pega o item. `src/web/plano.js`: o plano das 200 fases.
-- `src/web/colecao.js`: origem das 86 skins, custo e quantidades. `src/web/progresso.js`: moedas, sorteio e gravação. `src/web/progressao.js`: a aba Progressão. Regras em `docs/PROGRESSAO.md`.
-- `src/idioma/`: nomes, golpes e onomatopeias em inglês. `src/build/gerar.mjs` e `src/build/gerar1.mjs` procuram fases novas e `src/build/montafases.mjs` monta o arquivo final.
+- `src/web/maquina.js`: a máquina de bolinha. `src/web/colecao.js`: origem das 86 skins, custo e quantidades. `src/web/progresso.js`: moedas, sorteio e gravação. `src/web/progressao.js`: a aba Progressão. Regras em `docs/PROGRESSAO.md`.
+- `src/idioma/`: nomes, golpes e onomatopeias em inglês. `src/idioma/fichas-en.txt` tem a ficha de cada personagem. `src/build/gerar.mjs`, `gerar1.mjs` e `gerar2.mjs` procuram fases novas e `src/build/montafases.mjs` monta o arquivo final.
 - `src/build/build.mjs` e `src/build/sets.mjs`: histórico. Não rode, sobrescrevem `dist/glb/`.
 - `docs/PROGRESSAO.md`, `docs/RELATORIO-PROGRESSAO.md`, `docs/MATRIZ-ORIGEM.md`, `docs/simulacao-economia.md`, `docs/solucoes.md`: regras, mudanças, origem das skins, contas e soluções das fases.
 - `docs/MATRIZ.md`, `docs/RELATORIO-QA.md`, `docs/fichas/`: catálogo, testes e folhas de revisão.
@@ -24,7 +24,7 @@ Comandos, dentro desta pasta, após `npm install`:
 - Conferir: `node src/build/clipcheck.mjs` (poses e partituras sem repetição) e `node src/build/varre.mjs` (mede o movimento)
 - Refazer adereços, inimigos ou cenários: `node src/finais/build.mjs 0-85`, `node src/inimigos/build.mjs`, `node src/cenarios/build.mjs cine`
 - Capas das listas: `node src/build/capas.mjs`
-- Conferir o jogo: `node src/build/fases.mjs`, `node src/build/finais.mjs`, `node src/build/joga.mjs 0-9`, `node src/build/teste.mjs t desk 1`, `node src/build/fluxo.mjs a` (até `e`), `node src/build/elenco.mjs 0-28`
+- Conferir o jogo: `node src/build/fases.mjs`, `node src/build/finais.mjs`, `node src/build/joga.mjs 0-9`, `node src/build/teste.mjs t desk 1`, `node src/build/fluxo.mjs a` (até `e`), `node src/build/elenco.mjs 0-28`, `node src/build/acaso.mjs 0-11` (joga ao acaso procurando travamento), `node src/build/fichas.mjs 390 844`
 - Conferir a economia: `node src/build/progresso.mjs`
 - Atualizar as matrizes: `node src/build/matriz.mjs`
 - Montar a galeria: `node src/build/site.mjs` e `node src/build/offline.mjs`

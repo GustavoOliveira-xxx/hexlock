@@ -22,20 +22,31 @@ Arquivos apagados: `src/web/desbloqueio.js`, `src/web/economia.js`, `src/build/e
 - Mundo 1 completo: 12 fases com moeda e marcos em 1-06 (Vintage) e 1-12 (Inkborn).
 - Uma fase avançada, "Double Exposure", com luz própria e peças de outros mundos.
 - Peças novas: moeda, carrinho de pipoca que empurra, chiclete, cordão de mão única, porta de rolo e susto que passa adiante.
-- Aba Collection: 86 skins, origem, prévia em 3D, filtros, equipar e a Premiere.
+- Aba Collection: 86 skins, origem, prévia em 3D, filtros, equipar, máquina de bolinha e ficha de cada personagem.
 - Aba Progressão: tabela, simulador e modo de demonstração que não toca no progresso real.
 - Mapa com moedas pendentes, prêmio visível antes de jogar e painel de fim de fase com a skin nova.
+
+## Rodada dos mundos 2 a 4
+
+- 36 fases oficiais novas (2-01 a 4-12), uma moeda em cada, skins fixas nas fases 6 e 12. Os ensaios antigos desses mundos saíram.
+- Peças novas: segundo trilho, mala, catraca, trem expresso, regador e terra molhada, planta carnívora, pólen, cipó que cresce, balão, argola, cabines, algodão-doce, carrinho que repete a direção e o pódio.
+- Travamento do Play corrigido. Causa: uma jogada feita durante a animação era guardada e apagada no mesmo instante, e o jogo ficava esperando para sempre. Agora ela entra quando o turno acaba, e há uma rede de proteção que devolve o controle se uma animação falhar.
+- Gacha virou máquina de bolinha em 3D: uma bolinha por skin que falta. A skin é gravada antes de a manivela girar, e a cena pode ser pulada. Sem contagem regressiva, quase-acerto ou aposta de habilidade.
+- Ficha dos 86 personagens: título, história curta, item, poder, golpe final, do que gosta e o que detesta. Textos em `src/idioma/fichas-en.txt`.
 
 ## Testes rodados
 
 | Teste | Resultado |
 |---|---|
 | Critérios 1 a 11 e simulação (`progresso.mjs`) | 22 de 22 |
-| Mínimo de jogadas das 40 fases, e com moeda nas 13 prontas (`fases.mjs`) | 40 de 40 |
-| Fases jogadas na página com desfazer e reiniciar (`joga.mjs`) | 40 de 40 |
-| Caminho completo clicando na página, em quatro tamanhos de tela (`fluxo.mjs`) | 31 de 31 |
+| Mínimo de jogadas das 67 fases, e com moeda nas 49 prontas (`fases.mjs`) | 67 de 67 |
+| Fases jogadas na página com desfazer e reiniciar (`joga.mjs`) | 67 de 67 |
+| As seis derrotas, cada uma com saída por Undo (`joga.mjs derrotas`) | 6 de 6 |
+| Partidas ao acaso com deslizes durante a animação, mundos 2 a 4 (`acaso.mjs`) | 108 partidas, 3.676 jogadas, nenhuma travou |
+| Ficha dos 86 personagens sem texto cortado, em quatro tamanhos de tela (`fichas.mjs`) | 86 de 86 |
+| Caminho completo clicando na página, em quatro tamanhos de tela (`fluxo.mjs`) | sem falhas |
 | Fase 1-01 vencida com cada uma das 86 skins, mesma sequência e mesmo tabuleiro final (`elenco.mjs`) | 86 de 86 |
-| Regras antigas contra as novas nas fases que já existiam | 56.123 jogadas iguais |
+| Regras antigas contra as novas nas fases que já existiam (rodada do mundo 1) | 56.123 jogadas iguais |
 
 O caminho completo usa o resolvedor para vencer as fases e adianta o relógio do jogo. No teste do mundo 1, as fases 1-01, 1-02, 1-06, 1-12 e a avançada são vencidas na tela; as outras são lançadas direto no progresso.
 
@@ -43,17 +54,17 @@ As sequências normal e com moeda de cada fase estão em `solucoes.md`.
 
 ## O que falta
 
-- 108 fases principais e 79 avançadas.
+- 72 fases principais (mundos 5 a 10) e 79 avançadas.
 - Teste com pessoas. As fases têm solução, mas ninguém disse ainda se são divertidas, claras ou difíceis demais.
 - iPhone real: desempenho, calor, memória e toque.
 - Sincronização entre aparelhos, som e extras para as 70 moedas que sobram.
 
-## Divergências para sua aprovação
+## Decisões e divergências
 
-1. **As 20 skins da campanha** são escolha minha, por tema. Ver `MATRIZ-ORIGEM.md`.
-2. **Nomes de trabalho:** moeda do olho, Premiere (gacha), Plot Twist (Reviravolta em inglês) e Double Exposure.
+1. **As 20 skins da campanha** e a ordem delas: aprovadas. Ver `MATRIZ-ORIGEM.md`.
+2. **Nome da moeda:** em aberto. O jogo diz só "coin" até a escolha. Plot Twist e Double Exposure seguem como nomes de trabalho.
 3. **Nomes das skins:** o jogo usa os ingleses, pedidos na rodada anterior. Os originais seguem na matriz.
 4. **"Wet Floor" virou "Bubblegum".** O piso molhado não mudava nada, porque quem foge já corre até a borda.
 5. **"Pass It On"** agora é o susto que passa de uma Sombra para outra ao esbarrar. A regra anterior já acontecia sozinha.
 6. **A campanha avançada abre após o mundo 1 no protótipo.** No jogo completo, só após o mundo 10.
-7. **Estrelas** continuam aparecendo, sem prêmio. O documento não fala delas.
+7. **Estrelas** ficam como recorde pessoal, sem prêmio: aprovado.

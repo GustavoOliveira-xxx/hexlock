@@ -37,9 +37,9 @@ Conferido com o código do jogo em `simulacao-economia.md`: 9 de 86 ao fim do mu
 
 | Etapa | Entrega | Só avança quando |
 |---|---|---|
-| 1. Protótipo (feito) | Mundo 1 com 12 fases, dois marcos, uma fase avançada, coleção, Premiere e gravação | Aprovação das 20 skins e resposta sobre o ritmo de seis aberturas por mundo |
+| 1. Protótipo (feito) | Mundo 1 com 12 fases, dois marcos, uma fase avançada, coleção, máquina de bolinha e gravação | 20 skins aprovadas |
 | 2. Teste com pessoas | Mundo 1 jogado por gente que nunca viu o jogo, no iPhone | A pessoa entende a moeda e a abertura sem explicação, e nenhuma fase trava a maioria |
-| 3. Mundos 2 a 4 | 36 fases. Os ensaios existentes viram fases oficiais com moeda, os que servirem | Cada fase com as duas soluções provadas e revisão sua por mundo |
+| 3. Mundos 2 a 4 (feito, falta sua revisão) | 36 fases com moeda | Cada fase com as duas soluções provadas e revisão sua por mundo |
 | 4. Mundos 5 a 7 | 36 fases | O mesmo |
 | 5. Mundos 8 a 10 | 36 fases e os chefes finais | O mesmo, e campanha inteira jogada do começo ao fim |
 | 6. Campanha avançada | 79 fases restantes, em lotes de dois ou três mundos | O mesmo, e nenhuma fase igual à original com mais paredes |
@@ -47,4 +47,4 @@ Conferido com o código do jogo em `simulacao-economia.md`: 9 de 86 ao fim do mu
 
 ## Critérios de aceitação
 
-Os 11 critérios do documento estão testados em `simulacao-economia.md` (`node src/build/progresso.mjs`) e na página real (`node src/build/fluxo.mjs a` até `e`). O critério 9, duas soluções por fase, vale hoje para as 13 fases prontas. As sequências estão em `solucoes.md`. As outras 187 ainda não existem.
+Os 11 critérios do documento estão testados em `simulacao-economia.md` (`node src/build/progresso.mjs`) e na página real (`node src/build/fluxo.mjs a` até `e`). O critério 9, duas soluções por fase, vale hoje para as 49 fases prontas. As sequências estão em `solucoes.md`. As outras 151 ainda não existem.

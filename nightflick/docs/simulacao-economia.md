@@ -34,7 +34,7 @@ Gerado por `node src/build/progresso.mjs`, usando o mesmo código do jogo (`src/
 | 5 | Sorteio uniforme (qui-quadrado abaixo de 112, limite de 0,02%) | passou |
 | 7 | Campanha inteira sem moedas dá as 20 fixas; voltar recupera as 120 | passou |
 | 8 | 81 de 86 no fim da campanha, 86 após mais 10, sobram 70 fases e 70 moedas (100 jogadores) | passou |
-| 9 | 13 fases oficiais prontas: solução normal e solução com moeda | passou |
+| 9 | 49 fases oficiais prontas: solução normal e solução com moeda | passou |
 | 10 | Não equipa skin que não tem | passou |
 | 10 | Reabrir preserva coleção, saldo, fases e skin equipada | passou |
 | 10 | Progresso do protótipo anterior é aproveitado, sem moeda inventada | passou |
