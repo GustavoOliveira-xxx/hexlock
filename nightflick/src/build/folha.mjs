@@ -1,0 +1,2 @@
+// Folha de contato das cenas finais. uso: folha.mjs saida.jpg "ids=0,1,2&n=10&w=190&h=400&vil=sombra&t=1,2,3"
+import {open,base,srv} from './shot.mjs';import fs from 'fs';const [out,qs]=process.argv.slice(2),{b,p}=await open(300,300);await p.goto(base+'src/web/folha.html?'+qs);await p.waitForFunction(()=>document.body?.dataset.ok,null,{timeout:100000});fs.writeFileSync(out,Buffer.from((await p.evaluate(()=>saida)).split(',')[1],'base64'));console.log('ok',qs);await b.close();srv.close();process.exit(0)
