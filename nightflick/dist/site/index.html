@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Galeria NightFliCK</title>
-<meta name="claude:search" content="Protótipo 3D do NightFliCK, um quebra-cabeça de deslizar, em seis abas: 86 skins, 86 finalizações, 14 inimigos, 10 cenários, 30 fases jogáveis e o plano do jogo em texto. A pessoa gira personagens, troca o inimigo de cada golpe final, vê maquetes vivas e joga com a skin escolhida. Visual de palco noturno colorido, com bonecos cartoon esculpidos. Outros nomes: galeria de personagens, seleção de skins, apresentação de jogo.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Protótipo 3D do NightFliCK, um quebra-cabeça de deslizar, em sete abas: 86 skins, 86 finalizações, 14 inimigos, 10 cenários, 30 fases jogáveis com cinemática no último inimigo, o plano das 120 fases e a proposta de desbloqueio das skins. A pessoa gira personagens, troca o inimigo de cada golpe final, vê maquetes vivas e joga com a skin escolhida. Visual de palco noturno colorido, com bonecos cartoon esculpidos. Outros nomes: galeria de personagens, seleção de skins, apresentação de jogo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--h:164;--s:42%;--luz:hsl(var(--h) var(--s) 40%);--fundo:hsl(var(--h) var(--s) 20%);--mesa:hsl(var(--h) calc(var(--s)*.7) 12%);--peca:hsl(var(--h) calc(var(--s)*.6) 24%);--creme:#fff3d8;--fraco:#e2dac6;--tinta:#1c1712}
@@ -41,7 +41,7 @@ canvas:active{cursor:grabbing}
 #aviso{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--creme);color:var(--tinta);border-radius:12px;padding:10px 16px;max-width:90%;text-align:center}
 body[data-v=jogar] #aviso,body[data-v=cenarios] #aviso{bottom:auto;top:14px;width:max-content}
 #aviso button{background:var(--tinta);color:var(--creme);margin:6px 0 0 8px}
-.grito{position:absolute;left:0;top:0;font:400 clamp(26px,4.4vw,46px)/1 "Bowlby One",Impact,sans-serif;color:var(--creme);-webkit-text-stroke:9px var(--tinta);paint-order:stroke fill;pointer-events:none;white-space:nowrap;animation:grito .95s cubic-bezier(.2,1.6,.4,1) both}
+.grito{position:absolute;left:0;top:0;font:400 clamp(13px,1.5vw,18px)/1 "Bowlby One",Impact,sans-serif;color:var(--creme);-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;pointer-events:none;white-space:nowrap;animation:grito .95s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes grito{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}18%{transform:translate(-50%,-60%) scale(1.15) rotate(-6deg);opacity:1}70%{transform:translate(-50%,-80%) scale(1) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-110%) scale(.9) rotate(-6deg);opacity:0}}
 #mesa{padding:12px 16px 14px;display:grid;gap:10px;background:var(--mesa);transition:background .5s}
 #estados{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -64,7 +64,7 @@ option{background:#26221c;color:#fff3d8}
 .lista small{display:none;font-size:13px;line-height:1.2;padding:2px 4px 0;color:var(--fraco)}
 body[data-v=finais] #lista small{display:block}
 .lista h3{grid-column:1/-1;font:700 16px/1.2 "Familjen Grotesk",system-ui,sans-serif;margin:10px 0 0}
-#listaVil i{background-image:url(inimigos.webp);background-size:700% 200%}
+#listaVil i{background-image:url(inimigos.webp);background-size:700% 300%}
 #listaMundo{grid-template-columns:minmax(0,1fr)}
 #listaMundo button{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:0;text-align:left;font-size:16px}
 #listaMundo i{aspect-ratio:4/3;background-image:url(mundos.webp);background-size:500% 200%}
@@ -72,17 +72,17 @@ body[data-v=finais] #lista small{display:block}
 .info{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .info p{margin:0;max-width:62ch}.info b{display:block}
 .info .linha{grid-column:1/-1}
-#plano{display:none}
-body[data-v=plano]{display:block;overflow:auto;height:auto;min-height:100%}
-body[data-v=plano] #abas{position:sticky;top:0;z-index:4}
-body[data-v=plano] #palco,body[data-v=plano] .lado{display:none!important}
-body[data-v=plano] #plano{display:block}
-#plano section{padding:clamp(28px,4vw,60px) max(5vw,16px)}
-#plano section>*{max-width:1180px;margin-inline:auto}
-#plano h1{font-size:clamp(34px,5vw,56px);max-width:17ch;margin-inline:0;text-wrap:balance}
-#plano h2{font-size:clamp(24px,3vw,34px);margin-bottom:18px;text-wrap:balance}
-#plano h3{font:700 18px/1.25 "Familjen Grotesk",system-ui,sans-serif;margin:0}
-#plano p{margin:0;max-width:66ch}
+.texto{display:none}
+body[data-t]{display:block;overflow:auto;height:auto;min-height:100%}
+body[data-t] #abas{position:sticky;top:0;z-index:4}
+body[data-t] #palco,body[data-t] .lado{display:none!important}
+body[data-v=plano] #plano,body[data-v=desbloqueio] #desbloqueio{display:block}
+.texto section{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.texto section>*{max-width:1180px;margin-inline:auto}
+.texto h1{font-size:clamp(34px,5vw,56px);max-width:17ch;margin-inline:0;text-wrap:balance}
+.texto h2{font-size:clamp(24px,3vw,34px);margin-bottom:18px;text-wrap:balance}
+.texto h3{font:700 18px/1.25 "Familjen Grotesk",system-ui,sans-serif;margin:0}
+.texto p{margin:0;max-width:66ch}
 #capaPlano{background:var(--fundo);display:grid;gap:18px}
 #capaPlano>div{margin:0 auto;width:100%;display:grid;gap:14px}
 #capaPlano p{font-size:18px}
@@ -94,22 +94,81 @@ body[data-v=plano] #plano{display:block}
 #mapaMundos p{margin-top:4px}
 .barras{display:grid;gap:5px;font-size:14px}.barras div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center}
 .barras s{display:block;text-decoration:none;height:24px;border-radius:6px;background:var(--creme);color:var(--tinta);font-weight:700;padding:1px 8px;white-space:nowrap}
-.passos{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:18px 20px;padding:0;margin:0;list-style:none}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:18px 20px;padding:0;margin:0;list-style:none}
 .passos strong{display:block;font:400 26px/1 "Bowlby One",Impact,sans-serif;margin-bottom:8px}
 .passos p{margin-top:6px}
 .claro{background:var(--creme);color:var(--tinta)}
 .claro ol{margin:0 auto;padding-left:1.3em;font-size:18px;display:grid;gap:10px}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
-#ordem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 8px;padding:0;margin:0;list-style:none;text-align:center;font-weight:700}
-#ordem i{display:block;aspect-ratio:176/208;background:url(inimigos.webp) 0 0/700% 200%}#ordem span{display:block;font-weight:500;font-size:14px}
+#ordem{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px;padding:0;margin:0;list-style:none;text-align:center;font-weight:700}
+#ordem i{display:block;aspect-ratio:176/208;background:url(inimigos.webp) 0 0/700% 300%}#ordem span{display:block;font-weight:500;font-size:14px}
+.nota{font-size:15px;color:var(--fraco)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:14px!important}.legenda span{display:flex;align-items:center;gap:8px}.legenda i{width:14px;height:14px;border-radius:4px;flex:none}
+.q.n{background:#8fd8b8}.q.v{background:#a9a4e8}.q.c{background:#ff8f7a}.q.j{background:#ffcf5c}
+#mapa120{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:30px 34px}
+.mundo:last-child{grid-column:1/-1}.mundo:last-child ol{columns:340px;column-gap:34px}.mundo li{break-inside:avoid}.mundo .cab{display:flex;align-items:center;gap:12px;margin-bottom:8px}.mundo .cab i{width:84px;aspect-ratio:4/3;border-radius:9px;background:url(mundos.webp) 0 0/500% 200%;flex:none}
+.mundo ol{list-style:none;margin:0;padding:0}.mundo li>*{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;width:100%;text-align:left;line-height:1.25;font-size:15px;min-height:44px}
+.mundo li b{height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px;color:#17121f;background:#a9a4e8}.mundo li.n b{background:#8fd8b8}.mundo li.c b{background:#ff8f7a}.mundo li strong{display:block;font-size:16px}
+.mundo button.j{background:#ffcf5c;color:#1c1712;border-radius:10px;padding:7px 8px 7px 0;margin:3px 0;box-shadow:-8px 0 0 #ffcf5c;width:calc(100% - 8px);margin-left:8px}.mundo button.j:hover{background:#ffdf90;box-shadow:-8px 0 0 #ffdf90}
+.troca{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;margin:0 auto}.troca dt{font-weight:700;font-size:18px}.troca dd{margin:2px 0 0}
+.abre{background:var(--fundo)}.abre>div{display:grid;gap:16px}.abre p{font-size:18px}
+#rotas{margin-top:22px!important}.rota{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.1fr);gap:12px 28px;padding:18px 0;border-top:1px solid hsl(var(--h) var(--s) 32%);align-items:start}.rota .nota{margin-top:6px}.quantas{display:block;margin-top:4px;color:#ffcf5c}
+.rostos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rostos i{display:block;aspect-ratio:176/208;background:url(miniaturas.webp) 0 0/1000% 900%}.rostos span{display:block;font-size:13px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.rostos.muitos{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));margin-top:18px!important;gap:12px 8px}
+#revela{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:center;margin-top:30px}#revela p{margin:6px 0 14px}#revela input{width:100%;height:44px;accent-color:#ffcf5c}
+.filme{background:#0c0911;border-radius:10px;padding:0 24px;position:relative}.filme::before,.filme::after{content:"";position:absolute;top:0;bottom:0;width:12px;background:repeating-linear-gradient(#0000 0 8px,#fff3d8 8px 20px,#0000 20px 24px)}.filme::before{left:6px}.filme::after{right:6px}.quadro{background:#3a2a4c;border-block:8px solid #0c0911}.quadro i{display:block;aspect-ratio:176/208;background:url(miniaturas.webp) 0 0/1000% 900%;transition:filter .2s}
+#grafico{margin-top:18px!important}#grafico svg{display:block;max-width:100%;touch-action:pan-y;cursor:crosshair}#grafico text{fill:var(--fraco);font-size:14px}#lido{min-height:1.5em;margin-top:6px!important}
+.rola{overflow-x:auto;margin-top:18px!important}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid hsl(var(--h) var(--s) 30%);white-space:nowrap}
+.fontes{padding-left:1.1em;display:grid;gap:8px}.fontes a{color:inherit;text-underline-offset:3px}
 .lista span{display:block;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vazio{padding:16px;grid-column:1/-1}
 #todas,#fecha{display:none}
 #carga{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;pointer-events:none}
 #carga progress{width:220px;height:12px;accent-color:var(--creme)}
 #cruz{display:grid;grid-template-columns:repeat(4,44px);gap:8px}
+/* tela de jogo: palco escuro, cenário aceso no meio, comandos nas bordas */
+body[data-v=jogar]{--mesa:#0d0b14}
+body[data-v=jogar] #cena{background:radial-gradient(ellipse 78% 46% at 50% 47%,hsl(var(--h) var(--s) 17%),#0b0911 76%)!important}
+#topo{position:absolute;inset:0 0 auto;padding:14px 16px 0;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;text-align:center;pointer-events:none}
+#topo button,#pe button{pointer-events:auto}
+#topo button,.redondo{width:48px;height:48px;padding:0;border-radius:50%;background:#211d2e;display:grid;place-items:center}
+#topo button:hover,.redondo:hover{background:#332d46}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#faseNum{font:400 26px/1 "Bowlby One",Impact,sans-serif}#faseNome{font-weight:700;margin-top:4px}
+#novo{display:inline-block;margin:8px auto 0;padding:5px 12px;border-radius:9px;background:#ffcf5c;color:#1c1712;font-size:15px;font-weight:700;line-height:1.2;max-width:100%;text-wrap:balance}
+#alvos{grid-column:1/-1;display:flex;justify-content:center;gap:5px;margin-top:4px}
+#alvos i{width:38px;height:40px;background:url(inimigos.webp) 0 0/700% 300%;transition:opacity .3s,transform .3s}
+#alvos i.foi{opacity:.22;filter:grayscale(1);transform:scale(.82)}
+#alvos i.falta{filter:brightness(0) drop-shadow(0 0 1.5px #ffcf5c) drop-shadow(0 0 1.5px #ffcf5c)}
+#pe{position:absolute;inset:auto 0 0;padding:0 16px 14px;display:grid;justify-items:center;gap:10px;pointer-events:none}
+#pe .linha{justify-content:center;gap:14px}
+.redondo{width:62px;height:58px;border-radius:18px;font-size:13px;font-weight:700;gap:0;align-content:center;line-height:1.1}
+#placar{margin:0;max-width:44ch;text-align:center;text-wrap:balance;min-height:2.6em;display:grid;align-content:end}
+#cruz{pointer-events:auto}#cruz button{background:#211d2e}
+#fimFase{position:absolute;inset:auto 0 0;padding:26px 20px 22px;background:linear-gradient(#0b091100,#0b0911e6 26%,#0b0911);display:grid;justify-items:center;gap:8px;text-align:center;animation:sobe .4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+#fimTitulo{font:400 clamp(28px,8vw,42px)/1 "Bowlby One",Impact,sans-serif;margin:0}
+#fimTexto{margin:0;max-width:36ch}#fimFase .linha{justify-content:center;margin-top:6px}#fimFase button{min-height:52px;padding:0 24px;font-weight:700;background:#2a2539}#fimFase button.forte{background:#ffcf5c}
+.estrelas{display:flex;gap:6px}.estrelas svg{width:44px;height:44px;fill:#3a3448;stroke:none}.estrelas svg.sim{fill:#ffcf5c}
+#mapa{position:absolute;inset:0;background:#0b0911f5;overflow:auto;padding:16px;z-index:3}
+#mapa>div{max-width:560px;margin:auto}#mapa h2{font-size:24px;flex:1}#mapa h3{font:700 16px/1.2 "Familjen Grotesk",system-ui,sans-serif;margin:18px 0 8px}
+#mapa .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#mapa .tres button{padding:9px 6px;background:hsl(var(--ch) var(--cs) 22%);font-size:14px;line-height:1.2;min-height:84px;display:grid;align-content:space-between;justify-items:center}#mapa .tres button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--creme)}#mapa .estrelas svg{width:18px;height:18px}#mapa .tres b{font:400 18px/1 "Bowlby One",Impact,sans-serif}
+/* Final Cut */
+#cine{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;color:#fff}
+#cine.mira{pointer-events:auto;cursor:pointer}
+#cine .barra{position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform .28s cubic-bezier(.2,.8,.3,1)}#cine .barra.a{top:0;transform:translateY(-101%)}#cine .barra.b{bottom:0;transform:translateY(101%)}#cine.faixa .barra{transform:none}
+body.emCena #cena{position:fixed;inset:0;z-index:5}body.emCena #painelJogo,body.emCena #ficha,body.emCena #aviso{display:none}
+#iris{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent calc(var(--r)*1px),#08060ef2 calc(var(--r)*1px + 1.5px))}
+#anel{position:absolute;left:50%;top:50%;border-radius:50%;border-style:solid;border-color:#ffcf5c;transform:translate(-50%,-50%);opacity:.92}
+#cine:not(.mira) #iris,#cine:not(.mira) #anel,#cine:not(.mira) #miraTexto{display:none}
+#miraTexto{position:absolute;left:0;right:0;bottom:max(20px,7vh);text-align:center;font:400 clamp(20px,5.4vw,30px)/1.1 "Bowlby One",Impact,sans-serif;padding:0 20px;text-wrap:balance}#miraTexto small{display:block;font:500 16px/1.3 "Familjen Grotesk",system-ui,sans-serif;margin-top:6px}
+#clarao{position:absolute;inset:0;background:#fff;opacity:0}#clarao.vai{animation:clarao .42s ease-out}@keyframes clarao{0%{opacity:.85}100%{opacity:0}}
+#titulo{position:absolute;left:0;right:0;bottom:12vh;padding:0 18px;text-align:center;display:none}#cine.titulo #titulo{display:block}
+#titulo b{display:block;font:400 clamp(46px,15vw,128px)/.86 "Bowlby One",Impact,sans-serif;color:#ffcf5c;-webkit-text-stroke:clamp(8px,1.6vw,14px) #120d1a;paint-order:stroke fill;animation:bate .5s cubic-bezier(.2,1.5,.4,1) both}
+#titulo span{display:inline-block;margin-top:14px;padding:7px 16px;background:#fff3d8;color:#120d1a;font:400 clamp(18px,5vw,30px)/1.1 "Bowlby One",Impact,sans-serif;border-radius:8px;animation:bate .5s .28s cubic-bezier(.2,1.5,.4,1) both}#titulo p{margin:12px 0 0;font-weight:700;text-shadow:0 1px 6px #000;animation:bate .4s .5s both}
+@keyframes bate{from{transform:scale(2.4);opacity:0}}
+#cine.fecha::after{content:"";position:absolute;inset:0;background:#08060e;animation:escurece .28s both}@keyframes escurece{from{opacity:0}}
 #cruz button{padding:0}#cruz svg{width:22px;height:22px;vertical-align:middle}
-#painelJogo p{margin:0}#painelJogo{align-content:start}
 @media(max-width:1180px){body{grid-template-columns:minmax(0,1fr) 288px}#listaMundo button{grid-template-columns:96px minmax(0,1fr)}.lista{grid-template-columns:repeat(2,minmax(0,1fr))}#busca{grid-template-columns:1fr}#estados{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px),(max-height:520px) and (max-width:900px){
 body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
@@ -125,48 +184,52 @@ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
 #busca{display:none}
 .lista{display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;padding:4px 12px 12px;scrollbar-width:none}
 .lista li{flex:none;width:92px;scroll-snap-align:start}#listaMundo li{width:132px}#listaMundo button{display:block;font-size:14px;text-align:center;padding-bottom:8px}#listaMundo span{white-space:nowrap;padding:4px 4px 0}#listaMundo em{display:none}body[data-v=finais] #lista small{display:none}
-#mapaMundos li{grid-template-columns:96px minmax(0,1fr);align-items:start}#mapaMundos .barras{grid-column:1/-1}.passos{grid-template-columns:minmax(0,1fr)}.passos li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 12px}.passos strong{font-size:20px;grid-row:1/3}.duas{grid-template-columns:minmax(0,1fr)}#ordem{grid-template-columns:repeat(4,minmax(0,1fr));font-size:14px}#fitaMundos{grid-template-columns:repeat(5,minmax(0,1fr))}#capaPlano p{font-size:17px}
+#mapaMundos li{grid-template-columns:96px minmax(0,1fr);align-items:start}#mapaMundos .barras{grid-column:1/-1}.passos{grid-template-columns:minmax(0,1fr)}.passos li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 12px}.passos strong{font-size:20px;grid-row:1/3}.duas,.troca{grid-template-columns:minmax(0,1fr)}.rota{grid-template-columns:minmax(0,1fr)}#revela{grid-template-columns:minmax(0,1fr)}.filme{width:200px;margin:auto}#ordem{font-size:14px}#fitaMundos{grid-template-columns:repeat(5,minmax(0,1fr))}#capaPlano p{font-size:17px}
 #todas{display:block;flex:none}
 body.aberto #elenco{position:fixed;inset:0;z-index:5;display:grid;height:100%}
 body.aberto #busca{display:grid;grid-template-columns:1fr 1fr}body.aberto #fecha{display:block}
 body.aberto .lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden auto;scroll-snap-type:none}body.aberto .lista li{width:auto}
-.linha select{flex:none}#painelJogo{min-height:170px}body[data-v=cenarios] #ficha{max-width:80%}
+.linha select{flex:none}
+body[data-v=jogar]{grid-template-rows:minmax(0,1fr)}body[data-v=jogar] #abas{display:none}body[data-v=jogar]:not(.aberto) #elenco{display:none}#topo{padding:max(12px,env(safe-area-inset-top)) 12px 0}#pe{padding-bottom:max(14px,env(safe-area-inset-bottom))}#ordem{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-v=cenarios] #ficha{max-width:80%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.grito{animation:none;transform:translate(-50%,-80%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.grito,#cine *{animation:none!important}.grito{transform:translate(-50%,-80%)}}
 </style>
 </head>
 <body data-v="skins">
-<nav id="abas" role="tablist" aria-label="Partes do protótipo"><span class="marca">NightFliCK</span>
-<button role="tab" id="aba-skins" data-v="skins" aria-selected="true">Skins</button><button role="tab" id="aba-finais" data-v="finais" aria-selected="false">Finalizações</button><button role="tab" id="aba-inimigos" data-v="inimigos" aria-selected="false">Inimigos</button><button role="tab" id="aba-cenarios" data-v="cenarios" aria-selected="false">Cenários</button><button role="tab" id="aba-jogar" data-v="jogar" aria-selected="false">Jogar</button><button role="tab" id="aba-plano" data-v="plano" aria-selected="false">Plano do jogo</button></nav>
+<nav id="abas" role="tablist" aria-label="Prototype sections"><span class="marca">NightFliCK</span>
+<button role="tab" id="aba-skins" data-v="skins" aria-selected="true">Skins</button><button role="tab" id="aba-finais" data-v="finais" aria-selected="false">Finishers</button><button role="tab" id="aba-inimigos" data-v="inimigos" aria-selected="false">Enemies</button><button role="tab" id="aba-cenarios" data-v="cenarios" aria-selected="false">Worlds</button><button role="tab" id="aba-jogar" data-v="jogar" aria-selected="false">Play</button><button role="tab" id="aba-plano" data-v="plano" aria-selected="false" lang="pt-BR">Plano das fases</button><button role="tab" id="aba-desbloqueio" data-v="desbloqueio" aria-selected="false" lang="pt-BR">Desbloqueio</button></nav>
 <main id="palco">
-  <section id="cena" aria-label="Palco 3D">
-    <canvas id="tela" tabindex="0" aria-label="Cena em 3D. Arraste para girar, use a roda ou a pinça para aproximar."></canvas>
-    <div id="ficha"><h1 id="nome">86 skins em 3D</h1><p id="sobre">Cada personagem com volumes próprios e a sua própria atuação.</p><p id="extra"></p></div>
-    <div id="foco" role="group" aria-label="Aproximar"></div>
-    <figure id="antes" hidden><div></div><figcaption>Versão anterior</figcaption></figure>
+  <section id="cena" aria-label="3D stage">
+    <canvas id="tela" tabindex="0" aria-label="3D scene. Drag to rotate, scroll or pinch to zoom."></canvas>
+    <div id="ficha"><h1 id="nome">86 skins in 3D</h1><p id="sobre">Every character has its own body and its own act.</p><p id="extra"></p></div>
+    <div id="foco" role="group" aria-label="Close-up"></div>
+    <figure id="antes" hidden><div></div><figcaption>Previous version</figcaption></figure>
+    <div id="painelJogo" hidden>
+      <div id="topo"><button id="sair" aria-label="Back to the gallery"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><div id="faseNum"></div><div id="faseNome"></div><div id="novo"></div></div><button id="abreMapa" aria-label="Choose a level"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg></button><div id="alvos" role="img"></div></div>
+      <div id="pe"><p id="placar" role="status"></p><div id="cruz" role="group" aria-label="Directions"></div><div class="linha"><button id="volta" class="redondo"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 010 11H8"/></svg>Undo</button><button id="zera" class="redondo"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7M20 3v5h-5"/></svg>Restart</button><button id="ajuda" class="redondo"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 117 0V16h-7z"/></svg>Hint</button><button id="trocaSkin" class="redondo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18h16M6.5 18V7h11v11M6.5 13.5h11"/></svg>Skin</button></div></div>
+      <div id="fimFase" hidden><div class="estrelas" id="fimEstrelas"></div><h2 id="fimTitulo"></h2><p id="fimTexto"></p><div class="linha"><button id="outra"></button><button id="proxima" class="forte">Next level</button></div></div>
+      <div id="mapa" hidden><div><div class="linha"><h2>Levels</h2><button id="setas" aria-pressed="false">Arrow buttons</button><button id="fechaMapa">Close</button></div><div id="mapaLista"></div></div></div>
+    </div>
     <p id="aviso" role="status" hidden></p>
-    <div id="carga"><progress id="barra" max="1" value="0" aria-label="Carregando"></progress><span id="cargaTexto">Abrindo o palco</span></div>
+    <div id="carga"><progress id="barra" max="1" value="0" aria-label="Loading"></progress><span id="cargaTexto">Opening the stage</span></div>
   </section>
   <section id="mesa">
     <div id="painelPalco" style="display:grid;gap:10px">
-      <div id="estados" role="group" aria-label="Animações"></div>
-      <div class="linha" id="linhaFinal" hidden><button id="denovo" class="forte">Ver de novo</button><button id="antesSkin">Anterior</button><button id="depoisSkin">Próxima</button><select id="alvo" aria-label="Inimigo que recebe o golpe"></select><button id="todosFinais" aria-pressed="false">Ver todas em sequência</button></div>
-      <div class="linha"><button id="toca" aria-pressed="false">Pausar</button><input id="tempo" type="range" min="0" max="1" step="0.001" value="0" aria-label="Posição na animação"><select id="vel" aria-label="Velocidade"><option value="1">1x</option><option value="0.5">0,5x</option><option value="0.25">0,25x</option></select></div>
-      <div class="linha" id="opcoes"><button id="todas">Ver as 86</button><button id="repete" aria-pressed="false">Repetir</button><button id="compara" aria-pressed="false">Comparar com a anterior</button><button id="camJogo" aria-pressed="false">Câmera do jogo</button><button id="passa" aria-pressed="false">Desfile</button></div>
+      <div id="estados" role="group" aria-label="Animations"></div>
+      <div class="linha" id="linhaFinal" hidden><button id="denovo" class="forte">Watch again</button><button id="antesSkin">Previous</button><button id="depoisSkin">Next</button><select id="alvo" aria-label="Enemy taking the hit"></select><button id="todosFinais" aria-pressed="false">Play them all</button></div>
+      <div class="linha"><button id="toca" aria-pressed="false">Pause</button><input id="tempo" type="range" min="0" max="1" step="0.001" value="0" aria-label="Animation position"><select id="vel" aria-label="Speed"><option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select></div>
+      <div class="linha" id="opcoes"><button id="todas">See all 86</button><button id="repete" aria-pressed="false">Loop</button><button id="compara" aria-pressed="false">Compare with previous</button><button id="camJogo" aria-pressed="false">Game camera</button><button id="passa" aria-pressed="false">Parade</button></div>
     </div>
-    <div id="painelVil" class="info" hidden><p><b>O que faz</b><span id="vilFaz"></span></p><p><b>Como vencer</b><span id="vilVence"></span></p><div class="linha" id="vilEstados" role="group" aria-label="Animações do inimigo"></div></div>
-    <div id="painelMundo" class="info" hidden><p><b id="mundoRegra"></b><span id="mundoComo"></span></p><p><b>Quem aparece</b><span id="mundoQuem"></span></p><div class="linha"><select id="faseMundo" aria-label="Fase mostrada"></select><button id="jogaMundo" class="forte">Jogar esta fase</button><button id="vistaJogo" aria-pressed="false">Câmera do jogo</button></div></div>
-    <div id="painelJogo" class="linha" hidden>
-      <select id="fase" aria-label="Fase"></select><p id="placar" role="status" style="flex:1 1 170px"></p>
-      <div id="cruz" role="group" aria-label="Direções"></div>
-      <button id="proxima" class="forte" hidden>Próxima fase</button><button id="volta">Desfazer</button><button id="zera">Reiniciar</button><button id="ajuda">Dica</button>
-    </div>
+    <div id="painelVil" class="info" hidden><p><b>What it does</b><span id="vilFaz"></span></p><p><b>How to beat it</b><span id="vilVence"></span></p><div class="linha" id="vilEstados" role="group" aria-label="Enemy animations"></div></div>
+    <div id="painelMundo" class="info" hidden><p><b id="mundoRegra"></b><span id="mundoComo"></span></p><p><b>Who shows up</b><span id="mundoQuem"></span></p><div class="linha"><select id="faseMundo" aria-label="Level shown"></select><button id="jogaMundo" class="forte">Play this level</button><button id="vistaJogo" aria-pressed="false">Game camera</button></div></div>
   </section>
 </main>
-<aside class="lado" id="elenco" aria-label="Skins"><div id="busca"><h2><span id="conta">86 skins</span><button id="fecha">Fechar</button></h2><input id="procura" type="search" placeholder="Buscar skin" aria-label="Buscar skin"><select id="colecao" aria-label="Coleção"><option value="">Todas as coleções</option></select></div><ul class="lista" id="lista"></ul></aside>
-<aside class="lado" id="ladoVil" aria-label="Inimigos" hidden><h2>14 inimigos</h2><ul class="lista" id="listaVil"></ul></aside>
-<aside class="lado" id="ladoMundo" aria-label="Cenários" hidden><h2>10 cenários</h2><ul class="lista" id="listaMundo"></ul></aside>
-<article id="plano">
+<div id="cine" aria-hidden="true"><div id="iris"></div><div id="anel"></div><div class="barra a"></div><div class="barra b"></div><div id="miraTexto">Close the iris on the gold ring<small>Tap anywhere, or press space</small></div><div id="titulo"><b>Final Cut!</b><span id="golpeNome"></span><p id="golpeQuem"></p></div><div id="clarao"></div></div>
+<aside class="lado" id="elenco" aria-label="Skins"><div id="busca"><h2><span id="conta">86 skins</span><button id="fecha">Close</button></h2><input id="procura" type="search" placeholder="Find a skin" aria-label="Find a skin"><select id="colecao" aria-label="Collection"><option value="">All collections</option></select></div><ul class="lista" id="lista"></ul></aside>
+<aside class="lado" id="ladoVil" aria-label="Enemies" hidden><h2>14 enemies and a cat</h2><ul class="lista" id="listaVil"></ul></aside>
+<aside class="lado" id="ladoMundo" aria-label="Worlds" hidden><h2>10 worlds</h2><ul class="lista" id="listaMundo"></ul></aside>
+<article id="plano" class="texto" lang="pt-BR">
 <section id="capaPlano"><div><h1>120 fases em dez mundos</h1><p>Cada mundo tem doze fases, um cenário, uma regra nova e um inimigo novo. Você aprende a regra sozinha, depois com o inimigo e por fim misturada com o que já sabia. Três mundos terminam em chefe.</p><p>Neste protótipo já dá para jogar 30 delas, três por mundo.</p></div><div id="fitaMundos"></div></section>
 <section><h2>Os dez mundos, em ordem</h2><ol id="mapaMundos"></ol><p style="margin-top:16px;font-size:15px">As barras mostram o menor número de jogadas das três fases prontas de cada mundo, calculado por computador.</p></section>
 <section style="background:var(--fundo)"><h2>As doze fases de cada mundo</h2><ol class="passos" id="etapas"></ol></section>
@@ -175,6 +238,7 @@ body.aberto .lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));ov
 <section><h2>Ritmo e recompensa</h2><div class="duas"><div><h3>Estrelas por fase</h3><p>Uma por terminar, duas por ficar até três jogadas acima do mínimo, três por igualar o mínimo.</p></div><div><h3>Errar custa pouco</h3><p>Desfazer é livre e a dica mostra a próxima jogada certa. A dificuldade vem de pensar, não de repetir.</p></div><div><h3>Finalização da sua skin</h3><p>Cada uma das 86 tem a sua. Ela roda mais rápida no meio da fase e em velocidade cheia, com a câmera perto, no último inimigo.</p></div><div><h3>Tabuleiro</h3><p>Sempre 6 por 6. Cabe inteiro no iPhone em pé e deixa o personagem grande o bastante para a skin aparecer.</p></div></div></section>
 <section class="claro"><h2>O que preciso que você decida</h2><ol id="decidir"></ol></section>
 </article>
+<article id="desbloqueio" class="texto" lang="pt-BR"></article>
 <script type="module" src="app.js"></script>
 </body>
 </html>

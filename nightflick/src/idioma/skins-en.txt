@@ -1,0 +1,86 @@
+0|Emerald|Ace Cane|Phantom Ace|TA-DA!|TAP|ZWIP|Up the Sleeve|He gets pressed inside a playing card, spins in the air and vanishes into the top hat.
+1|Crimson|Thorn Rose|Velvet Rose|BLOOM!|FRUU|MWAH|Kiss of Roses|Nine giant petals close around him. When the rose opens again, only perfume is left.
+2|Astral|Astrolabe|Heaven Spiral|VWOOM!|SHIIN|VORTEX|New Constellation|The zodiac ring reads him head to toe. He breaks into stars and becomes a constellation.
+3|Vintage|Film Reel|Silent Movie|ACTION!|CUT|WRAPPED|The End|Film wraps him tight and drags him, frame by frame, into the reel. Roll credits.
+4|Puppet|Marionette Cross|Invisible Strings|TWANG!|BOING|YANK|Cut the Strings|He becomes a marionette, dances against his will and collapses when the scissors pass.
+5|Asphalt|Pit Wrench|Burning Tire|WHOOPS!|SCREECH|STRIKE|Paved Over|The tire rolls right over him. He turns into a road with painted lines and rolls away.
+6|Overclock|Ion Cannon|Ion Cannon|BEWM!|TZZT|ZAAAP|Overload|Too much power: the bar goes red, he turns into pixels and the system shuts down.
+7|Polygon|Prism Lance|Prism|FSSSH!|KRIK|SHING|Decomposed|The lance breaks him into facets. The shards enter the prism and leave as a rainbow.
+8|Cyber Pharaoh|Nile Crook|Neon Eye|VUUM!|BZZT|JUDGED|HD Mummy|Bands of light wrap him up, the sarcophagus seals in neon and sinks into the sand.
+9|Arcade|Joystick|Extra Coin|PEW PEW!|GAME ON|K.O.|Claw Prize|The claw drops, misses once, grabs on the second try and serves him in a capsule.
+10|Abyssal|Jellyfish|Zero Pressure|BLOOP!|BLUP|GLUB|Jellyfish Ride|A jellyfish bell lands on him, tentacles hold on, and the two of them float away.
+11|Kraken|Tentacle|Whirlpool|SQUISH!|SPLOSH|SLURP|Hug from Below|A whirlpool opens in the floor. The tentacles go round him and take him down.
+12|Corsair|Boarding Saber|Cursed Treasure|YARRR!|AHOY|EN GARDE|Captain's Loot|Three saber slashes, a chest opens underneath and he is counted with the gold.
+13|Coral|Coral Trident|Living Tide|SPLASH!|SPLASH|SKEWER|New Reef|The trident turns him into coral. A garden grows around and a fish moves right in.
+14|Tsunami|Tide|Giant Wave|KA-SPLASH!|SWOOSH|BIG WAVE|Message in a Bottle|The wave passes and leaves a corked bottle, with him inside, leaving with the tide.
+15|Ronin|Moon Katana|Steel Moon|FWIP... SLASH!|SSSHK|SLICE|One Cut, Seven Silences|Nothing happens. The moon rises behind him, and only then the body notices.
+16|Shogun|Naginata|Split Sun|FWOOO!|DOOM|CLEAVE|Clan Seal|The naginata flattens him into a scroll. The clan stamps it, rolls it and files it.
+17|Imperial Dragon|Dragon Pearl|Sky Pearl|ROOOAR!|GRRAH|BLAZE|Sky Lantern|Dragon breath lights him from inside. A lantern closes around him and joins the others.
+18|Kitsune|Fox Bell|Fox Fire|FWOOSH!|KON|FOXFIRE|Stone Guardian|Nine fox fires spin, the illusion closes, and a shrine statue stands in his place.
+19|Tempest|Lightning Rod|Bolt Cut|KRAKABOOM!|ZAP|THUNDER|X-Ray|His own private cloud arrives and strikes three times. Only a pile of ash is left.
+20|Eclipse|Eclipse|Black Moon|LIGHTS OUT!|UMBRA|BLACKOUT|Shadow Without Light|The moon covers the sun. No light, no shadow: he drains into the floor and is gone.
+21|Solaris|Sun Disc|Flare|SHINE!|FLARE|SUNBURN|High Noon Lens|A giant magnifier finds the top of his head and he melts like a birthday candle.
+22|Astronaut|Orbital Antenna|Low Orbit|FLOAAAT...|HOUSTON|LIFTOFF|One-Way Ticket|Helmet, rocket pack, countdown. He takes off crooked and becomes a dot in the sky.
+23|Singularity|Singularity|Space Fold|VWOOOM!|VOP|WARP|Event Horizon|A pocket black hole opens above him, stretches him like spaghetti and eats it all.
+24|Comet|Shooting Star|Light Shower|WHEEEE!|ZOOM|METEOR|Shooting Ride|A smiling star hooks him on the way by and takes a victory lap before leaving.
+25|Basalt|Basalt Axe|Fault Line|THOOM! KRAK!|KRAAK|RUMBLE|Basalt Bed|The floor cracks, he slips into the lava and comes back up as a fossil.
+26|Cobalt|Blue Porcelain|Fine China|CLINK CLINK!|TINK|SMASH|Collector's China|Spun as clay, painted by hand, and the lid shuts just as he peeks out.
+27|Clockwork|Pocket Watch|Stolen Time|TICK... TOCK!|TICK|FROZEN|Wind It Back|The clock runs backwards. Each chime makes him younger, until before he began.
+28|Monarch|Royal Scepter|Royal Decree|BY MY ORDER!|HMPF|STAMPED|Royal Seal|The throne's signet stamps him in hot wax. He stands up as an official medal.
+29|Divinity|Seraph Staff|Ascension|HALLELUJAH!|AMEN|ASCEND|Absolution|The pillar of light forgives him by force: halo, tiny wings, harp, non-stop ride up.
+30|Poppy|Poppy|Man-Eating Flower|FLOOF!|FLOP|CHOMP|Poppy Nap|The flower lands upside down, hugs him and he dozes off. Only pollen remains.
+31|Carnivora|Flytrap|Venom Snap|CHOMP!|MUNCH|GULP|Snack Time|A pet plant sprouts under him, shuts its mouth, chews three times and burps.
+32|Mycelium|Mushroom|Spores|POOF POOF!|PUFF|BOING|Fairy Ring|The spores take hold. Mushrooms pop up on him and around, and the ring dances.
+33|Drought|Cactus Staff|High Sun|PHEW...|YEEHAW|SCORCHED|A Thousand Dry Years|All the water leaves. He cracks, turns into a dune, and a cactus blooms on top.
+34|Toxic|Chemical Reactor|Chemical Leak|GLUB BOOM!|SPLAT|MELT|Safe Disposal|Acid softens him, the drum collects it all and the lid seals before the last bubble.
+35|Tuner|Tuning Fork|Max Bass|WUB WUB WUB!|VWOMM|BASS|Bass Drop|Two speakers corner him. He becomes a sound wave, then a flat line, then silence.
+36|Disco|Light Disc|Mirror Ball|DISCO!|WOOO|SPIN|Star of the Floor|The floor lights up, he dances against his will and rises as the mirror ball.
+37|New Moon|Moon|Moon Sound|SHHH...|ZZZ|NIGHTY NIGHT|Moonlight Hammock|The moon scoops him up, hands him a nightcap and carries him off, snoring.
+38|Maestro|Baton|Final Chord|FORTISSIMO!|FERMATA|BRAVO|Final Note|Five lines of light become a staff. He hops between them and ends as a quarter note.
+39|Squeezebox|Bass Clef|Crooked Waltz|HOOONK!|HONK|SQUEEZE|Shadow Accordion|Stuck between two plates, he becomes the bellows and plays until out of breath.
+40|Cross-Stitch|Needle and Thread|Last Stitch|ZIIIP!|ZIP|SNIP|Unstitched|The needle turns him into a plushie with button eyes. Then someone pulls the thread.
+41|Harvest|Wheat Sickle|Will-o'-Wisp|REAP!|RUSTLE|REAPED|Harvest of the Week|The pitchfork tosses him, straw wraps him up and the bale rolls off the farm.
+42|Frost|Winter Flake|Cold Lace|BRRR!|SHHH|FROZEN|Cruel Spring|The blizzard builds him as a snowman, carrot and hat included. Then the sun comes out.
+43|Absolute Zero|Crystal|Polar Core|KRYSTAAAL!|KRAK|ZERO|On the Rocks|Frozen on the spot, cubed and dropped in a giant glass with a straw. Cheers.
+44|Revenant|Reliquary|Lost Soul|BOOOO!|WOOO|SOULS|Here Lies, More or Less|The tombstone drops, a hand grabs his foot and his ghost complains about the service.
+45|Inkborn|Ink Quill|Living Stain|SPLOT!|SPLOTCH|SMEAR|What Do You See?|A sheet folds over him. It opens as a perfect inkblot. Everyone sees what they want.
+46|Sketch|Pencil|Free Line|SCRIBBLE!|SKRTCH|ERASED|Drafting Error|He becomes a doodle on a notebook page. The eraser takes five passes, the pencil signs.
+47|Toybox|Wind-up Key|Puzzle Cube|TOY-OY-OING!|CLACK|TWIST|Jack-in-the-Box|The box swallows him, the crank plays its tune, and guess who pops out on the spring.
+48|Origami|Paper Fan|Secret Fold|FLIP FLAP!|FLAP|FOLD|A Thousand Folds|Thin as paper, folded in half four times, he flies away as a paper crane.
+49|Pixel|Pixel Hammer|Color Glitch|1UP!|8-BIT|GAME OVER|Line Clear|Blocks fall and fit around him. The line blinks three times and clears, him included.
+50|Wild West|Sheriff Star|Golden Lasso|YEEE-HAW!|WHOA|LASSO|Wanted, Dead or Napping|The lasso pulls, the poster unrolls and the bars shut inside the picture.
+51|Anubis|Key of Life|Judgement of Souls|JUDGED!|JUSTICE|GUILTY|Weight of the Feather|On one side, the feather of truth. On the other, him. The scale takes one second.
+52|Extinction|Magma|Rupture|KRAAACK!|GRAAH|EXTINCT|Extinction Event|The meteor lands dead center. What is left is on display as a dinosaur fossil.
+53|Obsidian|Glass Dagger|Lava Glass|SLIM! SLAM!|CLINK|SHATTER|Black Glass Garden|Obsidian spikes rise in three beats. He turns to glass too, and glass cracks.
+54|Scarab|Scarab Staff|Jade Wings|BZZZT!|BZZZ|ROLL ON|Golden Ball|The scarab rolls him up in gold and pushes its treasure away.
+55|Ace of Clubs|Club Scepter|Marked Card|ALL IN!|FLICK|CHECK|House of Cards|Seven cards build a castle around him. One puff, and nobody is underneath.
+56|Opera|Opera Mask|Curtain Fall|BRAVO!|AAAH|CURTAIN|Final Act|A stage rises around him, the curtain closes on the drama and opens on an empty set.
+57|Void|Void Ring|Infinite Trick|GONE!|WUMP|VANISH|Endless Fall|One portal below, one above. He falls faster and faster until the two collide.
+58|Jester|Twin Bells|Double Laugh|WHO, ME?|JINGLE|BONK|Spring-loaded Joke|An innocent box shows up next to him. Out comes a boxing glove his own size.
+59|Dice|Lucky Die|Double Luck|DOUBLE SIX!|CLACK|BOXCARS|Lucky Twelve|Two giant dice roll in from opposite sides and meet exactly where he stands.
+60|Specter|Soul|Crypt Light|WOOOO...|BOO|HAUNTED|Soul Lamp|His soul slips out and into the lamp. An empty sheet withers on the floor.
+61|Plague|Plague Flask|Last Elixir|PSSSST!|COUGH|DOSED|Side Effects|A full flask on the head, a green cloud and, instead of a villain, a mouse chasing cheese.
+62|Gargoyle|Halberd|Stone Flight|KRASH!|SKREE|STONED|Garden Piece|Turned to stone mid-gasp, he gets wings and retires as a fountain with a pigeon on top.
+63|The Count|Night Wings|Midnight Ball|GOOD EVENING!|SHHH|LAST WALTZ|Invitation to Sleep|The coffin waltzes around him, opens, hugs him and bursts into bats.
+64|Lightkeeper|Lantern|Lost Beam|LIGHT HO!|AHOY|BEAM|Beam Me Home|A lighthouse rises, the beam sweeps the fog once and wipes him out on the way.
+65|Lionheart|Royal Mane|Great Roar|RRROAAAR!|GRRR|ROAR|Ladies and Gentlemen|One roar puts him to work: off the stool, through the ring of fire, out the other side.
+66|Moth|Moth|Wing Dust|FLAP FLAP!|FLUFF|DUST|Second Chance|A silk cocoon wraps him. It splits, and a much politer moth comes out.
+67|Taurus|Bronze Horns|Charge|MOOOO!|SNORT|GORED|Exit Through the Fence|The charge sends him straight at the fence. The hole has his exact shape.
+68|Phoenix|Plumes|Rebirth|RISE!|FWOOM|REBORN|Ashes to Chick|He burns down to ash. Out of it comes an egg, and a chick that remembers nothing.
+69|Serpent|Hypnosis|Hypnosis|HISSSS...|HISS|HYPNOSIS|Charmed, I'm Sure|The flute plays, his eyes spin and he dances into the basket by himself.
+70|Blacksmith|Forge Hammer|Solar Hammer|FORGED!|CLANG|HAMMERED|Lucky Strike|Heated until he glows, three blows on the anvil, and he is a lucky horseshoe.
+71|Volcano|Lava Quarry|Eruption|KA-BOOM!|RUMBLE|ERUPTION|Science Fair|A school-project volcano grows under him, shakes and launches him. Full marks.
+72|Alchemist|Elixir|Transmutation|POOF!|EUREKA|GOLD|All That Glitters|One drop and he is a golden statue. Not for long: he is melted into three ingots.
+73|Aurora|Aurora Ribbons|Northern Lights|FLOWWW!|SHIMMER|AURORA|Gift from the North|The northern lights become ribbon and wrap him with a bow. From: no one. To: far away.
+74|Architect|Labyrinth Key|Labyrinth|CLICK!|CLACK|LOCKED|Floor Plan|Flattened on blueprint, walls rise around him. He seeks the exit until it is rolled up.
+75|Original|Energy|Solar Pulse|JUSTICE!|ZOOM|POW|Double Spread|The hit that named the collection: comic silhouette, comic burst, three perfect letters.
+76|Sharkfin|Anchor|Tide Bite|CHOMP!|SPLASH|CHOMP|Ankle Deep|One puddle, one fin, two laps. He learns too late what lives down there.
+77|Frosting|Lollipop|Sprinkle Rain|SWEET!|PLOP|YUMMY|Cherry on Top|Paper cup below, three swirls of cream above, sprinkles and a cherry. Delicious.
+78|Stinger|Pincers|Royal Sting|CLACK CLACK!|KLIK KLAK|STUNG|Hot Air|The royal sting inflates him to the limit. Then the valve pops and he zigzags away.
+79|Stained Glass|Stained Glass|Sky Prism|LIIIGHT!|TLING|PRISM|Holy Light|Each shard of him becomes colored glass. The window comes together and the sun does the rest.
+80|Wrecker|Hydraulic Claws|Hydraulic Press|BEEP. CRUNCH!|PSSSHT|CRUSHED|Heavy Recycling|Press above, press below, whistle. A scrap cube that still blinks, gone by magnet.
+81|Pumpkin|Pumpkin Scythe|Harvest Reap|TRICK!|CREAK|REAPED|October Home|The pumpkin opens its own lid, swallows the guest and lights its eyes with him.
+82|Reverb|Guitar|Supersonic Solo|WEEOOOW!|WAAAH|POWER CHORD|B-Side|Pressed into vinyl. The needle drops, plays two bars of him screaming, and scratches.
+83|Blossom|Flower|Petal Gale|BLOOM!|RUSTLE|GALE|Planted|Buried in a pot up to the neck, watered with love, and a flower smiles in his place.
+84|Ivory|Ice Hammer|Avalanche|BROOOM!|KRAAK|AVALANCHE|Snowball Effect|One snowball, one slope, one enemy in the way. Only the two pine trees saw it.
+85|Mirage|Lamp|Seal of Wishes|YOUR WISH!|POOF|WISH|Three Wishes Denied|The lamp sucks him in as smoke, shuts, shakes and leaves by flying carpet.

@@ -59,14 +59,14 @@ export class Efeitos {
 const _v = () => new T.Vector3();
 export function onde(a, w, raiz) {
   const b = a.b, o = { i: b.item, p: b.power, l: b.handL, r: b.handR, c: b.chest, h: b.head }[w], v = _v(); if (o) return o.getWorldPosition(v); if (w === 'I' && b.item) return b.item.localToWorld(v.copy(a.med.ponta || v)); const p = raiz.getWorldPosition(_v()), s = raiz.getWorldScale(_v()).x;
-  if (w === 'a') return p.add(v.set(0, 3.1 * s, 0)); if (w === 'f') return raiz.localToWorld(v.set(0, .9, 1)); return p.add(v.set(0, .06 * s, 0));
+  if (w === 'a') return p.add(v.set(0, 3.1 * s, 0)); if (w === 'S' && a.sq) return raiz.localToWorld(v.set(a.sq.G.x, .06, a.sq.G.z)); if (w === 'f') return raiz.localToWorld(v.set(0, .9, 1)); return p.add(v.set(0, .06 * s, 0));
 }
 export function evento(e, a, fx, raiz, em, forma) {
   const [k, w = 'c', q, f] = e, n = q === undefined || q === '' ? null : +q, F = f || forma, p = onde(a, w, raiz), E = fx.escala, s = raiz.getWorldScale(_v()).x, luz = ['#fff6dc', em[0]], seg = () => onde(a, w, raiz);
   if (k === 's') { fx.fonte(.32, 46, () => { const d = _v().set(fx.r() * 2 - 1, fx.r() * 2 - 1, fx.r() * 2 - 1).normalize().multiplyScalar(.62 * s); fx.jato(seg().add(d), fx.r() < .55 ? F : 'spark', em, { n: 1, vel: .1, vida: .42, grav: 0, tam: .62, alvo: seg }); }); fx.fonte(.62, 1.7, u => { if (u > .3) { fx.clarao(seg(), em[0], .62 * (n || 1)); fx.onda(seg(), em[0], { chao: false, ate: .62, vida: .4 }); fx.jato(seg(), F, em, { n: 12, vel: 2.1, vida: .7, grav: 1.2, tam: .75 }); } }); }
   else if (k === 'j') fx.jato(p, F, em, { n: n || 16, vel: 3, vida: .9, grav: 2.2 });
   else if (k === 'e') fx.jato(p, 'spark', luz, { n: n || 12, vel: 4.2, vida: .42, grav: 0, tam: .8 });
-  else if (k === 't') { const pt = _v(), c0 = _v(); fx.fita(() => { if (w === 'I' && a.b.item) { if (a.x.I[3] < .2) return null; const t = a.med.ponta || pt.set(0, .4, 0); return [a.b.item.localToWorld(c0.copy(t).multiplyScalar(.35)).clone(), a.b.item.localToWorld(pt.copy(t)).clone()]; } const v = seg(); return [v.clone().add(_v().set(0, -.09 * s, 0)), v.add(_v().set(0, .09 * s, 0))]; }, n || .8, em[0], em[1] || em[0]); }
+  else if (k === 't') { const pt = _v(), c0 = _v(); fx.fita(() => { if (w === 'I' && a.b.item) { if (a.b.item.scale.x < .2) return null; const t = a.med.ponta || pt.set(0, .4, 0); return [a.b.item.localToWorld(c0.copy(t).multiplyScalar(.35)).clone(), a.b.item.localToWorld(pt.copy(t)).clone()]; } const v = seg(); return [v.clone().add(_v().set(0, -.09 * s, 0)), v.add(_v().set(0, .09 * s, 0))]; }, n || .8, em[0], em[1] || em[0]); }
   else if (k === 'o') fx.onda(p.setY(raiz.getWorldPosition(_v()).y + .05), em[0], { ate: n || 1.6 });
   else if (k === 'O') fx.onda(p, em[0], { chao: false, ate: n || .9, vida: .5 });
   else if (k === 'p') fx.jato(p.setY(raiz.getWorldPosition(_v()).y + .08), 'smoke', ['#efe6d6', '#d9cfbf', em[1] || em[0]], { n: n || 12, vel: 2.1, vida: .65, grav: -.2, tam: .8, dir: _v().set(0, .25, 0), abre: .75, ar: 3 });
