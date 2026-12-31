@@ -81,5 +81,41 @@ export default {
  let base=SU(.08,E0,E(.3,.13,.17,0,-.25,.2));k.H(base,RO,{h:.0098,err:.0015});k.hd=base;
  const plac=mk((x,y,z)=>{const [a,g]=cel(x,y,z);return max(E0(x,y,z)-.02-.045*(a-.93),-(g-.045)*.42,z-.12-.1*sin(y*9))},[-.52,-.48,-.5,.52,.48,.3]);k.H(plac,PL,{h:.0098,err:.0016});
  k.H(Skin3(E0,reg((x,y,z)=>{const [,g]=cel(x,y,z);return max((g-.03)*.4,z-.05,-.33-y)},[-.5,-.45,-.5,.5,.45,.2]),.014),LV,{h:.0092})}},
+// 78 Ferrão: carapaça única de escorpião em placas que se sobrepõem até a nuca; rosto afundado, dois olhos mestres com pálpebra e quelíceras que mastigam
+78:{tira:p=>soRosto(p)||/^tendril/.test(p.group),faz(k){const QT=M.paint('#4a2f63',{r:.3}),Q2=M.paint('#2c1840',{r:.34}),GO=M.gold('#ffce4a'),AM=M.gold('#f0a42c',{r:.34}),FA=M.lac('#0a0716',{r:.12}),VD=M.glow('#91ff4c',1.05),V2=M.glow('#eaffaa',1.1),PR=M.lac('#0d1608',{r:.1});
+ let h=SU(.07,E(.4,.37,.38,0,.01,-.02),E(.34,.2,.2,0,-.14,.14),mir(E(.12,.15,.17,.31,-.06,.09)));const fz=cpoly([[-.3,.12],[-.16,.2],[0,.15],[.16,.2],[.3,.12],[.27,-.1],[.16,-.25],[0,-.29],[-.16,-.25],[-.27,-.1]],4);
+ h=SD(.035,h,I(at(Ext(fz,.3,.02),0,0,.5),mk((x,y,z)=>-(z-.2),[-1,-1,-1,1,1,1])));const casc=h;k.H(h,QT,{h:.0095,err:.0013});const f=I(SU(.05,E(.33,.31,.3,0,.0,-.01),E(.25,.16,.16,0,-.13,.14)),mk((x,y,z)=>-z,[-1,-1,-1,1,1,1]));k.H(f,FA,{h:.0092});k.hd=f;
+ // placas do dorso: cinco telhas de quitina, cada uma com filete dourado na borda
+ const d0=E(.4,.37,.38,0,.01,-.02);for(let i=0;i<5;i++){const a0=.62+i*.44,ang=(y,z)=>atan2(-(z+.02),y-.01)-0;const w=(y,z)=>ang(y,z)-a0;const lim=.33-.018*i;const pl=reg((x,y,z)=>max(max(-w(y,z),w(y,z)-.42+.9*x*x)*.33,abs(x)-lim),R);const sf=mk((x,y,z)=>d0(x,y,z)-.036*max(0,min(1,w(y,z)/.42)),d0.b.map((v,j)=>v+(j<3?-.05:.05)));k.H(Skin3(sf,pl,.014),Q2,{h:.0095});k.H(Skin3(sf,reg((x,y,z)=>max(abs(w(y,z)-.4+.9*x*x)*.33-.0085,abs(x)-lim),R),.022),GO,{h:.0085})}
+ // coroa: arco dourado que nasce da testa, com dois chifres e uma gema
+ k.H(Tube([[-.33,.13,.2,.03],[-.2,.24,.27,.044],[0,.2,.345,.05],[.2,.24,.27,.044],[.33,.13,.2,.03]],5),GO,{h:.0092});k.H(mir(Tube([[.24,.24,.15,.07],[.34,.38,.1,.055],[.37,.52,.14,.034],[.32,.62,.22,.004]],5)),GO,{h:.0092});k.H(mir(Tube([[.12,.28,.22,.045],[.15,.38,.21,.03],[.13,.45,.25,.004]],4)),AM,{h:.0088});k.H(at(rot(Ext(poly([[0,.07],[.045,0],[0,-.055],[-.045,0]]),.03,.012),-.15,0,0),0,.215,.385),VD,{h:.008});
+ k.H(mir(U(Tube([[.36,-.0,.1,.05],[.46,.03,.0,.033],[.54,.12,-.07,.003]],4),Tube([[.33,-.15,.1,.042],[.41,-.17,.01,.027],[.47,-.13,-.06,.003]],4))),AM,{h:.0092});
+ // olhos: dois mestres com fenda e três menores de cada lado
+ for(const [x,y,r] of [[.1,.02,.072]]){k.eye(circ(r),VD,{x,y,t:.02});k.eye(d2(circ(r+.016),circ(r-.002)),GO,{x,y,t:.026});k.eye(cpoly([[0,.052],[.015,0],[0,-.052],[-.015,0]],4),PR,{x,y,t:.026});k.eye(circ(.013,.026,.03),V2,{x,y,t:.031})}
+ k.H(mir(U([[.215,.055,.034],[.262,-.01,.026],[.2,-.052,.022]].map(([x,y,r])=>at(S(r),x,y,surf(f,x,y)-.004)))),VD,{h:.008});k.H(mir(U([[.215,.055,.034],[.262,-.01,.026],[.2,-.052,.022]].map(([x,y,r])=>at(S(r*.3),x+.01,y+.012,surf(f,x,y)+r*.82)))),V2,{h:.006});
+ sobr(k,f,[[.028,.075,.014],[.09,.108,.027],[.165,.115,.025],[.24,.1,.01]],AM,{z:.03});
+ // quelíceras: a boca. Garras pequenas articuladas, com dentes
+ k.bone('mouth',k.J.head.map((q,i)=>q+[0,-.15,.28][i]),'head');k.add(mir(SU(.018,Tube([[.185,-.13,.22,.03],[.21,-.21,.3,.036],[.155,-.3,.36,.027],[.05,-.29,.38,.003]],5),Tube([[.17,-.23,.295,.015],[.115,-.225,.33,.011],[.065,-.24,.345,.003]],4))),GO,'mouth',{frame:'head',h:.0088});k.add(mir(U([.075,.1,.125].map((x,i)=>at(E(.006,.016,.006),x*.95,-.255+.004*i,.368)))),M.cer('#fff3da'),'mouth',{frame:'head',h:.0065});
+ k.H(mir(at(S(.05),.18,-.1,.235)),AM,{h:.0088})}},
+// 80 Demolidor: cabine de escavadeira numa peça só; faróis com persiana fazem o olhar, a grade fala, atrás há motor, escapes e faixa de perigo
+80:{tira:soRosto,faz(k){const AZ=M.paint('#4b628c',{r:.36}),A2=M.paint('#2f3f60',{r:.4}),LJ=M.paint('#ff9d18',{r:.3}),L2=M.paint('#d9760c',{r:.36}),PT=M.lac('#0b0d1f',{r:.14}),AC=M.steel('#a9b6c8'),EC=M.iron('#2b3142'),AM=M.glow('#ffe36a',1.1),VM=M.glow('#ff5240',1.05),LA=M.glow('#ffb03a',1.05),CL=M.glow('#fff6d8',1.1);
+ let h=Loft([[-.40,.34,.28,0],[-.32,.425,.35,0],[-.05,.455,.375],[.16,.44,.365],[.24,.42,.345]],3.6,.05);h=SU(.05,h,Loft([[-.35,.33,.1,.3],[-.28,.375,.11,.31],[-.14,.375,.11,.31],[-.1,.33,.09,.3]],3.4,.04));const jn=poly([[-.33,-.08],[.33,-.08],[.36,.0],[.35,.19],[-.35,.19],[-.36,.0]],.02);h=SD(.022,h,at(Ext(jn,.1,.015),0,0,.44));h=groove(h,(x,y,z)=>z>.2?1:abs(z+.02),.011,.011);k.H(h,AZ,{h:.0098,err:.0013});
+ const v=I(off(h,-.02),at(Ext(o2(jn,.01),.3,.01),0,0,.2));k.H(at(Ext(o2(jn,.012),.03,.01),0,0,.335),PT,{h:.0092});const pf=mk((x,y,z)=>z-.362+.12*x*x,[-1,-1,-1,1,1,1]);k.hd=pf;
+ // faróis: carcaça presa ao painel, refletor, vidro e brilho. O do meio é a luz de serviço
+ for(const [sg,m] of [[1,AM],[-1,VM]]){k.H(at(rx(Loft([[-.02,.118,.118],[.05,.112,.112],[.075,.1,.1]],2,.015),PI/2),sg*.17,.055,.345),EC,{h:.0088})}
+ k.eye(d2(circ(.1),circ(.082)),AC,{x:.17,y:.055,t:.085});for(const s of ['L','R']){const sg=s==='L'?1:-1,n='eye'+s;k.add(I(at(E(.084,.084,.05),sg*.17,.055,.44),mk((x,y,z)=>.43-z,[-1,-1,.4,1,1,1])),s==='L'?AM:VM,n,{frame:'head',h:.0085});k.add(at(E(.02,.014,.008),sg*.17+.028,.085,.484),CL,n,{frame:'head',h:.0065})}
+ k.H(at(rx(Cyl(.042,.035,.012),PI/2),0,.03,.37),EC,{h:.0085});k.H(at(E(.026,.026,.02),0,.03,.4),LA,{h:.0078});
+ for(const s of ['L','R']){const sg=s==='L'?1:-1,c=[sg*.17,.145,.455],n='brow'+s;k.bone(n,k.J.head.map((q,i)=>q+c[i]),'head');k.add(at(rot(Ext(poly([[-.115,-.03],[.115,-.03],[.105,.03],[-.105,.03]],.01),.05,.012),-.1,sg*.1,-sg*.16),...c),LJ,n,{frame:'head',h:.0088});k.add(U([-1,0,1].map(i=>at(rot(Ext(poly([[-.012,-.031],[.014,-.031],[.032,.031],[.006,.031]]),.008,.003),-.1,sg*.1,-sg*.16),c[0]+i*.066,c[1]-sg*i*.0106,c[2]+.047))),PT,n,{frame:'head',h:.0075})}
+ // grade: a boca. Moldura fixa e barras que abrem e fecham
+ const bz=.415;k.H(at(Ext(poly([[-.25,-.33],[.25,-.33],[.29,-.27],[.27,-.155],[-.27,-.155],[-.29,-.27]],.015),.02,.008),0,0,bz-.012),PT,{h:.0088});k.bone('mouth',k.J.head.map((q,i)=>q+[0,-.245,bz][i]),'head');k.add(U([-3,-2,-1,0,1,2,3].map(i=>at(B(.016,.066-.004*abs(i),.02,.008),i*.07,-.243,bz+.012))),AC,'mouth',{frame:'head',h:.0082});k.add(U(at(B(.26,.011,.014,.005),0,-.243,bz+.016)),LJ,'mouth',{frame:'head',h:.0078});
+ // capacete de obra com aba, nervuras e lanterna; nasce do topo da cabine
+ let c=Loft([[.2,.47,.42,-.01],[.27,.465,.415,-.01],[.4,.36,.32,-.02],[.47,.19,.17,-.02]],2.4,.06);c=SU(.03,c,Loft([[.185,.5,.46,.02],[.225,.51,.47,.02]],2.5,.015),at(rx(B(.36,.016,.16,.014),.08),0,.232,.46));k.H(c,LJ,{h:.0095,err:.0013});k.H(U([-1,0,1].map(i=>Tube([[i*.15,.25,.4-abs(i)*.03,.02],[i*.14,.42-.02*abs(i),.2,.026],[i*.13,.49-.035*abs(i),-.02,.028],[i*.14,.42-.02*abs(i),-.24,.026],[i*.15,.26,-.41+abs(i)*.03,.02]],5))),L2,{h:.0092});
+ k.H(at(rx(B(.085,.055,.045,.018),-.12),0,.345,.375),EC,{h:.0088});k.H(at(rx(B(.06,.034,.02,.012),-.12),0,.345,.415),CL,{h:.008});
+ // laterais: abafadores hidráulicos com pistão
+ k.H(mir(SU(.015,at(rz(Cyl(.135,.05,.025),PI/2),.485,-.03,-.03),at(rz(Cyl(.09,.075,.02),PI/2),.5,-.03,-.03))),EC,{h:.0092});k.H(mir(at(rz(Tor(.108,.013),PI/2),.538,-.03,-.03)),LJ,{h:.0082});k.H(mir(U([0,1,2,3,4,5].map(i=>at(S(.014),.574,-.03+.055*sin(i*PI/3),-.03+.055*cos(i*PI/3))))),AC,{h:.0072});
+ // nuca: motor aparente, dois escapes e faixa de perigo
+ k.H(at(B(.24,.12,.03,.02),0,-.0,-.375),EC,{h:.0092});k.H(U([0,1,2,3].map(i=>at(B(.17,.0095,.012,.004),0,.066-.044*i,-.408))),AC,{h:.0075});k.H(U([-1,1].flatMap(a=>[-1,1].map(b=>at(S(.016),a*.21,b*.092,-.4)))),AC,{h:.0072});k.H(at(S(.02),.21,.0,-.402),VM,{h:.0075});
+ k.H(mir(Tube([[.3,-.12,-.33,.035],[.33,.0,-.4,.038],[.33,.18,-.42,.038],[.35,.32,-.45,.042],[.36,.42,-.5,.046]],5)),AC,{h:.0092});k.H(mir(at(rot(Cyl(.032,.012,.004),-.45,0,0),.362,.44,-.512)),PT,{h:.008});
+ k.H(Dec(h,poly([[-.36,-.3],[.36,-.3],[.36,-.22],[-.36,-.22]]),.012,-1),M.paint('#ffcf2e'),{h:.0085});k.H(Dec(h,u2(...[-4,-3,-2,-1,0,1,2,3,4].map(i=>poly([[i*.08-.022,-.3],[i*.08+.016,-.3],[i*.08+.046,-.22],[i*.08+.008,-.22]]))),.018,-1),PT,{h:.0082})}},
 };
 export {soRosto};

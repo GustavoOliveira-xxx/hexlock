@@ -60,7 +60,7 @@ export const ROSTOS = {
 };
 G.foco = G.aperta;
 const ZERO = () => ({ ol: 0, lw: 0, gx: 0, gy: 0, ti: 0, as: 0, by: 0, bt: 0, mo: 0, mw: 0, mr: 0, mx: 0, gd: 0, hx: 0, hy: 0, hz: 0 }), CANAIS = Object.keys(ZERO());
-const junta = (o, a, k = 1) => { if (a) for (const c in a) o[c] += a[c] * k; return o; };
+const junta = (o, a, k = 1) => { if (a) for (const c in a) o[c] = (o[c] || 0) + a[c] * k; return o; };
 // reação de cada estado; t em segundos, h o instante do golpe, d a duração
 const ESTADO = {
   enter: (t, d, h, p) => t < d * .32 ? { ol: -.3, ti: .05 } : t < d * .5 ? G.susto[1]((t - d * .32) / (d * .3)) : G[p.g[0]][1](min(1, (t - d * .5) / (d * .42))),

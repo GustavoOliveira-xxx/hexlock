@@ -40,6 +40,7 @@ export function dentro(F, p, folga, out) {
   if (!F) return 0; const u = (p.y - F.y0) / F.h; if (u < 0 || u > F.n) return 0; const a = clamp(Math.floor(u - .5), 0, F.n - 1), b = min(F.n - 1, a + 1), w = clamp(u - .5 - a, 0, 1), A = F.S[a], B = F.S[b], cx = A[0] + (B[0] - A[0]) * w, rx = A[1] + (B[1] - A[1]) * w + folga, cz = A[2] + (B[2] - A[2]) * w, rz = A[3] + (B[3] - A[3]) * w + folga; const x = (p.x - cx) / rx, z = (p.z - cz) / rz, r = hypot(x, z); if (r >= 1) return 0; const borda = min(1, min(u, F.n - u) * 1.6); const d = (1 - r) * min(rx, rz) * borda; out.set(x / rx, 0, z / rz + .5 / rz); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); out.normalize(); return d;
 }
 
+const MACIO = ['B', 'q', 'N', 'C', 'L', 'R', 'I'];
 export class Actor {
   constructor(s) {
     this.b = s.bones; this.info = s.info; this.scene = s.scene; const b = this.b, md = this.info; this.R = {}; s.scene.updateMatrixWorld(true);
@@ -123,7 +124,9 @@ export class Actor {
     // inércia do corpo inteiro: a curva inclina para dentro com a cabeça na frente; arrancar e frear jogam o tronco para o lado contrário
     if (this.guina) { const g = clamp(this.guina, -9, 9), k = f ? 1.5 : 1; tg.B[5] -= g * .022 * k; tg.N[4] += g * .045; tg.N[5] -= g * .012; tg.C[1] -= g * .028; tg.L[2] -= g * .012; tg.R[2] += g * .012 } if (this.arranque) { const a = clamp(this.arranque, -1, 1); tg.B[3] += a * (f ? .2 : .13); tg.C[0] += a * .1; tg.N[3] -= a * .16; tg.L[2] -= a * .16; tg.R[2] -= a * .16; tg.q[0] *= 1 - abs(a) * .05 }
     if (this.sq) this.olha(tg); if (this.mix) { const m = this.mix; m.u += h / m.d; if (m.u >= 1) this.mix = null; else { const w = ss(m.u); for (const c in CH) if (m.x[c]) for (let i = 0; i < tg[c].length; i++) tg[c][i] = m.x[c][i] + (tg[c][i] - m.x[c][i]) * w } }
-    const fl = this.fluid; for (const c in CH) { const [n, fr, z] = CH[c], x = this.x[c], v = this.v[c], w = min(48, TAU * fr * .62 / sqrt(c === 'I' ? 1 : W) * (this.clip.rijo || 1)), zz = clamp(z / (c === 'I' ? 1 : fl), .3, 1.2); for (let i = 0; i < n; i++) { v[i] += (w * w * (tg[c][i] - x[i]) - 2 * zz * w * v[i]) * h; x[i] += v[i] * h } }
+    { // arredonda ordens secas da corrida e da freada: todo gesto começa devagar, mesmo quando o alvo muda de um quadro para o outro
+      const seco = this.state === 'dash' || this.state === 'brake' || this.state === 'bump', F = this.filtro; if (!F || !seco) { const G = this.filtro = F || {}; for (const c of MACIO) G[c] = tg[c].slice() } else { const k = 1 - exp(-h / .03); for (const c of MACIO) { const f = F[c], q = tg[c]; for (let i = 0; i < q.length; i++) { if (i >= GIRO(c)[0] && i < GIRO(c)[1] && abs(q[i] - f[i]) > PI) f[i] += TAU * Math.round((q[i] - f[i]) / TAU); f[i] += (q[i] - f[i]) * k; q[i] = f[i] } } } }
+    const fl = this.fluid; for (const c in CH) { const [n, fr, z] = CH[c], x = this.x[c], v = this.v[c], w = min(48, TAU * fr * .62 / sqrt(c === 'I' ? 1 : W) * (this.clip.rijo || 1)), zz = clamp(z / (c === 'I' ? 1 : fl), .3, 1.2); for (let i = 0; i < n; i++) { v[i] += (w * w * (tg[c][i] - x[i]) - 2 * zz * w * v[i]) * h; if (c === 'q') { const lim = this.state === 'dash' ? 8.5 : 15; v[i] = clamp(v[i], -lim, lim) } x[i] += v[i] * h } } // a mola do corpo estica em vários quadros, nunca num só
     this.passos(h); this.maos(h);
     this.blinkT -= h; if (this.blinkT < 0) { this.blink = 1; this.blinkT = 1.6 + 3.2 * abs(sin(this.time * 7.3 + this.seed)) } this.blink = max(0, this.blink - h * 6.5)
   }
@@ -146,9 +149,11 @@ export class Actor {
   }
   maos(h) { for (const S of ['L', 'R']) { const a = this.arm[S], v = this.v[S]; a.vel.lerp(v1.set(v[0] + this.v.B[0], v[1] + this.v.B[1] * .8, v[2] + this.v.B[2]), 1 - exp(-h * 16)) }
     const I = this.x.I, perto = hypot(I[0], I[1], I[2]) < .1 && I[7] < .15 && I[3] > .3; const segura = this.sq ? this.t >= this.sq.tg - .02 : true; this.pega += ((perto && segura ? 1 : 0) - this.pega) * (1 - exp(-h * (this.sq && segura ? 60 : perto ? 30 : 24))) }
+  // cambalhota: entra cedo no eixo do meio do corpo (já pela velocidade) e só larga o eixo com o corpo em pé, sem pulo no fim
+  eixoGiro(g, dt) { const v = this.v.B, r = ss((hypot(v[3], v[5]) - 5) / 6), a = max(g, r); if (!(dt > 0) || this.gi === undefined) return this.gi = g; return this.gi += (a - this.gi) * (1 - exp(-dt * (a > this.gi ? 26 : 5))) }
   pose(dt) { this.hp = dt;
     const { b, R, x } = this, set = (n, p, q, s) => { const o = b[n]; if (!o) return; if (p) o.position.copy(p); if (q) o.quaternion.copy(q); if (s) o.scale.copy(s) };
-    const X = this._ || (this._ = {}); const B = x.B, H = x.H, C = x.C, N = x.N; const qB = qe(B[3], B[4], B[5]); const sq = clamp(x.q[0], this.clip.mole ? .04 : .62, 1.7), es = max(.02, x.q[1]), sw = min(1.7, 1 / sqrt(sq)) * es, gup = v3.set(0, 1, 0).applyQuaternion(qB).y, giro = ss((Math.acos(clamp(gup, -1, 1)) - .55) / .75), by = max(B[1], this.fly ? -9 : -.02 - giro);
+    const X = this._ || (this._ = {}); const B = x.B, H = x.H, C = x.C, N = x.N; const qB = qe(B[3], B[4], B[5]); const sq = clamp(x.q[0], this.clip.mole ? .04 : .62, 1.7), es = max(.02, x.q[1]), sw = min(1.7, 1 / sqrt(sq)) * es, gup = v3.set(0, 1, 0).applyQuaternion(qB).y, giro = this.eixoGiro(ss((Math.acos(clamp(gup, -1, 1)) - .55) / .75), dt), by = max(B[1], this.fly ? -9 : -.02 - giro);
     const pB = V(B[0], by, B[2]); { // cambalhota gira pelo meio do corpo, não pelos pés
       const up = v3.set(0, 1, 0).applyQuaternion(qB), g = giro; if (g > 0) { const c = 1.15 * es; pB.x -= up.x * c * g; pB.y += (1 - up.y) * c * g; pB.z -= up.z * c * g } }
     set('body', pB, qB, V(sw, sq * es, sw));
