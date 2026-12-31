@@ -108,7 +108,9 @@ const Q = `0 classe 1 AHEM
 82 roda 1.1 FEEDBACK
 83 roda .8 PETALS
 84 classe .8 REST
-85 ar 1 SHIMMER
-86 ar 1 CLANK`;
+85 ar 1 SHIMMER`;
 export const BATIDAS = Object.fromEntries(Q.split('\n').map(l => { const [id, j, k, som] = l.split(' '); return [id, lerAto(`${D[j]} !${som} ` + JEITOS[j](+k))]; }));
+// Sentinela CK: o corpo para primeiro, a cabeça chega depois e a luz da armadura falha
+BATIDAS[86] = lerAto('.8 !CLANK |0 C.12|.07! B0,.06,.12,.3 C.22 q.9 L.62,1.45,.5,-1 R-.62,1.45,.5,-1 c1,1 N0,0,-.04,-.22 *k:f:.6 *j:f:7:spark *q:.05|.2 B.03,.16,-.12,-.45,0,.16 N0,-.02,.08,.34,.1 L.92,1.35,-.1 R-.88,1.45,-.15 l0,.08,.25 r0,.03,.34|.42 B-.03,.1,-.06,.12,0,-.12 N0,.02,0,-.12,-.22,-.12 C-.08 c.4,.2|.62 B.01,.04,0,-.04,0,.04 N0,.02,0,.04,.14');
 export const JEITO = Object.fromEntries(Q.split('\n').map(l => l.split(' ').slice(0, 2)));
+JEITO[86] = 'ar';

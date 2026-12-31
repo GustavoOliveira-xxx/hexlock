@@ -1,0 +1,3 @@
+// Constrói as Skins Secretas CK. uso: node src/secretas/build.mjs   (SAIDA=pasta, padrão dist/glb; OSSO=regex constrói só essas partes, para conferir rápido). O id começa em 86, depois das 86 skins regulares.
+import {Dna} from '../dna/base.mjs';import sentinela from './sentinela.mjs';import fs from 'fs';
+const out=process.env.SAIDA||'dist/glb';fs.mkdirSync(out,{recursive:true});for(const [id,nome,faz] of [[86,'Sentinela CK',sentinela]]){const k=new Dna(id,nome);faz(k);if(process.env.OSSO){const r=RegExp(process.env.OSSO);k.parts=k.parts.filter(p=>r.test(p.b))}k.build(1);await k.glb(`${out}/${id}.glb`)}

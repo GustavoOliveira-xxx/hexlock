@@ -6,8 +6,10 @@
 // t catraca que tranca atrás de você (X trancada)  h regador que faz crescer cipó na terra molhada m  P planta que engole quem parar na frente da boca (F.boca = [casa, sentido])  n pólen que esconde você por duas jogadas
 // a balão que estoura e assusta a linha e a coluna  r argola que segura o próximo que ia fugir  d algodão-doce que para você sem assustar ninguém  u carrinho bate-bate que repete a sua direção
 // F.trem = de quantas em quantas jogadas ele passa (3)  F.uTrem: o último desce do trem  F.cresce: casas onde nasce cipó, uma por jogada  F.casca: casca rachada foge  F.contra: discos que giram ao contrário  F.para: discos param quando sobram dois  F.roda = [a, b]: cabine que troca as duas casas a cada duas jogadas
-import { FASES, MUNDOS } from './fases.js';
-export { FASES, MUNDOS };
+import { FASES, MUNDOS } from './fases.js'; import { ENIGMAS, BASE_ENIGMA } from './secretas.js';
+export { FASES, MUNDOS, ENIGMAS, BASE_ENIGMA };
+// fases comuns pelo índice; enigmas secretos a partir de BASE_ENIGMA, para nunca entrarem na contagem das fases
+export const faseDe = i => FASES[i] || ENIGMAS[i - BASE_ENIGMA];
 export const LADO = 6, DIRS = [[-1, 0, 'esquerda'], [0, -1, 'cima'], [0, 1, 'baixo'], [1, 0, 'direita']], CORDA = { L: 0, U: 1, N: 2, Z: 3 }, OPOSTO = [3, 2, 1, 0], GIRA = [1, 3, 0, 2];
 const MEDROSO = { sombra: 1, gato: 1 }, SETA = { '<': 0, '^': 1, v: 2, '>': 3 }, CHEFE = { realejo: 3, madame: 3, penumbra: 4 };
 export const xy = i => [i % LADO, Math.floor(i / LADO)];

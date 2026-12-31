@@ -6,7 +6,7 @@ import { CLIPS, STANCE } from './clips.js';
 import { ATOS, POSES } from './atos.js';
 import { SAQUES, planejar, situar } from './saque.js';
 import { correr } from './corridas.js';
-import { Rosto } from './rosto.js';
+import { Propulsao } from './propulsao.js'; import { Rosto } from './rosto.js';
 import { BATIDAS } from './batidas.js';
 const { sin, cos, PI, max, min, abs, hypot, exp, sqrt } = Math, TAU = 2 * PI;
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Qn = () => new T.Quaternion();
@@ -60,7 +60,7 @@ export class Actor {
     this.grip = { L: (this.temItem ? V(0, .15, .085) : V(0, .13, .03)).multiplyScalar(md.hs || 1.12), R: V(0, .13, .03).multiplyScalar(md.hs || 1.12) };
     this.ch = (md.chains || []).map(c => { const seg = c.n.map((n, i) => { const o = b[n]; const nx = c.n[i + 1] ? this.R[c.n[i + 1]].p : V(...c.tip); const r = this.R[n]; const d = nx.clone().sub(r.p), l = d.length(); return { o, r, l, axis: d.normalize(), cur: null } }); return { ...c, seg } });
     this.t = 0; this.time = 0; this.speed = md.tempo || 1; this.clip = null; this.blinkT = 2; this.blink = 0; this.root = b.root; this.flap = 1; this.evt = null; this.seed = (md.id || 0) * 1.37; this.pega = 1; this.ar = this.fly ? 1 : 0;
-    this.rosto = new Rosto(this); this.guina = 0; this.arranque = 0; this.play('idle', true);
+    this.rosto = new Rosto(this); if (md.secreta) this.prop = new Propulsao(this, s.scene); this.guina = 0; this.arranque = 0; this.play('idle', true);
   }
   def(c) { const s = this.st[c], n = CH[c][0], o = Array.from({ length: n }, (_, i) => (c === 'e' || c === 'q' || ((c === 'P' || c === 'I') && i === 3)) ? 1 : 0); if (s) for (let i = 0; i < n; i++) if (s[i] !== undefined && s[i] !== null) o[i] = s[i]; return o }
   names() { const m = this.info, i = String(m.id).padStart(2, '0'); if (this.atos) return Object.fromEntries(['idle', 'enter', 'power', 'prank', 'win', 'brake', 'fin', 'dash', 'bump', 'turn'].map(e => [e, e === 'fin' ? (this.atos.fin?.tipo || m.fin) : e + '-' + i])); return { idle: m.idle, prank: m.prank, dash: 'dash' } }
@@ -127,7 +127,7 @@ export class Actor {
     { // arredonda ordens secas da corrida e da freada: todo gesto começa devagar, mesmo quando o alvo muda de um quadro para o outro
       const seco = this.state === 'dash' || this.state === 'brake' || this.state === 'bump', F = this.filtro; if (!F || !seco) { const G = this.filtro = F || {}; for (const c of MACIO) G[c] = tg[c].slice() } else { const k = 1 - exp(-h / .03); for (const c of MACIO) { const f = F[c], q = tg[c]; for (let i = 0; i < q.length; i++) { if (i >= GIRO(c)[0] && i < GIRO(c)[1] && abs(q[i] - f[i]) > PI) f[i] += TAU * Math.round((q[i] - f[i]) / TAU); f[i] += (q[i] - f[i]) * k; q[i] = f[i] } } } }
     const fl = this.fluid; for (const c in CH) { const [n, fr, z] = CH[c], x = this.x[c], v = this.v[c], w = min(48, TAU * fr * .62 / sqrt(c === 'I' ? 1 : W) * (this.clip.rijo || 1)), zz = clamp(z / (c === 'I' ? 1 : fl), .3, 1.2); for (let i = 0; i < n; i++) { v[i] += (w * w * (tg[c][i] - x[i]) - 2 * zz * w * v[i]) * h; if (c === 'q') { const lim = this.state === 'dash' ? 8.5 : 15; v[i] = clamp(v[i], -lim, lim) } x[i] += v[i] * h } } // a mola do corpo estica em vários quadros, nunca num só
-    this.passos(h); this.maos(h);
+    this.prop?.sim(h); this.passos(h); this.maos(h);
     this.blinkT -= h; if (this.blinkT < 0) { this.blink = 1; this.blinkT = 1.6 + 3.2 * abs(sin(this.time * 7.3 + this.seed)) } this.blink = max(0, this.blink - h * 6.5)
   }
   // enquanto o item não está na mão, olhos, cabeça e tronco acompanham; na hora de agarrar o corpo se inclina, e recebe o peso
@@ -198,7 +198,7 @@ export class Actor {
     }
     if (this.leg) { const iB = qB.clone().invert(); for (const S of ['L', 'R']) { const c = x[S === 'L' ? 'l' : 'r'], lim = this.leg[S], hp = R['leg' + S].p.clone().sub(R.hips.p).applyQuaternion(qH).add(pH), f0 = R['foot' + S].p, y0 = max(0, c[1]), pe = lim.pe; const tgt = V(f0.x + c[0], f0.y + y0, f0.z + c[2]); { const dy = f0.y - v3.set(tgt.x * sw, tgt.y * sy, tgt.z * sw).applyQuaternion(qB).y - by; if (dy > 0) tgt.y += min(dy, .3) / sy } let qf = Qn();
       if (pe && this.ar < .98) { const g = V(pe.x - B[0], f0.y + y0 + pe.y - by, pe.z - B[2]).applyQuaternion(iB); g.set(g.x / sw, g.y / sy, g.z / sw); const w = 1 - this.ar; tgt.lerp(g, w); qf.slerp(iB.clone().multiply(Qn().setFromAxisAngle(UP, pe.a)), w) } const r = this.solve(null, null, hp, tgt, lim); set('leg' + S, null, qH.clone().invert().multiply(r.qa)); set('shin' + S, null, r.qa.clone().invert().multiply(r.qb)); const pit = c[3] + (pe && pe.u < 1 ? sin(PI * pe.u) * .5 * (1 - 1.4 * pe.u) + .1 * sin(PI * pe.u) : 0); set('foot' + S, null, r.qb.clone().invert().multiply(qf).multiply(qe(pit, 0, 0, 'XYZ')).multiply(R['foot' + S].q)) } }
-    this.rosto.pose(x.e[0], x.e[1], this.blink);
+    this.rosto.pose(x.e[0], x.e[1], this.blink); this.prop?.pose();
     if (b.power) { // poder: flutua com distância, assenta na palma, gira no dedo ou orbita
       const P = x.P, qr = X.qR, pm = this.pm, flu = pm === 'flutua', h = this.phv, base = palm.R.clone().add(V(0, flu ? .03 : .01, h + (flu ? sin(this.time * 2.1) * .022 : 0)).applyQuaternion(qr)); if (pm === 'orbita') { const w = this.time * 1.15 + this.seed; base.set(sin(w) * (this.largura + .95), 1.25 + sin(w * 1.7) * .22, cos(w) * .95) } const ab = clamp(P[7], 0, 1), p = base.add(V(P[0], P[1], P[2]).multiplyScalar(1 - ab)).lerp(V(P[0], P[1], P[2]), ab), s = max(.001, P[3]); if (this.atos && !this.clip.toca && s > .1) { const out = V(), m = fora(p, this.med.rp * s * .85, out); if (m > 0) p.addScaledVector(out, m) }
       const vv = flu || pm === 'orbita' ? 1 : .25, q = qe(P[4] + sin(this.time * 1.3) * .08 * vv, P[5] + sin(this.time * .9) * .25 * vv, P[6]); if (pm === 'palma') q.premultiply(qr.clone().multiply(this.base.R.clone().invert()).slerp(Qn(), ab)); set('power', p, q, V(s, s, s)); this.powerPos = p }

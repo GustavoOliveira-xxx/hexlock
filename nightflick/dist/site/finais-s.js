@@ -1,0 +1,11 @@
+// Finalizações das Skins Secretas CK (ver finais.js)
+const { sin, cos, PI, max, abs, floor } = Math, TAU = 2 * PI, mix = (a, b, u) => a + (b - a) * u;
+export default {
+  86: { n: 'Pocket Size', t: 'Two plates of light, three polite squeezes, and a villain that fits in your pocket.', d: 3.5, a(c, t) {
+    const sobe = c.b(.05, .4), ab = .5, passos = [ab, ab + .32, ab + .64], ap = passos.reduce((s, a) => s + c.o(a, a + .14) / 3, 0), im = 1.5, dep = t >= im, fim = c.i(3.0, 3.4), meio = .82, vao = mix(.86, .13, ap) * (dep ? 1 + 5 * c.s(im + .05, im + .5) : 1), S = .92 * sobe * (dep ? 1 - c.s(im + .1, im + .42) : 1), g = t * 2.2 + ap * 3, tr = .02 * passos.reduce((s, a) => s + c.p(a + .1, 40, 9), 0);
+    if (S > .01) { c.O('cima', c.W(tr, meio + vao, 0, { s: S, ry: g })); c.O('baixo', c.W(tr, meio - vao, 0, { s: S, ry: -g })); }
+    if (!dep) { for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + g, r = .56 * S; c.fita('l' + i, u => c.P(r * sin(a) + tr, meio + vao * (1 - 2 * u), r * cos(a)), { tipo: 'luz', cor: i % 2 ? '#bdf8ff' : '#47dcf9', r: .016 * sobe * (1 + .5 * sin(t * 40 + i)), n: 4, op: .85 }); } const h = max(.12, vao * 1.7 / 1.5); c.B(tr, meio - .62 + .12 * sin(t * 7) * (1 - ap), 0, { sy: h, sx: 1 + .42 * ap, sz: 1 + .42 * ap, s: mix(1, .8, sobe), m: true, v: 1, rz: .12 * sin(t * 9) * (1 - ap) }); c.U({ tinta: '#8fefff', q: .15 * sobe + .75 * ap, brilho: 1, mat: [.2, .1] }); } else c.some();
+    if (dep) { const q = c.q(im + .35, im + .95), y = mix(meio, .3, q), rod = t < 2.55 ? (1 - c.o(im, 2.5)) * TAU * 4 : 0, pis = 1 - fim; c.O('ficha', c.W(0, y + 2.2 * c.i(3.0, 3.4), .05, { s: 1.15 * c.b(im, im + .18) * pis, ry: rod + fim * TAU * 2, rz: .1 * c.p(im + .95, 18, 4) + .16 * sin(t * 26) * (t > 2.6 && t < 2.95), sy: 1 + .25 * c.p(im + .56, 22, 6) })); }
+    passos.forEach((a, i) => { c.T(a + .06, .04 + .03 * i); c.A(a + .06, .05, { ate: .9 + .3 * i }); c.J(a + .06, c.P(0, meio, .3), 'spark', 6 + i * 4, { vel: 2.6 }); c.F(a + .05, ['press', 'press', 'PRESS'][i], [[-.7, 1.7, 0], [.7, 1.85, 0], [0, 2.1, 0]][i], i === 2); });
+    c.K(im, c.P(0, meio, .2), 2.3, '#eafcff'); c.T(im, .1); c.J(im, [0, meio, 0], 'spark', 34, { vel: 4.6 }); c.F(2.6, 'hey!', [.3, .95, 0]); c.J(3.05, [0, .4, 0], 'spark', 14, { dir: [0, 1, 0], abre: .5, vel: 3 }); c.F(3.02, 'ping', [0, 1.5, 0]); } },
+};

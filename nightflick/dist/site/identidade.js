@@ -18,6 +18,8 @@ export const ICO = {
   vira: svg('i-vir', `<g class="gira"><circle cx="24" cy="24" r="12" fill="${O}"/>${olho(24, 24, 8)}</g><path d="M6 17A19 19 0 0 1 40 13M42 31A19 19 0 0 1 8 35" stroke="${C}" stroke-width="3.400"/><path d="M41 5v9h-9M7 43v-9h9" stroke="${C}" stroke-width="3.400"/>`),
   fecha: svg('i-fec', `<path d="M13 13l22 22M35 13L13 35" stroke-width="10"/><path d="M13 13l22 22M35 13L13 35" stroke="${C}" stroke-width="5"/>`),
   seta: svg('i-set', `<g class="corre"><path d="M6 17.500h17V8l19 16-19 16v-9.500H6z" fill="${C}"/><path d="M11 22h9" stroke="#fff" stroke-width="2.400"/></g>`),
+  // projetor da fachada do mapa: a peça de cenário onde a pista aparece
+  projetor: svg('i-pro', `<path d="M14 45l7-13M34 45l-7-13"/><rect x="9" y="18" width="25" height="16" rx="4" fill="${R}"/><path d="M34 22l9-3v14l-9-3z" fill="${C}"/><g class="gira"><circle cx="15" cy="11" r="7" fill="${O}"/>${furos(15, 11, 4, 4, 1.3)}</g><g class="gira"><circle cx="29" cy="12" r="5.800" fill="${O}"/>${furos(29, 12, 3.2, 4, 1.1)}</g><circle cx="16" cy="26" r="2.600" fill="${V}" stroke-width="1.600"/>`),
   moeda: `<svg class="ico i-moe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.700" fill="${O}" stroke="${T}" stroke-width="1.300"/><circle cx="12" cy="12" r="8.200" fill="none" stroke="#a86a12" stroke-width="1.200"/><path d="M5 12c3-4.600 11-4.600 14 0-3 4.600-11 4.600-14 0z" fill="#fff6dc" stroke="#7a4a0c" stroke-width="1.200"/><circle cx="12" cy="12" r="2.900" fill="#0f8f7a"/><circle cx="11" cy="11" r=".9" fill="#fff"/></svg>`,
 };
 // a logo original entra intacta: nada de recorte, recor ou redesenho (arquivo em branding/)

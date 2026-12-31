@@ -122,6 +122,11 @@ export const CORRIDAS = {
   83: { n: 'Petal Waltz', f: (k, t) => k.voltas(1.05, 4).pernas(3.15, .16, .16).bate(.07, .5).mao('L', .85, 1.5 + .2 * sin(TAU * 1.05 * t), .35).mao('R', -.85, 1.5 - .2 * sin(TAU * 1.05 * t), .35).cab(-.08, 0, .22 * sin(TAU * 1.05 * t)), r: 'p:petal:24' },
   84: { n: 'Shoulder Avalanche', f: k => k.pernas(3, .36, .22).corpo(.2, -.75).inclina(.3).mao('R', -.15, 1.2, .5).cab(0, .6).bate(.08).tronco(.08, .1).vai('B', 1, .01, 17), r: 'p:flake:18 p:dust:12 d:gelo', peso: 1 },
   85: { n: 'Magic Seat', voa: 1, sem: 1, f: (k, t) => k.soma('B', 0, .28 + .07 * sin(TAU * 1.2 * t)).baixo(.1).soma('l', -.16, .3, .34, .4).soma('r', .16, .3, .34, .4).mao('R', .22, 1.3, .52, 0, 1.4, 0).corpo(-.12, 0, .16 * sin(TAU * .8 * t)).cab(-.1, 0, -.1 * sin(TAU * .8 * t)), r: 'p:smoke:22 p:star:8' },
+  86: { n: 'Flux Glide', x: 'recua, carrega as barbatanas e plana inclinada, com braços e pernas a reboque', voa: 1, f: (k, t) => { const g = k.g, a = ss(t / .13) * (1 - ss((t - .13) / .14)), s = ss((t - .15) / .2), v = ss((t - .24) / .18), w = TAU * t / 1.2, o = sin(w), o2 = sin(w - .8), d = sin(2 * w);
+    g.B[1] = .06 + .22 * s + .045 * d * v; g.B[2] -= .1 * a; g.B[3] = -.34 * a + .8 * s + .05 * sin(2 * w - .5) * v; g.B[4] += .07 * o2 * v; g.B[5] += .13 * o * v; g.B[0] += .03 * o2 * v; g.H[1] -= .08 * a; g.H[3] += .16 * s; g.C[0] += -.1 * a - .1 * s + .03 * d * v; g.C[1] += .06 * o * v; g.q[0] *= 1 - .07 * a + .05 * s * (1 - v);
+    g.N[1] = .02; g.N[2] = .06 * s; g.N[3] = .12 * a - .62 * s - .04 * sin(2 * w - .9) * v; g.N[4] = -.08 * o * v; g.N[5] = -.12 * o * v;
+    k.mao('L', .74 + .06 * a - .06 * s, 1.0 + .16 * a - .08 * s + .05 * sin(w - 1.2) * v, .2 + .3 * a - .62 * s, 1.0 - .5 * a + .35 * s, 0, 1.9 + .5 * s).mao('R', -.74 - .06 * a + .06 * s, 1.0 + .16 * a - .08 * s - .05 * sin(w - 1.2) * v, .2 + .3 * a - .62 * s, 1.0 - .5 * a + .35 * s, 0, -1.9 - .5 * s); g.c[0] = g.c[1] = .3 - .2 * a + .15 * s;
+    const L = g.l, R = g.r; L[0] = .03; L[1] = .05 + .06 * s; L[2] = -.05 + .16 * a - .2 * s - .05 * (1 + o2) * v; L[3] = .45 + .45 * s; R[0] = -.02; R[1] = .02 + .13 * s; R[2] = .07 + .1 * a - .42 * s + .05 * (1 + o2) * v; R[3] = .3 + .75 * s; }, r: 'o:.26 p:spark:14 f:r' },
 };
 const kit = new Kit();
 // monta o ato de corrida: pose da partitura (sem pernas congeladas) mais o ciclo

@@ -56,7 +56,7 @@ export const ROSTOS = {
   78: R([.92, .05, 1, 1, 0], 'varre aperta dupla', .95, 2.2, 'aperta'), 79: R([.95, -.02, 1, 1, 0], 'suspira ceu pulsa', .7, 3.3, 'ceu'), 80: R([.95, .06, 1, 1, 0], 'varre rosna pulsa', 1, 2.2, 'rosna'),
   81: R([1, .05, 1, 1.03, 0], 'ri pulsa espia', 1.1, 1.7, 'ri'), 82: R([1, .02, 1, 1, .04], 'fala sorri pulsa pisca', 1.2, 1.4, 'fala'), 83: R([.94, -.05, 1, 1, 0], 'sorri sono ceu', .95, 2.5, 'sorri'),
   84: R([.88, 0, 1, 1, 0], 'suspira olha sono', .85, 3.3, 'suspira'), 85: R([.9, .02, 1, 1, .06], 'desdem pisca pulsa sorri', 1, 2.3, 'desdem'),
-  86: R([.95, .02, 1, 1, .05], 'pisca olha sorri desdem ceu', 1.05, 2, 'aperta'),
+  86: R([.98, -.05, 1, 1, .06], 'pisca olha sorri desdem ceu', 1.05, 2, 'aperta'),
 };
 G.foco = G.aperta;
 const ZERO = () => ({ ol: 0, lw: 0, gx: 0, gy: 0, ti: 0, as: 0, by: 0, bt: 0, mo: 0, mw: 0, mr: 0, mx: 0, gd: 0, hx: 0, hy: 0, hz: 0 }), CANAIS = Object.keys(ZERO());
