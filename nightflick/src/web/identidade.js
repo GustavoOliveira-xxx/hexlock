@@ -1,4 +1,4 @@
-// Identidade do NightFliCK: ícones desenhados para o jogo, botões que respondem ao toque, íris de troca de tela e o rebobinar.
+// Identidade do WarloCK: ícones desenhados para o jogo, botões que respondem ao toque, íris de troca de tela e o rebobinar.
 // Traço: tinta grossa, esmalte chapado, ouro e um brilho, como os broches. Todo ícone tem uma parte que se mexe quando o botão é apertado.
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, T = '#1c1220', O = '#ffc845', C = '#fff3d8', V = '#e8324a', A = '#12b39a', R = '#7a4fe0', { sin, cos, PI } = Math;
 const furos = (x, y, r, n, f) => Array.from({ length: n }, (_, i) => `<circle cx="${(x + r * cos(i / n * 2 * PI - PI / 2)).toFixed(1)}" cy="${(y + r * sin(i / n * 2 * PI - PI / 2)).toFixed(1)}" r="${f}" fill="${T}"/>`).join('');
@@ -20,7 +20,8 @@ export const ICO = {
   seta: svg('i-set', `<g class="corre"><path d="M6 17.500h17V8l19 16-19 16v-9.500H6z" fill="${C}"/><path d="M11 22h9" stroke="#fff" stroke-width="2.400"/></g>`),
   moeda: `<svg class="ico i-moe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.700" fill="${O}" stroke="${T}" stroke-width="1.300"/><circle cx="12" cy="12" r="8.200" fill="none" stroke="#a86a12" stroke-width="1.200"/><path d="M5 12c3-4.600 11-4.600 14 0-3 4.600-11 4.600-14 0z" fill="#fff6dc" stroke="#7a4a0c" stroke-width="1.200"/><circle cx="12" cy="12" r="2.900" fill="#0f8f7a"/><circle cx="11" cy="11" r=".9" fill="#fff"/></svg>`,
 };
-export const LOGO = `<span class="l1">Night</span><span class="l2">Fl<span class="oi">i<b><i></i></b></span><em>CK</em></span>`;
+// a logo original entra intacta: nada de recorte, recor ou redesenho (arquivo em branding/)
+export const LOGO = '<img class="logoImg" alt="" width="1024" height="1024" decoding="async">';
 // ---------- botões vivos: afundam no dedo, voltam em mola, mexem o ícone e soltam faíscas
 const camada = () => { let c = document.getElementById('faiscas'); if (!c) { c = document.createElement('div'); c.id = 'faiscas'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); } return c; };
 export function faiscas(x, y, n = 9, cores = [O, C, V, A]) { if (calmo) return; const c = camada(); for (let i = 0; i < n; i++) { const e = document.createElement('i'), a = i / n * 2 * PI + Math.random() * .5, d = 34 + Math.random() * 38; e.style.cssText = `left:${x}px;top:${y}px;background:${cores[i % cores.length]}`; if (i % 3 === 0) e.className = 'p'; c.append(e); e.animate([{ transform: 'translate(-50%,-50%) scale(.3)' }, { transform: `translate(calc(-50% + ${d * cos(a)}px),calc(-50% + ${d * sin(a)}px)) scale(1) rotate(160deg)`, offset: .6 }, { transform: `translate(calc(-50% + ${d * 1.15 * cos(a)}px),calc(-50% + ${d * 1.15 * sin(a) + 18}px)) scale(0) rotate(260deg)` }], { duration: 480 + Math.random() * 160, easing: 'cubic-bezier(.1,.8,.4,1)' }).onfinish = () => e.remove(); } }

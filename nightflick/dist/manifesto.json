@@ -3,8 +3,8 @@
   "id": 0,
   "nome": "Esmeralda",
   "arquivo": "animados/00.glb",
-  "kb": 855,
-  "triangulos": 79780,
+  "kb": 970,
+  "triangulos": 91404,
   "materiais": 1,
   "ossos": 48,
   "encaixes": [
@@ -21,49 +21,49 @@
     "movimento": "lobby-00",
     "segundos": 9,
     "golpe": null,
-    "canais": 48
+    "canais": 57
    },
    {
     "nome": "entrada",
     "movimento": "enter-00",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 56
+    "canais": 65
    },
    {
     "nome": "poder",
     "movimento": "poder-00",
     "segundos": 5,
     "golpe": 1.95,
-    "canais": 50
+    "canais": 58
    },
    {
     "nome": "travessura",
     "movimento": "prank-00",
     "segundos": 4,
     "golpe": null,
-    "canais": 56
+    "canais": 62
    },
    {
     "nome": "vitoria",
     "movimento": "win-00",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 55
+    "canais": 61
    },
    {
     "nome": "impacto",
     "movimento": "brake-00",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 47
+    "canais": 60
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 2.8,
     "golpe": 1,
-    "canais": 50
+    "canais": 56
    }
   ]
  },
@@ -71,8 +71,8 @@
   "id": 1,
   "nome": "Carmesim",
   "arquivo": "animados/01.glb",
-  "kb": 1125,
-  "triangulos": 95417,
+  "kb": 1190,
+  "triangulos": 100187,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -89,49 +89,49 @@
     "movimento": "lobby-01",
     "segundos": 9,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-01",
     "segundos": 5,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "poder",
     "movimento": "poder-01",
     "segundos": 5.2,
     "golpe": 2.2,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "travessura",
     "movimento": "prank-01",
     "segundos": 4,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-01",
     "segundos": 5,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "impacto",
     "movimento": "brake-01",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 43
+    "canais": 50
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3,
     "golpe": 1.3,
-    "canais": 42
+    "canais": 48
    }
   ]
  },
@@ -139,8 +139,8 @@
   "id": 2,
   "nome": "Astral",
   "arquivo": "animados/02.glb",
-  "kb": 779,
-  "triangulos": 67193,
+  "kb": 837,
+  "triangulos": 70461,
   "materiais": 1,
   "ossos": 44,
   "encaixes": [
@@ -157,49 +157,49 @@
     "movimento": "lobby-02",
     "segundos": 10,
     "golpe": null,
-    "canais": 48
+    "canais": 57
    },
    {
     "nome": "entrada",
     "movimento": "enter-02",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 51
+    "canais": 60
    },
    {
     "nome": "poder",
     "movimento": "poder-02",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 51
+    "canais": 60
    },
    {
     "nome": "travessura",
     "movimento": "prank-02",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 47
+    "canais": 57
    },
    {
     "nome": "vitoria",
     "movimento": "win-02",
     "segundos": 5,
     "golpe": null,
-    "canais": 52
+    "canais": 61
    },
    {
     "nome": "impacto",
     "movimento": "brake-02",
     "segundos": 2,
     "golpe": null,
-    "canais": 48
+    "canais": 58
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.2,
     "golpe": 1.5,
-    "canais": 49
+    "canais": 58
    }
   ]
  },
@@ -207,8 +207,8 @@
   "id": 3,
   "nome": "Vintage",
   "arquivo": "animados/03.glb",
-  "kb": 718,
-  "triangulos": 63074,
+  "kb": 765,
+  "triangulos": 65810,
   "materiais": 1,
   "ossos": 40,
   "encaixes": [
@@ -225,49 +225,49 @@
     "movimento": "lobby-03",
     "segundos": 8.17,
     "golpe": null,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "entrada",
     "movimento": "enter-03",
     "segundos": 4.73,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-03",
     "segundos": 4.9,
     "golpe": 2.091,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-03",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "vitoria",
     "movimento": "win-03",
     "segundos": 4.37,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "impacto",
     "movimento": "brake-03",
     "segundos": 1.73,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "laco",
     "segundos": 2.73,
     "golpe": 1.136,
-    "canais": 45
+    "canais": 50
    }
   ]
  },
@@ -275,8 +275,8 @@
   "id": 4,
   "nome": "Puppet",
   "arquivo": "animados/04.glb",
-  "kb": 696,
-  "triangulos": 60932,
+  "kb": 772,
+  "triangulos": 67334,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -293,49 +293,49 @@
     "movimento": "lobby-04",
     "segundos": 8,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-04",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-04",
     "segundos": 5.2,
     "golpe": 2.3,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-04",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-04",
     "segundos": 5,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-04",
     "segundos": 2,
     "golpe": null,
-    "canais": 42
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "laco",
     "segundos": 3,
     "golpe": 1.3,
-    "canais": 42
+    "canais": 48
    }
   ]
  },
@@ -343,8 +343,8 @@
   "id": 5,
   "nome": "Asfalto",
   "arquivo": "animados/05.glb",
-  "kb": 716,
-  "triangulos": 72966,
+  "kb": 767,
+  "triangulos": 77232,
   "materiais": 1,
   "ossos": 38,
   "encaixes": [
@@ -361,49 +361,49 @@
     "movimento": "lobby-05",
     "segundos": 6.97,
     "golpe": null,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-05",
     "segundos": 3.67,
     "golpe": null,
-    "canais": 47
+    "canais": 51
    },
    {
     "nome": "poder",
     "movimento": "poder-05",
     "segundos": 4.33,
     "golpe": 1.739,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "travessura",
     "movimento": "prank-05",
     "segundos": 3.47,
     "golpe": null,
-    "canais": 42
+    "canais": 46
    },
    {
     "nome": "vitoria",
     "movimento": "win-05",
     "segundos": 4,
     "golpe": null,
-    "canais": 46
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-05",
     "segundos": 1.67,
     "golpe": null,
-    "canais": 40
+    "canais": 45
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 2.43,
     "golpe": 0.913,
-    "canais": 42
+    "canais": 46
    }
   ]
  },
@@ -411,10 +411,10 @@
   "id": 6,
   "nome": "Overclock",
   "arquivo": "animados/06.glb",
-  "kb": 525,
-  "triangulos": 43498,
+  "kb": 590,
+  "triangulos": 48746,
   "materiais": 1,
-  "ossos": 32,
+  "ossos": 35,
   "encaixes": [
    "handL",
    "handR",
@@ -429,49 +429,49 @@
     "movimento": "lobby-06",
     "segundos": 7,
     "golpe": null,
-    "canais": 32
+    "canais": 40
    },
    {
     "nome": "entrada",
     "movimento": "enter-06",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 34
+    "canais": 42
    },
    {
     "nome": "poder",
     "movimento": "poder-06",
     "segundos": 5.2,
     "golpe": 2.4,
-    "canais": 33
+    "canais": 41
    },
    {
     "nome": "travessura",
     "movimento": "prank-06",
     "segundos": 4.2,
     "golpe": null,
-    "canais": 33
+    "canais": 42
    },
    {
     "nome": "vitoria",
     "movimento": "win-06",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 36
+    "canais": 44
    },
    {
     "nome": "impacto",
     "movimento": "brake-06",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 32
+    "canais": 42
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3,
     "golpe": 1.4,
-    "canais": 33
+    "canais": 41
    }
   ]
  },
@@ -479,8 +479,8 @@
   "id": 7,
   "nome": "Poligonal",
   "arquivo": "animados/07.glb",
-  "kb": 571,
-  "triangulos": 14966,
+  "kb": 613,
+  "triangulos": 15844,
   "materiais": 1,
   "ossos": 37,
   "encaixes": [
@@ -497,49 +497,49 @@
     "movimento": "lobby-07",
     "segundos": 8,
     "golpe": null,
-    "canais": 38
+    "canais": 40
    },
    {
     "nome": "entrada",
     "movimento": "enter-07",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 43
+    "canais": 45
    },
    {
     "nome": "poder",
     "movimento": "poder-07",
     "segundos": 5,
     "golpe": 2.2,
-    "canais": 38
+    "canais": 40
    },
    {
     "nome": "travessura",
     "movimento": "prank-07",
     "segundos": 4,
     "golpe": null,
-    "canais": 39
+    "canais": 41
    },
    {
     "nome": "vitoria",
     "movimento": "win-07",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 44
+    "canais": 46
    },
    {
     "nome": "impacto",
     "movimento": "brake-07",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 38
+    "canais": 43
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 2.8,
     "golpe": 1,
-    "canais": 36
+    "canais": 38
    }
   ]
  },
@@ -547,8 +547,8 @@
   "id": 8,
   "nome": "Faraó Digital",
   "arquivo": "animados/08.glb",
-  "kb": 896,
-  "triangulos": 86564,
+  "kb": 982,
+  "triangulos": 93530,
   "materiais": 1,
   "ossos": 43,
   "encaixes": [
@@ -565,49 +565,49 @@
     "movimento": "lobby-08",
     "segundos": 9,
     "golpe": null,
-    "canais": 41
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-08",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-08",
     "segundos": 5.4,
     "golpe": 2.5,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-08",
     "segundos": 4.2,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-08",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "impacto",
     "movimento": "brake-08",
     "segundos": 2,
     "golpe": null,
-    "canais": 45
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3.2,
     "golpe": 1.5,
-    "canais": 44
+    "canais": 49
    }
   ]
  },
@@ -615,8 +615,8 @@
   "id": 9,
   "nome": "Arcade",
   "arquivo": "animados/09.glb",
-  "kb": 587,
-  "triangulos": 50330,
+  "kb": 634,
+  "triangulos": 54830,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -633,49 +633,49 @@
     "movimento": "lobby-09",
     "segundos": 5.47,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-09",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "poder",
     "movimento": "poder-09",
     "segundos": 4.37,
     "golpe": 1.818,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-09",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 44
+    "canais": 48
    },
    {
     "nome": "vitoria",
     "movimento": "win-09",
     "segundos": 4,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "impacto",
     "movimento": "brake-09",
     "segundos": 1.53,
     "golpe": null,
-    "canais": 41
+    "canais": 44
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 2.53,
     "golpe": 1.136,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -683,8 +683,8 @@
   "id": 10,
   "nome": "Abissal",
   "arquivo": "animados/10.glb",
-  "kb": 1155,
-  "triangulos": 73641,
+  "kb": 1205,
+  "triangulos": 76337,
   "materiais": 2,
   "ossos": 59,
   "encaixes": [
@@ -701,49 +701,49 @@
     "movimento": "lobby-10",
     "segundos": 9,
     "golpe": null,
-    "canais": 66
+    "canais": 71
    },
    {
     "nome": "entrada",
     "movimento": "enter-10",
     "segundos": 5,
     "golpe": null,
-    "canais": 66
+    "canais": 71
    },
    {
     "nome": "poder",
     "movimento": "poder-10",
     "segundos": 5.4,
     "golpe": 2.4,
-    "canais": 66
+    "canais": 71
    },
    {
     "nome": "travessura",
     "movimento": "prank-10",
     "segundos": 4,
     "golpe": null,
-    "canais": 66
+    "canais": 72
    },
    {
     "nome": "vitoria",
     "movimento": "win-10",
     "segundos": 5,
     "golpe": null,
-    "canais": 66
+    "canais": 71
    },
    {
     "nome": "impacto",
     "movimento": "brake-10",
     "segundos": 2,
     "golpe": null,
-    "canais": 64
+    "canais": 69
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3,
     "golpe": 1.4,
-    "canais": 65
+    "canais": 70
    }
   ]
  },
@@ -751,8 +751,8 @@
   "id": 11,
   "nome": "Kraken",
   "arquivo": "animados/11.glb",
-  "kb": 1335,
-  "triangulos": 61583,
+  "kb": 1391,
+  "triangulos": 64397,
   "materiais": 1,
   "ossos": 80,
   "encaixes": [
@@ -769,49 +769,49 @@
     "movimento": "lobby-11",
     "segundos": 8,
     "golpe": null,
-    "canais": 86
+    "canais": 90
    },
    {
     "nome": "entrada",
     "movimento": "enter-11",
     "segundos": 5,
     "golpe": null,
-    "canais": 87
+    "canais": 91
    },
    {
     "nome": "poder",
     "movimento": "poder-11",
     "segundos": 5.4,
     "golpe": 2.4,
-    "canais": 87
+    "canais": 91
    },
    {
     "nome": "travessura",
     "movimento": "prank-11",
     "segundos": 4.2,
     "golpe": null,
-    "canais": 87
+    "canais": 91
    },
    {
     "nome": "vitoria",
     "movimento": "win-11",
     "segundos": 5,
     "golpe": null,
-    "canais": 87
+    "canais": 91
    },
    {
     "nome": "impacto",
     "movimento": "brake-11",
     "segundos": 2,
     "golpe": null,
-    "canais": 84
+    "canais": 88
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3,
     "golpe": 1.2,
-    "canais": 87
+    "canais": 91
    }
   ]
  },
@@ -819,8 +819,8 @@
   "id": 12,
   "nome": "Corsário",
   "arquivo": "animados/12.glb",
-  "kb": 911,
-  "triangulos": 77972,
+  "kb": 992,
+  "triangulos": 86828,
   "materiais": 1,
   "ossos": 48,
   "encaixes": [
@@ -837,49 +837,49 @@
     "movimento": "lobby-12",
     "segundos": 8,
     "golpe": null,
-    "canais": 49
+    "canais": 53
    },
    {
     "nome": "entrada",
     "movimento": "enter-12",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 58
+    "canais": 62
    },
    {
     "nome": "poder",
     "movimento": "poder-12",
     "segundos": 5,
     "golpe": 2.1,
-    "canais": 51
+    "canais": 55
    },
    {
     "nome": "travessura",
     "movimento": "prank-12",
     "segundos": 4,
     "golpe": null,
-    "canais": 53
+    "canais": 57
    },
    {
     "nome": "vitoria",
     "movimento": "win-12",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 54
+    "canais": 58
    },
    {
     "nome": "impacto",
     "movimento": "brake-12",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 46
+    "canais": 55
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 2.8,
     "golpe": 1.1,
-    "canais": 50
+    "canais": 54
    }
   ]
  },
@@ -887,8 +887,8 @@
   "id": 13,
   "nome": "Coral",
   "arquivo": "animados/13.glb",
-  "kb": 731,
-  "triangulos": 70562,
+  "kb": 796,
+  "triangulos": 75642,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -905,49 +905,49 @@
     "movimento": "lobby-13",
     "segundos": 9,
     "golpe": null,
-    "canais": 40
+    "canais": 45
    },
    {
     "nome": "entrada",
     "movimento": "enter-13",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-13",
     "segundos": 5.4,
     "golpe": 2.4,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-13",
     "segundos": 4.2,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "vitoria",
     "movimento": "win-13",
     "segundos": 5,
     "golpe": null,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "impacto",
     "movimento": "brake-13",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 40
+    "canais": 48
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3,
     "golpe": 1.25,
-    "canais": 45
+    "canais": 50
    }
   ]
  },
@@ -955,8 +955,8 @@
   "id": 14,
   "nome": "Tsunami",
   "arquivo": "animados/14.glb",
-  "kb": 744,
-  "triangulos": 64717,
+  "kb": 814,
+  "triangulos": 70461,
   "materiais": 1,
   "ossos": 35,
   "encaixes": [
@@ -973,49 +973,49 @@
     "movimento": "lobby-14",
     "segundos": 7,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-14",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "poder",
     "movimento": "poder-14",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-14",
     "segundos": 4,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-14",
     "segundos": 5,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "impacto",
     "movimento": "brake-14",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 39
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3,
     "golpe": 1.3,
-    "canais": 39
+    "canais": 45
    }
   ]
  },
@@ -1023,8 +1023,8 @@
   "id": 15,
   "nome": "Ronin",
   "arquivo": "animados/15.glb",
-  "kb": 913,
-  "triangulos": 100064,
+  "kb": 998,
+  "triangulos": 107794,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -1041,49 +1041,49 @@
     "movimento": "lobby-15",
     "segundos": 9,
     "golpe": null,
-    "canais": 39
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-15",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "poder",
     "movimento": "poder-15",
     "segundos": 5.4,
     "golpe": 2.3,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "travessura",
     "movimento": "prank-15",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 39
+    "canais": 45
    },
    {
     "nome": "vitoria",
     "movimento": "win-15",
     "segundos": 5,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "impacto",
     "movimento": "brake-15",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 35
+    "canais": 45
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 3,
     "golpe": 1.2,
-    "canais": 39
+    "canais": 44
    }
   ]
  },
@@ -1091,8 +1091,8 @@
   "id": 16,
   "nome": "Xogum",
   "arquivo": "animados/16.glb",
-  "kb": 874,
-  "triangulos": 86030,
+  "kb": 935,
+  "triangulos": 90348,
   "materiais": 1,
   "ossos": 43,
   "encaixes": [
@@ -1109,49 +1109,49 @@
     "movimento": "lobby-16",
     "segundos": 9,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "entrada",
     "movimento": "enter-16",
     "segundos": 5,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "poder",
     "movimento": "poder-16",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-16",
     "segundos": 4.2,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-16",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "impacto",
     "movimento": "brake-16",
     "segundos": 2,
     "golpe": null,
-    "canais": 42
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.2,
     "golpe": 1.45,
-    "canais": 46
+    "canais": 51
    }
   ]
  },
@@ -1159,8 +1159,8 @@
   "id": 17,
   "nome": "Dragão Imperial",
   "arquivo": "animados/17.glb",
-  "kb": 1015,
-  "triangulos": 82039,
+  "kb": 1069,
+  "triangulos": 86063,
   "materiais": 1,
   "ossos": 51,
   "encaixes": [
@@ -1177,49 +1177,49 @@
     "movimento": "lobby-17",
     "segundos": 10,
     "golpe": null,
-    "canais": 54
+    "canais": 58
    },
    {
     "nome": "entrada",
     "movimento": "enter-17",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 60
+    "canais": 64
    },
    {
     "nome": "poder",
     "movimento": "poder-17",
     "segundos": 5.8,
     "golpe": 2.7,
-    "canais": 59
+    "canais": 63
    },
    {
     "nome": "travessura",
     "movimento": "prank-17",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 56
+    "canais": 60
    },
    {
     "nome": "vitoria",
     "movimento": "win-17",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 60
+    "canais": 64
    },
    {
     "nome": "impacto",
     "movimento": "brake-17",
     "segundos": 2,
     "golpe": null,
-    "canais": 57
+    "canais": 61
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 55
+    "canais": 59
    }
   ]
  },
@@ -1227,8 +1227,8 @@
   "id": 18,
   "nome": "Kitsune",
   "arquivo": "animados/18.glb",
-  "kb": 1117,
-  "triangulos": 81688,
+  "kb": 1188,
+  "triangulos": 87354,
   "materiais": 1,
   "ossos": 63,
   "encaixes": [
@@ -1245,49 +1245,49 @@
     "movimento": "lobby-18",
     "segundos": 7.27,
     "golpe": null,
-    "canais": 64
+    "canais": 70
    },
    {
     "nome": "entrada",
     "movimento": "enter-18",
     "segundos": 4.37,
     "golpe": null,
-    "canais": 72
+    "canais": 78
    },
    {
     "nome": "poder",
     "movimento": "poder-18",
     "segundos": 4.73,
     "golpe": 2.091,
-    "canais": 68
+    "canais": 74
    },
    {
     "nome": "travessura",
     "movimento": "prank-18",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 67
+    "canais": 73
    },
    {
     "nome": "vitoria",
     "movimento": "win-18",
     "segundos": 4.53,
     "golpe": null,
-    "canais": 67
+    "canais": 73
    },
    {
     "nome": "impacto",
     "movimento": "brake-18",
     "segundos": 1.63,
     "golpe": null,
-    "canais": 67
+    "canais": 73
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 2.73,
     "golpe": 1.182,
-    "canais": 65
+    "canais": 71
    }
   ]
  },
@@ -1295,8 +1295,8 @@
   "id": 19,
   "nome": "Tempestade",
   "arquivo": "animados/19.glb",
-  "kb": 802,
-  "triangulos": 64532,
+  "kb": 864,
+  "triangulos": 69230,
   "materiais": 1,
   "ossos": 47,
   "encaixes": [
@@ -1313,49 +1313,49 @@
     "movimento": "lobby-19",
     "segundos": 7.13,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "entrada",
     "movimento": "enter-19",
     "segundos": 3.93,
     "golpe": null,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "poder",
     "movimento": "poder-19",
     "segundos": 4.47,
     "golpe": 1.875,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "travessura",
     "movimento": "prank-19",
     "segundos": 3.57,
     "golpe": null,
-    "canais": 52
+    "canais": 58
    },
    {
     "nome": "vitoria",
     "movimento": "win-19",
     "segundos": 4.3,
     "golpe": null,
-    "canais": 53
+    "canais": 58
    },
    {
     "nome": "impacto",
     "movimento": "brake-19",
     "segundos": 1.53,
     "golpe": null,
-    "canais": 44
+    "canais": 55
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 2.5,
     "golpe": 0.982,
-    "canais": 49
+    "canais": 54
    }
   ]
  },
@@ -1363,8 +1363,8 @@
   "id": 20,
   "nome": "Eclipse",
   "arquivo": "animados/20.glb",
-  "kb": 619,
-  "triangulos": 49709,
+  "kb": 691,
+  "triangulos": 55979,
   "materiais": 1,
   "ossos": 36,
   "encaixes": [
@@ -1381,49 +1381,49 @@
     "movimento": "lobby-20",
     "segundos": 10,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-20",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "poder",
     "movimento": "poder-20",
     "segundos": 6,
     "golpe": 3,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-20",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-20",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "impacto",
     "movimento": "brake-20",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 40
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.6,
-    "canais": 43
+    "canais": 49
    }
   ]
  },
@@ -1431,8 +1431,8 @@
   "id": 21,
   "nome": "Solaris",
   "arquivo": "animados/21.glb",
-  "kb": 809,
-  "triangulos": 74174,
+  "kb": 868,
+  "triangulos": 77968,
   "materiais": 1,
   "ossos": 40,
   "encaixes": [
@@ -1449,49 +1449,49 @@
     "movimento": "lobby-21",
     "segundos": 8,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-21",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "poder",
     "movimento": "poder-21",
     "segundos": 5.2,
     "golpe": 2.3,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "travessura",
     "movimento": "prank-21",
     "segundos": 4,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-21",
     "segundos": 5,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-21",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 38
+    "canais": 50
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3,
     "golpe": 1.35,
-    "canais": 46
+    "canais": 51
    }
   ]
  },
@@ -1499,8 +1499,8 @@
   "id": 22,
   "nome": "Astronauta",
   "arquivo": "animados/22.glb",
-  "kb": 714,
-  "triangulos": 68371,
+  "kb": 793,
+  "triangulos": 75243,
   "materiais": 2,
   "ossos": 39,
   "encaixes": [
@@ -1517,49 +1517,49 @@
     "movimento": "lobby-22",
     "segundos": 9,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-22",
     "segundos": 6,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "poder",
     "movimento": "poder-22",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-22",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "vitoria",
     "movimento": "win-22",
     "segundos": 5.6,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-22",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.2,
     "golpe": 1.5,
-    "canais": 44
+    "canais": 49
    }
   ]
  },
@@ -1567,10 +1567,10 @@
   "id": 23,
   "nome": "Singularidade",
   "arquivo": "animados/23.glb",
-  "kb": 1095,
-  "triangulos": 46066,
+  "kb": 1147,
+  "triangulos": 52052,
   "materiais": 1,
-  "ossos": 74,
+  "ossos": 75,
   "encaixes": [
    "handL",
    "handR",
@@ -1585,49 +1585,49 @@
     "movimento": "lobby-23",
     "segundos": 9,
     "golpe": null,
-    "canais": 79
+    "canais": 82
    },
    {
     "nome": "entrada",
     "movimento": "enter-23",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 80
+    "canais": 83
    },
    {
     "nome": "poder",
     "movimento": "poder-23",
     "segundos": 6,
     "golpe": 3,
-    "canais": 80
+    "canais": 83
    },
    {
     "nome": "travessura",
     "movimento": "prank-23",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 80
+    "canais": 83
    },
    {
     "nome": "vitoria",
     "movimento": "win-23",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 80
+    "canais": 83
    },
    {
     "nome": "impacto",
     "movimento": "brake-23",
     "segundos": 2,
     "golpe": null,
-    "canais": 79
+    "canais": 82
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.2,
     "golpe": 1.6,
-    "canais": 79
+    "canais": 82
    }
   ]
  },
@@ -1635,8 +1635,8 @@
   "id": 24,
   "nome": "Cometa",
   "arquivo": "animados/24.glb",
-  "kb": 975,
-  "triangulos": 52932,
+  "kb": 1030,
+  "triangulos": 56678,
   "materiais": 1,
   "ossos": 67,
   "encaixes": [
@@ -1653,49 +1653,49 @@
     "movimento": "lobby-24",
     "segundos": 6.1,
     "golpe": null,
-    "canais": 71
+    "canais": 76
    },
    {
     "nome": "entrada",
     "movimento": "enter-24",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 75
+    "canais": 80
    },
    {
     "nome": "poder",
     "movimento": "poder-24",
     "segundos": 4.33,
     "golpe": 1.913,
-    "canais": 72
+    "canais": 77
    },
    {
     "nome": "travessura",
     "movimento": "prank-24",
     "segundos": 3.67,
     "golpe": null,
-    "canais": 73
+    "canais": 79
    },
    {
     "nome": "vitoria",
     "movimento": "win-24",
     "segundos": 4.17,
     "golpe": null,
-    "canais": 74
+    "canais": 79
    },
    {
     "nome": "impacto",
     "movimento": "brake-24",
     "segundos": 1.47,
     "golpe": null,
-    "canais": 68
+    "canais": 74
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 2.43,
     "golpe": 1,
-    "canais": 73
+    "canais": 78
    }
   ]
  },
@@ -1703,8 +1703,8 @@
   "id": 25,
   "nome": "Basalto",
   "arquivo": "animados/25.glb",
-  "kb": 575,
-  "triangulos": 16871,
+  "kb": 625,
+  "triangulos": 19129,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -1721,49 +1721,49 @@
     "movimento": "lobby-25",
     "segundos": 9,
     "golpe": null,
-    "canais": 39
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-25",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "poder",
     "movimento": "poder-25",
     "segundos": 5.8,
     "golpe": 2.7,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-25",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "vitoria",
     "movimento": "win-25",
     "segundos": 5,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "impacto",
     "movimento": "brake-25",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 36
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -1771,8 +1771,8 @@
   "id": 26,
   "nome": "Cobalto",
   "arquivo": "animados/26.glb",
-  "kb": 736,
-  "triangulos": 73719,
+  "kb": 791,
+  "triangulos": 76784,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -1789,49 +1789,49 @@
     "movimento": "lobby-26",
     "segundos": 9,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "entrada",
     "movimento": "enter-26",
     "segundos": 5,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "poder",
     "movimento": "poder-26",
     "segundos": 5.4,
     "golpe": 2.5,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "travessura",
     "movimento": "prank-26",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "vitoria",
     "movimento": "win-26",
     "segundos": 5,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-26",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 45
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.2,
     "golpe": 1.35,
-    "canais": 49
+    "canais": 55
    }
   ]
  },
@@ -1839,8 +1839,8 @@
   "id": 27,
   "nome": "Relógio",
   "arquivo": "animados/27.glb",
-  "kb": 814,
-  "triangulos": 67024,
+  "kb": 880,
+  "triangulos": 72630,
   "materiais": 1,
   "ossos": 54,
   "encaixes": [
@@ -1857,49 +1857,49 @@
     "movimento": "lobby-27",
     "segundos": 8,
     "golpe": null,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "entrada",
     "movimento": "enter-27",
     "segundos": 5,
     "golpe": null,
-    "canais": 62
+    "canais": 67
    },
    {
     "nome": "poder",
     "movimento": "poder-27",
     "segundos": 5.8,
     "golpe": 2.6,
-    "canais": 58
+    "canais": 63
    },
    {
     "nome": "travessura",
     "movimento": "prank-27",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 58
+    "canais": 64
    },
    {
     "nome": "vitoria",
     "movimento": "win-27",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 60
+    "canais": 65
    },
    {
     "nome": "impacto",
     "movimento": "brake-27",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 55
+    "canais": 62
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3.4,
     "golpe": 1.4,
-    "canais": 57
+    "canais": 62
    }
   ]
  },
@@ -1907,8 +1907,8 @@
   "id": 28,
   "nome": "Monarca",
   "arquivo": "animados/28.glb",
-  "kb": 868,
-  "triangulos": 84258,
+  "kb": 929,
+  "triangulos": 88580,
   "materiais": 1,
   "ossos": 45,
   "encaixes": [
@@ -1925,49 +1925,49 @@
     "movimento": "lobby-28",
     "segundos": 10,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "entrada",
     "movimento": "enter-28",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 54
+    "canais": 60
    },
    {
     "nome": "poder",
     "movimento": "poder-28",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "travessura",
     "movimento": "prank-28",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "vitoria",
     "movimento": "win-28",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-28",
     "segundos": 2,
     "golpe": null,
-    "canais": 48
+    "canais": 55
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.4,
     "golpe": 1.4,
-    "canais": 48
+    "canais": 54
    }
   ]
  },
@@ -1975,8 +1975,8 @@
   "id": 29,
   "nome": "Divindade",
   "arquivo": "animados/29.glb",
-  "kb": 946,
-  "triangulos": 85161,
+  "kb": 1007,
+  "triangulos": 89391,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -1993,49 +1993,49 @@
     "movimento": "lobby-29",
     "segundos": 10,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "entrada",
     "movimento": "enter-29",
     "segundos": 6,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "poder",
     "movimento": "poder-29",
     "segundos": 6,
     "golpe": 3,
-    "canais": 53
+    "canais": 58
    },
    {
     "nome": "travessura",
     "movimento": "prank-29",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "vitoria",
     "movimento": "win-29",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 52
+    "canais": 57
    },
    {
     "nome": "impacto",
     "movimento": "brake-29",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 47
+    "canais": 56
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.6,
-    "canais": 53
+    "canais": 58
    }
   ]
  },
@@ -2043,8 +2043,8 @@
   "id": 30,
   "nome": "Papoula",
   "arquivo": "animados/30.glb",
-  "kb": 913,
-  "triangulos": 80265,
+  "kb": 982,
+  "triangulos": 86643,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -2061,49 +2061,49 @@
     "movimento": "lobby-30",
     "segundos": 9,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "entrada",
     "movimento": "enter-30",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 52
+    "canais": 58
    },
    {
     "nome": "poder",
     "movimento": "poder-30",
     "segundos": 5.4,
     "golpe": 2.5,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "travessura",
     "movimento": "prank-30",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "vitoria",
     "movimento": "win-30",
     "segundos": 5,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-30",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.2,
     "golpe": 1.35,
-    "canais": 46
+    "canais": 52
    }
   ]
  },
@@ -2111,8 +2111,8 @@
   "id": 31,
   "nome": "Carnívora",
   "arquivo": "animados/31.glb",
-  "kb": 893,
-  "triangulos": 83806,
+  "kb": 968,
+  "triangulos": 90228,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -2129,49 +2129,49 @@
     "movimento": "lobby-31",
     "segundos": 8,
     "golpe": null,
-    "canais": 41
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-31",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-31",
     "segundos": 5.2,
     "golpe": 2.4,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-31",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-31",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "impacto",
     "movimento": "brake-31",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3,
     "golpe": 1.25,
-    "canais": 44
+    "canais": 49
    }
   ]
  },
@@ -2179,8 +2179,8 @@
   "id": 32,
   "nome": "Micélio",
   "arquivo": "animados/32.glb",
-  "kb": 647,
-  "triangulos": 54822,
+  "kb": 696,
+  "triangulos": 57776,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -2197,49 +2197,49 @@
     "movimento": "lobby-32",
     "segundos": 8,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-32",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-32",
     "segundos": 5.2,
     "golpe": 2.4,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-32",
     "segundos": 4,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-32",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "impacto",
     "movimento": "brake-32",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3,
     "golpe": 1.3,
-    "canais": 46
+    "canais": 51
    }
   ]
  },
@@ -2247,8 +2247,8 @@
   "id": 33,
   "nome": "Estiagem",
   "arquivo": "animados/33.glb",
-  "kb": 791,
-  "triangulos": 78176,
+  "kb": 843,
+  "triangulos": 81412,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -2265,49 +2265,49 @@
     "movimento": "lobby-33",
     "segundos": 9,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-33",
     "segundos": 5,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "poder",
     "movimento": "poder-33",
     "segundos": 5.4,
     "golpe": 2.6,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "travessura",
     "movimento": "prank-33",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "vitoria",
     "movimento": "win-33",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "impacto",
     "movimento": "brake-33",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 42
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.2,
     "golpe": 1.4,
-    "canais": 44
+    "canais": 50
    }
   ]
  },
@@ -2315,8 +2315,8 @@
   "id": 34,
   "nome": "Toxic",
   "arquivo": "animados/34.glb",
-  "kb": 655,
-  "triangulos": 66168,
+  "kb": 726,
+  "triangulos": 72476,
   "materiais": 2,
   "ossos": 38,
   "encaixes": [
@@ -2333,49 +2333,49 @@
     "movimento": "lobby-34",
     "segundos": 8,
     "golpe": null,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-34",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 51
    },
    {
     "nome": "poder",
     "movimento": "poder-34",
     "segundos": 5.4,
     "golpe": 2.5,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "travessura",
     "movimento": "prank-34",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "vitoria",
     "movimento": "win-34",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "impacto",
     "movimento": "brake-34",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 40
+    "canais": 45
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.2,
     "golpe": 1.35,
-    "canais": 41
+    "canais": 45
    }
   ]
  },
@@ -2383,8 +2383,8 @@
   "id": 35,
   "nome": "Sintonia",
   "arquivo": "animados/35.glb",
-  "kb": 619,
-  "triangulos": 58060,
+  "kb": 666,
+  "triangulos": 60638,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -2401,49 +2401,49 @@
     "movimento": "lobby-35",
     "segundos": 5.7,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-35",
     "segundos": 4.3,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-35",
     "segundos": 4.83,
     "golpe": 2.321,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-35",
     "segundos": 3.93,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-35",
     "segundos": 4.3,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "impacto",
     "movimento": "brake-35",
     "segundos": 1.53,
     "golpe": null,
-    "canais": 43
+    "canais": 51
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 2.87,
     "golpe": 1.205,
-    "canais": 43
+    "canais": 49
    }
   ]
  },
@@ -2451,8 +2451,8 @@
   "id": 36,
   "nome": "Discoteca",
   "arquivo": "animados/36.glb",
-  "kb": 654,
-  "triangulos": 57531,
+  "kb": 712,
+  "triangulos": 62391,
   "materiais": 1,
   "ossos": 40,
   "encaixes": [
@@ -2469,49 +2469,49 @@
     "movimento": "lobby-36",
     "segundos": 4.17,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "entrada",
     "movimento": "enter-36",
     "segundos": 4.33,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-36",
     "segundos": 4.7,
     "golpe": 2.261,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-36",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-36",
     "segundos": 4.33,
     "golpe": null,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-36",
     "segundos": 1.47,
     "golpe": null,
-    "canais": 40
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 2.97,
     "golpe": 1.261,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -2519,8 +2519,8 @@
   "id": 37,
   "nome": "Lua nova",
   "arquivo": "animados/37.glb",
-  "kb": 637,
-  "triangulos": 39325,
+  "kb": 691,
+  "triangulos": 41315,
   "materiais": 1,
   "ossos": 40,
   "encaixes": [
@@ -2537,49 +2537,49 @@
     "movimento": "lobby-37",
     "segundos": 11.37,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "entrada",
     "movimento": "enter-37",
     "segundos": 6.83,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "poder",
     "movimento": "poder-37",
     "segundos": 6.83,
     "golpe": 3.409,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "travessura",
     "movimento": "prank-37",
     "segundos": 5.67,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "vitoria",
     "movimento": "win-37",
     "segundos": 6.37,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "impacto",
     "movimento": "brake-37",
     "segundos": 2.5,
     "golpe": null,
-    "canais": 44
+    "canais": 51
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.87,
     "golpe": 1.818,
-    "canais": 45
+    "canais": 51
    }
   ]
  },
@@ -2587,8 +2587,8 @@
   "id": 38,
   "nome": "Maestro",
   "arquivo": "animados/38.glb",
-  "kb": 755,
-  "triangulos": 62607,
+  "kb": 826,
+  "triangulos": 67985,
   "materiais": 1,
   "ossos": 47,
   "encaixes": [
@@ -2605,49 +2605,49 @@
     "movimento": "lobby-38",
     "segundos": 8.43,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "entrada",
     "movimento": "enter-38",
     "segundos": 5.27,
     "golpe": null,
-    "canais": 57
+    "canais": 62
    },
    {
     "nome": "poder",
     "movimento": "poder-38",
     "segundos": 6.1,
     "golpe": 2.947,
-    "canais": 52
+    "canais": 57
    },
    {
     "nome": "travessura",
     "movimento": "prank-38",
     "segundos": 4.83,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "vitoria",
     "movimento": "win-38",
     "segundos": 5.27,
     "golpe": null,
-    "canais": 53
+    "canais": 59
    },
    {
     "nome": "impacto",
     "movimento": "brake-38",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 50
+    "canais": 57
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.57,
     "golpe": 1.579,
-    "canais": 51
+    "canais": 56
    }
   ]
  },
@@ -2655,8 +2655,8 @@
   "id": 39,
   "nome": "Fole",
   "arquivo": "animados/39.glb",
-  "kb": 661,
-  "triangulos": 63176,
+  "kb": 712,
+  "triangulos": 66324,
   "materiais": 1,
   "ossos": 40,
   "encaixes": [
@@ -2673,49 +2673,49 @@
     "movimento": "lobby-39",
     "segundos": 6,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-39",
     "segundos": 5,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "poder",
     "movimento": "poder-39",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-39",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "vitoria",
     "movimento": "win-39",
     "segundos": 5,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-39",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 40
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.4,
     "golpe": 1.4,
-    "canais": 42
+    "canais": 47
    }
   ]
  },
@@ -2723,8 +2723,8 @@
   "id": 40,
   "nome": "Ponto X",
   "arquivo": "animados/40.glb",
-  "kb": 741,
-  "triangulos": 69887,
+  "kb": 823,
+  "triangulos": 77801,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -2741,49 +2741,49 @@
     "movimento": "lobby-40",
     "segundos": 8,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-40",
     "segundos": 5,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "poder",
     "movimento": "poder-40",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-40",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-40",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "impacto",
     "movimento": "brake-40",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 39
+    "canais": 48
    },
    {
     "nome": "finalizacao",
     "movimento": "laco",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 45
+    "canais": 51
    }
   ]
  },
@@ -2791,8 +2791,8 @@
   "id": 41,
   "nome": "Colheita",
   "arquivo": "animados/41.glb",
-  "kb": 686,
-  "triangulos": 69218,
+  "kb": 736,
+  "triangulos": 71392,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -2809,49 +2809,49 @@
     "movimento": "lobby-41",
     "segundos": 9,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-41",
     "segundos": 5,
     "golpe": null,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "poder",
     "movimento": "poder-41",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-41",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-41",
     "segundos": 5,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-41",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 3.2,
     "golpe": 1.4,
-    "canais": 40
+    "canais": 45
    }
   ]
  },
@@ -2859,8 +2859,8 @@
   "id": 42,
   "nome": "Geada",
   "arquivo": "animados/42.glb",
-  "kb": 863,
-  "triangulos": 92434,
+  "kb": 931,
+  "triangulos": 98386,
   "materiais": 1,
   "ossos": 43,
   "encaixes": [
@@ -2877,49 +2877,49 @@
     "movimento": "lobby-42",
     "segundos": 10,
     "golpe": null,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "entrada",
     "movimento": "enter-42",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "poder",
     "movimento": "poder-42",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "travessura",
     "movimento": "prank-42",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "vitoria",
     "movimento": "win-42",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-42",
     "segundos": 2,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3.4,
     "golpe": 1.45,
-    "canais": 47
+    "canais": 52
    }
   ]
  },
@@ -2927,8 +2927,8 @@
   "id": 43,
   "nome": "Zero Absoluto",
   "arquivo": "animados/43.glb",
-  "kb": 577,
-  "triangulos": 20438,
+  "kb": 616,
+  "triangulos": 20366,
   "materiais": 1,
   "ossos": 35,
   "encaixes": [
@@ -2945,49 +2945,49 @@
     "movimento": "lobby-43",
     "segundos": 9,
     "golpe": null,
-    "canais": 42
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-43",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "poder",
     "movimento": "poder-43",
     "segundos": 6,
     "golpe": 3,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-43",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-43",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "impacto",
     "movimento": "brake-43",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 38
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -2995,8 +2995,8 @@
   "id": 44,
   "nome": "Revenant",
   "arquivo": "animados/44.glb",
-  "kb": 777,
-  "triangulos": 67398,
+  "kb": 835,
+  "triangulos": 69992,
   "materiais": 1,
   "ossos": 45,
   "encaixes": [
@@ -3013,49 +3013,49 @@
     "movimento": "lobby-44",
     "segundos": 8,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "entrada",
     "movimento": "enter-44",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 53
+    "canais": 59
    },
    {
     "nome": "poder",
     "movimento": "poder-44",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "travessura",
     "movimento": "prank-44",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "vitoria",
     "movimento": "win-44",
     "segundos": 5,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "impacto",
     "movimento": "brake-44",
     "segundos": 2,
     "golpe": null,
-    "canais": 45
+    "canais": 55
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 46
+    "canais": 52
    }
   ]
  },
@@ -3063,8 +3063,8 @@
   "id": 45,
   "nome": "Inkborn",
   "arquivo": "animados/45.glb",
-  "kb": 649,
-  "triangulos": 55288,
+  "kb": 710,
+  "triangulos": 59234,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -3081,49 +3081,49 @@
     "movimento": "lobby-45",
     "segundos": 8,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-45",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-45",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-45",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "vitoria",
     "movimento": "win-45",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-45",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 40
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.2,
     "golpe": 1.4,
-    "canais": 42
+    "canais": 48
    }
   ]
  },
@@ -3131,8 +3131,8 @@
   "id": 46,
   "nome": "Sketch",
   "arquivo": "animados/46.glb",
-  "kb": 764,
-  "triangulos": 83831,
+  "kb": 819,
+  "triangulos": 87001,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -3149,49 +3149,49 @@
     "movimento": "lobby-46",
     "segundos": 7.63,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-46",
     "segundos": 4.97,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-46",
     "segundos": 5.53,
     "golpe": 2.762,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-46",
     "segundos": 4.37,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-46",
     "segundos": 4.57,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-46",
     "segundos": 1.63,
     "golpe": null,
-    "canais": 41
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.23,
     "golpe": 1.524,
-    "canais": 40
+    "canais": 46
    }
   ]
  },
@@ -3199,8 +3199,8 @@
   "id": 47,
   "nome": "Toybox",
   "arquivo": "animados/47.glb",
-  "kb": 622,
-  "triangulos": 54891,
+  "kb": 676,
+  "triangulos": 58395,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -3217,49 +3217,49 @@
     "movimento": "lobby-47",
     "segundos": 7.2,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-47",
     "segundos": 5,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-47",
     "segundos": 5.4,
     "golpe": 2.5,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "travessura",
     "movimento": "prank-47",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "vitoria",
     "movimento": "win-47",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "impacto",
     "movimento": "brake-47",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.2,
     "golpe": 1.4,
-    "canais": 44
+    "canais": 49
    }
   ]
  },
@@ -3267,8 +3267,8 @@
   "id": 48,
   "nome": "Origami",
   "arquivo": "animados/48.glb",
-  "kb": 337,
-  "triangulos": 8115,
+  "kb": 364,
+  "triangulos": 8129,
   "materiais": 1,
   "ossos": 28,
   "encaixes": [
@@ -3285,49 +3285,49 @@
     "movimento": "lobby-48",
     "segundos": 8,
     "golpe": null,
-    "canais": 33
+    "canais": 37
    },
    {
     "nome": "entrada",
     "movimento": "enter-48",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 37
+    "canais": 41
    },
    {
     "nome": "poder",
     "movimento": "poder-48",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 33
+    "canais": 37
    },
    {
     "nome": "travessura",
     "movimento": "prank-48",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 35
+    "canais": 39
    },
    {
     "nome": "vitoria",
     "movimento": "win-48",
     "segundos": 5,
     "golpe": null,
-    "canais": 36
+    "canais": 40
    },
    {
     "nome": "impacto",
     "movimento": "brake-48",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 32
+    "canais": 38
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.2,
     "golpe": 1.4,
-    "canais": 33
+    "canais": 37
    }
   ]
  },
@@ -3335,8 +3335,8 @@
   "id": 49,
   "nome": "Pixel",
   "arquivo": "animados/49.glb",
-  "kb": 550,
-  "triangulos": 13402,
+  "kb": 570,
+  "triangulos": 13744,
   "materiais": 1,
   "ossos": 33,
   "encaixes": [
@@ -3353,49 +3353,49 @@
     "movimento": "lobby-49",
     "segundos": 5.47,
     "golpe": null,
-    "canais": 38
+    "canais": 40
    },
    {
     "nome": "entrada",
     "movimento": "enter-49",
     "segundos": 4.17,
     "golpe": null,
-    "canais": 42
+    "canais": 46
    },
    {
     "nome": "poder",
     "movimento": "poder-49",
     "segundos": 4.73,
     "golpe": 2.273,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "travessura",
     "movimento": "prank-49",
     "segundos": 3.83,
     "golpe": null,
-    "canais": 38
+    "canais": 40
    },
    {
     "nome": "vitoria",
     "movimento": "win-49",
     "segundos": 4.17,
     "golpe": null,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "impacto",
     "movimento": "brake-49",
     "segundos": 1.47,
     "golpe": null,
-    "canais": 36
+    "canais": 39
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 2.9,
     "golpe": 1.227,
-    "canais": 39
+    "canais": 43
    }
   ]
  },
@@ -3403,8 +3403,8 @@
   "id": 50,
   "nome": "Wild West",
   "arquivo": "animados/50.glb",
-  "kb": 772,
-  "triangulos": 76183,
+  "kb": 839,
+  "triangulos": 81905,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -3421,49 +3421,49 @@
     "movimento": "lobby-50",
     "segundos": 8,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "entrada",
     "movimento": "enter-50",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "poder",
     "movimento": "poder-50",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "travessura",
     "movimento": "prank-50",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "vitoria",
     "movimento": "win-50",
     "segundos": 5,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "impacto",
     "movimento": "brake-50",
     "segundos": 2,
     "golpe": null,
-    "canais": 43
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "laco",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 48
+    "canais": 54
    }
   ]
  },
@@ -3471,8 +3471,8 @@
   "id": 51,
   "nome": "Anúbis",
   "arquivo": "animados/51.glb",
-  "kb": 716,
-  "triangulos": 65126,
+  "kb": 765,
+  "triangulos": 67500,
   "materiais": 1,
   "ossos": 38,
   "encaixes": [
@@ -3489,49 +3489,49 @@
     "movimento": "lobby-51",
     "segundos": 10,
     "golpe": null,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-51",
     "segundos": 5.6,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "poder",
     "movimento": "poder-51",
     "segundos": 6,
     "golpe": 3,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "travessura",
     "movimento": "prank-51",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 39
+    "canais": 43
    },
    {
     "nome": "vitoria",
     "movimento": "win-51",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 42
+    "canais": 46
    },
    {
     "nome": "impacto",
     "movimento": "brake-51",
     "segundos": 2,
     "golpe": null,
-    "canais": 37
+    "canais": 43
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.8,
     "golpe": 1.8,
-    "canais": 40
+    "canais": 44
    }
   ]
  },
@@ -3539,8 +3539,8 @@
   "id": 52,
   "nome": "Extinção",
   "arquivo": "animados/52.glb",
-  "kb": 819,
-  "triangulos": 88168,
+  "kb": 945,
+  "triangulos": 106390,
   "materiais": 1,
   "ossos": 38,
   "encaixes": [
@@ -3557,49 +3557,49 @@
     "movimento": "lobby-52",
     "segundos": 8,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-52",
     "segundos": 5,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "poder",
     "movimento": "poder-52",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-52",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-52",
     "segundos": 5,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "impacto",
     "movimento": "brake-52",
     "segundos": 2.1,
     "golpe": null,
-    "canais": 40
+    "canais": 48
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 43
+    "canais": 48
    }
   ]
  },
@@ -3607,8 +3607,8 @@
   "id": 53,
   "nome": "Obsidiana",
   "arquivo": "animados/53.glb",
-  "kb": 457,
-  "triangulos": 26794,
+  "kb": 492,
+  "triangulos": 27212,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -3625,49 +3625,49 @@
     "movimento": "lobby-53",
     "segundos": 7,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-53",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "poder",
     "movimento": "poder-53",
     "segundos": 5.4,
     "golpe": 2.4,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-53",
     "segundos": 4.2,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-53",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "impacto",
     "movimento": "brake-53",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 39
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 3.2,
     "golpe": 1.3,
-    "canais": 44
+    "canais": 49
    }
   ]
  },
@@ -3675,8 +3675,8 @@
   "id": 54,
   "nome": "Escaravelho",
   "arquivo": "animados/54.glb",
-  "kb": 807,
-  "triangulos": 71366,
+  "kb": 858,
+  "triangulos": 74174,
   "materiais": 2,
   "ossos": 49,
   "encaixes": [
@@ -3693,49 +3693,49 @@
     "movimento": "lobby-54",
     "segundos": 8,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "entrada",
     "movimento": "enter-54",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 56
+    "canais": 61
    },
    {
     "nome": "poder",
     "movimento": "poder-54",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 52
+    "canais": 57
    },
    {
     "nome": "travessura",
     "movimento": "prank-54",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "vitoria",
     "movimento": "win-54",
     "segundos": 5,
     "golpe": null,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "impacto",
     "movimento": "brake-54",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.2,
     "golpe": 1.4,
-    "canais": 52
+    "canais": 57
    }
   ]
  },
@@ -3743,8 +3743,8 @@
   "id": 55,
   "nome": "Ás de paus",
   "arquivo": "animados/55.glb",
-  "kb": 658,
-  "triangulos": 60997,
+  "kb": 724,
+  "triangulos": 65619,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -3761,49 +3761,49 @@
     "movimento": "lobby-55",
     "segundos": 8,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "entrada",
     "movimento": "enter-55",
     "segundos": 5,
     "golpe": null,
-    "canais": 52
+    "canais": 58
    },
    {
     "nome": "poder",
     "movimento": "poder-55",
     "segundos": 5.6,
     "golpe": 2.6,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "travessura",
     "movimento": "prank-55",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "vitoria",
     "movimento": "win-55",
     "segundos": 5,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "impacto",
     "movimento": "brake-55",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 43
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 3.2,
     "golpe": 1.3,
-    "canais": 46
+    "canais": 52
    }
   ]
  },
@@ -3811,8 +3811,8 @@
   "id": 56,
   "nome": "Ópera",
   "arquivo": "animados/56.glb",
-  "kb": 923,
-  "triangulos": 85295,
+  "kb": 973,
+  "triangulos": 87931,
   "materiais": 1,
   "ossos": 43,
   "encaixes": [
@@ -3829,49 +3829,49 @@
     "movimento": "lobby-56",
     "segundos": 9,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-56",
     "segundos": 5.6,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "poder",
     "movimento": "poder-56",
     "segundos": 6,
     "golpe": 3,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-56",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "vitoria",
     "movimento": "win-56",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "impacto",
     "movimento": "brake-56",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 44
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 45
+    "canais": 50
    }
   ]
  },
@@ -3879,8 +3879,8 @@
   "id": 57,
   "nome": "Vazio",
   "arquivo": "animados/57.glb",
-  "kb": 734,
-  "triangulos": 71516,
+  "kb": 807,
+  "triangulos": 78378,
   "materiais": 1,
   "ossos": 40,
   "encaixes": [
@@ -3897,49 +3897,49 @@
     "movimento": "lobby-57",
     "segundos": 8.6,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "entrada",
     "movimento": "enter-57",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-57",
     "segundos": 5.8,
     "golpe": 2.7,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "travessura",
     "movimento": "prank-57",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 45
+    "canais": 51
    },
    {
     "nome": "vitoria",
     "movimento": "win-57",
     "segundos": 5,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-57",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 46
+    "canais": 51
    }
   ]
  },
@@ -3947,8 +3947,8 @@
   "id": 58,
   "nome": "Bufão",
   "arquivo": "animados/58.glb",
-  "kb": 858,
-  "triangulos": 63265,
+  "kb": 927,
+  "triangulos": 68575,
   "materiais": 1,
   "ossos": 51,
   "encaixes": [
@@ -3965,49 +3965,49 @@
     "movimento": "lobby-58",
     "segundos": 5.83,
     "golpe": null,
-    "canais": 52
+    "canais": 58
    },
    {
     "nome": "entrada",
     "movimento": "enter-58",
     "segundos": 4.53,
     "golpe": null,
-    "canais": 60
+    "canais": 66
    },
    {
     "nome": "poder",
     "movimento": "poder-58",
     "segundos": 4.9,
     "golpe": 2.364,
-    "canais": 58
+    "canais": 64
    },
    {
     "nome": "travessura",
     "movimento": "prank-58",
     "segundos": 4,
     "golpe": null,
-    "canais": 55
+    "canais": 61
    },
    {
     "nome": "vitoria",
     "movimento": "win-58",
     "segundos": 4.37,
     "golpe": null,
-    "canais": 55
+    "canais": 61
    },
    {
     "nome": "impacto",
     "movimento": "brake-58",
     "segundos": 1.53,
     "golpe": null,
-    "canais": 54
+    "canais": 61
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 2.9,
     "golpe": 1.273,
-    "canais": 53
+    "canais": 59
    }
   ]
  },
@@ -4015,8 +4015,8 @@
   "id": 59,
   "nome": "Dados",
   "arquivo": "animados/59.glb",
-  "kb": 752,
-  "triangulos": 81294,
+  "kb": 799,
+  "triangulos": 84868,
   "materiais": 2,
   "ossos": 39,
   "encaixes": [
@@ -4033,49 +4033,49 @@
     "movimento": "lobby-59",
     "segundos": 8,
     "golpe": null,
-    "canais": 39
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-59",
     "segundos": 5,
     "golpe": null,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "poder",
     "movimento": "poder-59",
     "segundos": 5.6,
     "golpe": 2.7,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "travessura",
     "movimento": "prank-59",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 42
+    "canais": 46
    },
    {
     "nome": "vitoria",
     "movimento": "win-59",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-59",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 43
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.2,
     "golpe": 1.45,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -4083,8 +4083,8 @@
   "id": 60,
   "nome": "Espectro",
   "arquivo": "animados/60.glb",
-  "kb": 684,
-  "triangulos": 38872,
+  "kb": 740,
+  "triangulos": 42686,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -4101,49 +4101,49 @@
     "movimento": "lobby-60",
     "segundos": 7.6,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "entrada",
     "movimento": "enter-60",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-60",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "travessura",
     "movimento": "prank-60",
     "segundos": 4.4,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "vitoria",
     "movimento": "win-60",
     "segundos": 5,
     "golpe": null,
-    "canais": 49
+    "canais": 54
    },
    {
     "nome": "impacto",
     "movimento": "brake-60",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 49
+    "canais": 54
    }
   ]
  },
@@ -4151,8 +4151,8 @@
   "id": 61,
   "nome": "Peste",
   "arquivo": "animados/61.glb",
-  "kb": 641,
-  "triangulos": 57110,
+  "kb": 676,
+  "triangulos": 61306,
   "materiais": 2,
   "ossos": 37,
   "encaixes": [
@@ -4169,49 +4169,49 @@
     "movimento": "lobby-61",
     "segundos": 9,
     "golpe": null,
-    "canais": 39
+    "canais": 40
    },
    {
     "nome": "entrada",
     "movimento": "enter-61",
     "segundos": 5,
     "golpe": null,
-    "canais": 45
+    "canais": 47
    },
    {
     "nome": "poder",
     "movimento": "poder-61",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 40
+    "canais": 41
    },
    {
     "nome": "travessura",
     "movimento": "prank-61",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 40
+    "canais": 42
    },
    {
     "nome": "vitoria",
     "movimento": "win-61",
     "segundos": 5,
     "golpe": null,
-    "canais": 42
+    "canais": 43
    },
    {
     "nome": "impacto",
     "movimento": "brake-61",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 37
+    "canais": 41
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 44
+    "canais": 45
    }
   ]
  },
@@ -4219,8 +4219,8 @@
   "id": 62,
   "nome": "Gárgula",
   "arquivo": "animados/62.glb",
-  "kb": 707,
-  "triangulos": 52838,
+  "kb": 751,
+  "triangulos": 55330,
   "materiais": 1,
   "ossos": 46,
   "encaixes": [
@@ -4237,49 +4237,49 @@
     "movimento": "lobby-62",
     "segundos": 10,
     "golpe": null,
-    "canais": 45
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-62",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 55
+    "canais": 59
    },
    {
     "nome": "poder",
     "movimento": "poder-62",
     "segundos": 5.8,
     "golpe": 2.7,
-    "canais": 50
+    "canais": 54
    },
    {
     "nome": "travessura",
     "movimento": "prank-62",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 47
+    "canais": 51
    },
    {
     "nome": "vitoria",
     "movimento": "win-62",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 49
+    "canais": 53
    },
    {
     "nome": "impacto",
     "movimento": "brake-62",
     "segundos": 2,
     "golpe": null,
-    "canais": 45
+    "canais": 52
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 48
+    "canais": 52
    }
   ]
  },
@@ -4287,8 +4287,8 @@
   "id": 63,
   "nome": "Conde",
   "arquivo": "animados/63.glb",
-  "kb": 772,
-  "triangulos": 64047,
+  "kb": 828,
+  "triangulos": 67453,
   "materiais": 1,
   "ossos": 45,
   "encaixes": [
@@ -4305,49 +4305,49 @@
     "movimento": "lobby-63",
     "segundos": 9,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "entrada",
     "movimento": "enter-63",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 55
+    "canais": 61
    },
    {
     "nome": "poder",
     "movimento": "poder-63",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "travessura",
     "movimento": "prank-63",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "vitoria",
     "movimento": "win-63",
     "segundos": 5,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "impacto",
     "movimento": "brake-63",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 49
+    "canais": 56
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 49
+    "canais": 55
    }
   ]
  },
@@ -4355,8 +4355,8 @@
   "id": 64,
   "nome": "Faroleiro",
   "arquivo": "animados/64.glb",
-  "kb": 790,
-  "triangulos": 82686,
+  "kb": 861,
+  "triangulos": 89398,
   "materiais": 2,
   "ossos": 40,
   "encaixes": [
@@ -4373,49 +4373,49 @@
     "movimento": "lobby-64",
     "segundos": 9,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "entrada",
     "movimento": "enter-64",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 51
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-64",
     "segundos": 5.8,
     "golpe": 2.7,
-    "canais": 44
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-64",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-64",
     "segundos": 5,
     "golpe": null,
-    "canais": 46
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-64",
     "segundos": 2,
     "golpe": null,
-    "canais": 43
+    "canais": 50
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 44
+    "canais": 48
    }
   ]
  },
@@ -4423,8 +4423,8 @@
   "id": 65,
   "nome": "Leão",
   "arquivo": "animados/65.glb",
-  "kb": 1021,
-  "triangulos": 110264,
+  "kb": 1082,
+  "triangulos": 114928,
   "materiais": 1,
   "ossos": 43,
   "encaixes": [
@@ -4441,49 +4441,49 @@
     "movimento": "lobby-65",
     "segundos": 9,
     "golpe": null,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "entrada",
     "movimento": "enter-65",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-65",
     "segundos": 5.8,
     "golpe": 2.7,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-65",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-65",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 47
+    "canais": 52
    },
    {
     "nome": "impacto",
     "movimento": "brake-65",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 44
+    "canais": 50
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.6,
     "golpe": 1.5,
-    "canais": 43
+    "canais": 48
    }
   ]
  },
@@ -4491,8 +4491,8 @@
   "id": 66,
   "nome": "Mariposa",
   "arquivo": "animados/66.glb",
-  "kb": 892,
-  "triangulos": 70196,
+  "kb": 949,
+  "triangulos": 73326,
   "materiais": 1,
   "ossos": 45,
   "encaixes": [
@@ -4509,49 +4509,49 @@
     "movimento": "lobby-66",
     "segundos": 8,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "entrada",
     "movimento": "enter-66",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 52
+    "canais": 57
    },
    {
     "nome": "poder",
     "movimento": "poder-66",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 52
+    "canais": 57
    },
    {
     "nome": "travessura",
     "movimento": "prank-66",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 52
+    "canais": 58
    },
    {
     "nome": "vitoria",
     "movimento": "win-66",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "impacto",
     "movimento": "brake-66",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 52
+    "canais": 57
    }
   ]
  },
@@ -4559,8 +4559,8 @@
   "id": 67,
   "nome": "Touro",
   "arquivo": "animados/67.glb",
-  "kb": 731,
-  "triangulos": 67480,
+  "kb": 789,
+  "triangulos": 71422,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -4577,49 +4577,49 @@
     "movimento": "lobby-67",
     "segundos": 9,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-67",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-67",
     "segundos": 6,
     "golpe": 2.8,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-67",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "vitoria",
     "movimento": "win-67",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "impacto",
     "movimento": "brake-67",
     "segundos": 2,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.6,
     "golpe": 1.5,
-    "canais": 43
+    "canais": 48
    }
   ]
  },
@@ -4627,8 +4627,8 @@
   "id": 68,
   "nome": "Fênix",
   "arquivo": "animados/68.glb",
-  "kb": 1284,
-  "triangulos": 84743,
+  "kb": 1344,
+  "triangulos": 86691,
   "materiais": 1,
   "ossos": 48,
   "encaixes": [
@@ -4645,49 +4645,49 @@
     "movimento": "lobby-68",
     "segundos": 7.4,
     "golpe": null,
-    "canais": 54
+    "canais": 59
    },
    {
     "nome": "entrada",
     "movimento": "enter-68",
     "segundos": 5.8,
     "golpe": null,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "poder",
     "movimento": "poder-68",
     "segundos": 6,
     "golpe": 2.9,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "travessura",
     "movimento": "prank-68",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 54
+    "canais": 60
    },
    {
     "nome": "vitoria",
     "movimento": "win-68",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 55
+    "canais": 60
    },
    {
     "nome": "impacto",
     "movimento": "brake-68",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 52
+    "canais": 59
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 55
+    "canais": 60
    }
   ]
  },
@@ -4695,8 +4695,8 @@
   "id": 69,
   "nome": "Serpente",
   "arquivo": "animados/69.glb",
-  "kb": 688,
-  "triangulos": 57110,
+  "kb": 738,
+  "triangulos": 59454,
   "materiais": 1,
   "ossos": 35,
   "encaixes": [
@@ -4713,49 +4713,49 @@
     "movimento": "lobby-69",
     "segundos": 8.4,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-69",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "poder",
     "movimento": "poder-69",
     "segundos": 6,
     "golpe": 2.9,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-69",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-69",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "impacto",
     "movimento": "brake-69",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "laco",
     "segundos": 3.6,
     "golpe": 1.5,
-    "canais": 42
+    "canais": 47
    }
   ]
  },
@@ -4763,8 +4763,8 @@
   "id": 70,
   "nome": "Ferreiro",
   "arquivo": "animados/70.glb",
-  "kb": 779,
-  "triangulos": 68350,
+  "kb": 831,
+  "triangulos": 71238,
   "materiais": 1,
   "ossos": 44,
   "encaixes": [
@@ -4781,49 +4781,49 @@
     "movimento": "lobby-70",
     "segundos": 8.4,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "entrada",
     "movimento": "enter-70",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 53
+    "canais": 59
    },
    {
     "nome": "poder",
     "movimento": "poder-70",
     "segundos": 6.2,
     "golpe": 3.35,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "travessura",
     "movimento": "prank-70",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 50
+    "canais": 56
    },
    {
     "nome": "vitoria",
     "movimento": "win-70",
     "segundos": 5,
     "golpe": null,
-    "canais": 49
+    "canais": 55
    },
    {
     "nome": "impacto",
     "movimento": "brake-70",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 46
+    "canais": 55
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 49
+    "canais": 55
    }
   ]
  },
@@ -4831,8 +4831,8 @@
   "id": 71,
   "nome": "Vulcão",
   "arquivo": "animados/71.glb",
-  "kb": 871,
-  "triangulos": 33152,
+  "kb": 943,
+  "triangulos": 36368,
   "materiais": 1,
   "ossos": 41,
   "encaixes": [
@@ -4849,49 +4849,49 @@
     "movimento": "lobby-71",
     "segundos": 10,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-71",
     "segundos": 5.8,
     "golpe": null,
-    "canais": 50
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-71",
     "segundos": 6.2,
     "golpe": 3,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-71",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "vitoria",
     "movimento": "win-71",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-71",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 40
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.8,
     "golpe": 1.7,
-    "canais": 45
+    "canais": 50
    }
   ]
  },
@@ -4899,8 +4899,8 @@
   "id": 72,
   "nome": "Alquimista",
   "arquivo": "animados/72.glb",
-  "kb": 687,
-  "triangulos": 62571,
+  "kb": 746,
+  "triangulos": 66109,
   "materiais": 2,
   "ossos": 39,
   "encaixes": [
@@ -4917,49 +4917,49 @@
     "movimento": "lobby-72",
     "segundos": 8.33,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-72",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-72",
     "segundos": 5.57,
     "golpe": 2.778,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-72",
     "segundos": 4.43,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "vitoria",
     "movimento": "win-72",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-72",
     "segundos": 1.77,
     "golpe": null,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3.33,
     "golpe": 1.481,
-    "canais": 40
+    "canais": 46
    }
   ]
  },
@@ -4967,8 +4967,8 @@
   "id": 73,
   "nome": "Aurora",
   "arquivo": "animados/73.glb",
-  "kb": 838,
-  "triangulos": 56309,
+  "kb": 895,
+  "triangulos": 58545,
   "materiais": 1,
   "ossos": 45,
   "encaixes": [
@@ -4985,49 +4985,49 @@
     "movimento": "lobby-73",
     "segundos": 8.4,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "entrada",
     "movimento": "enter-73",
     "segundos": 5.8,
     "golpe": null,
-    "canais": 56
+    "canais": 61
    },
    {
     "nome": "poder",
     "movimento": "poder-73",
     "segundos": 6,
     "golpe": 3,
-    "canais": 52
+    "canais": 57
    },
    {
     "nome": "travessura",
     "movimento": "prank-73",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 51
+    "canais": 57
    },
    {
     "nome": "vitoria",
     "movimento": "win-73",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "impacto",
     "movimento": "brake-73",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "finalizacao",
     "movimento": "laco",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 51
+    "canais": 56
    }
   ]
  },
@@ -5035,8 +5035,8 @@
   "id": 74,
   "nome": "Arquiteto",
   "arquivo": "animados/74.glb",
-  "kb": 475,
-  "triangulos": 33272,
+  "kb": 529,
+  "triangulos": 36372,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -5053,49 +5053,49 @@
     "movimento": "lobby-74",
     "segundos": 9.47,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-74",
     "segundos": 5.9,
     "golpe": null,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "poder",
     "movimento": "poder-74",
     "segundos": 6.73,
     "golpe": 3.368,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "travessura",
     "movimento": "prank-74",
     "segundos": 5.07,
     "golpe": null,
-    "canais": 42
+    "canais": 48
    },
    {
     "nome": "vitoria",
     "movimento": "win-74",
     "segundos": 5.7,
     "golpe": null,
-    "canais": 44
+    "canais": 49
    },
    {
     "nome": "impacto",
     "movimento": "brake-74",
     "segundos": 2,
     "golpe": null,
-    "canais": 40
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 4,
     "golpe": 1.684,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -5103,10 +5103,10 @@
   "id": 75,
   "nome": "Original",
   "arquivo": "animados/75.glb",
-  "kb": 639,
-  "triangulos": 48448,
+  "kb": 785,
+  "triangulos": 64342,
   "materiais": 1,
-  "ossos": 42,
+  "ossos": 44,
   "encaixes": [
    "handL",
    "handR",
@@ -5121,49 +5121,49 @@
     "movimento": "lobby-75",
     "segundos": 9,
     "golpe": null,
-    "canais": 44
+    "canais": 54
    },
    {
     "nome": "entrada",
     "movimento": "enter-75",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 49
+    "canais": 59
    },
    {
     "nome": "poder",
     "movimento": "poder-75",
     "segundos": 6,
     "golpe": 2.9,
-    "canais": 48
+    "canais": 58
    },
    {
     "nome": "travessura",
     "movimento": "prank-75",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 45
+    "canais": 55
    },
    {
     "nome": "vitoria",
     "movimento": "win-75",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 58
    },
    {
     "nome": "impacto",
     "movimento": "brake-75",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 47
+    "canais": 58
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.4,
     "golpe": 1.5,
-    "canais": 45
+    "canais": 55
    }
   ]
  },
@@ -5171,8 +5171,8 @@
   "id": 76,
   "nome": "Barbatana",
   "arquivo": "animados/76.glb",
-  "kb": 783,
-  "triangulos": 66937,
+  "kb": 832,
+  "triangulos": 69097,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -5189,49 +5189,49 @@
     "movimento": "lobby-76",
     "segundos": 9,
     "golpe": null,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "entrada",
     "movimento": "enter-76",
     "segundos": 5.6,
     "golpe": null,
-    "canais": 51
+    "canais": 56
    },
    {
     "nome": "poder",
     "movimento": "poder-76",
     "segundos": 6,
     "golpe": 3,
-    "canais": 45
+    "canais": 50
    },
    {
     "nome": "travessura",
     "movimento": "prank-76",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 46
+    "canais": 52
    },
    {
     "nome": "vitoria",
     "movimento": "win-76",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 46
+    "canais": 51
    },
    {
     "nome": "impacto",
     "movimento": "brake-76",
     "segundos": 2,
     "golpe": null,
-    "canais": 44
+    "canais": 51
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 45
+    "canais": 50
    }
   ]
  },
@@ -5239,8 +5239,8 @@
   "id": 77,
   "nome": "Glacê",
   "arquivo": "animados/77.glb",
-  "kb": 759,
-  "triangulos": 74864,
+  "kb": 825,
+  "triangulos": 80086,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -5257,49 +5257,49 @@
     "movimento": "lobby-77",
     "segundos": 7.03,
     "golpe": null,
-    "canais": 40
+    "canais": 46
    },
    {
     "nome": "entrada",
     "movimento": "enter-77",
     "segundos": 5,
     "golpe": null,
-    "canais": 48
+    "canais": 53
    },
    {
     "nome": "poder",
     "movimento": "poder-77",
     "segundos": 5.37,
     "golpe": 2.593,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "travessura",
     "movimento": "prank-77",
     "segundos": 4.43,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-77",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "impacto",
     "movimento": "brake-77",
     "segundos": 1.67,
     "golpe": null,
-    "canais": 43
+    "canais": 48
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.33,
     "golpe": 1.481,
-    "canais": 42
+    "canais": 47
    }
   ]
  },
@@ -5307,10 +5307,10 @@
   "id": 78,
   "nome": "Ferrão",
   "arquivo": "animados/78.glb",
-  "kb": 629,
-  "triangulos": 53151,
+  "kb": 598,
+  "triangulos": 54166,
   "materiais": 1,
-  "ossos": 29,
+  "ossos": 26,
   "encaixes": [
    "handL",
    "handR",
@@ -5325,49 +5325,49 @@
     "movimento": "lobby-78",
     "segundos": 8.6,
     "golpe": null,
-    "canais": 32
+    "canais": 35
    },
    {
     "nome": "entrada",
     "movimento": "enter-78",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 36
+    "canais": 40
    },
    {
     "nome": "poder",
     "movimento": "poder-78",
     "segundos": 5.8,
     "golpe": 2.8,
-    "canais": 34
+    "canais": 38
    },
    {
     "nome": "travessura",
     "movimento": "prank-78",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 31
+    "canais": 36
    },
    {
     "nome": "vitoria",
     "movimento": "win-78",
     "segundos": 5.2,
     "golpe": null,
-    "canais": 35
+    "canais": 39
    },
    {
     "nome": "impacto",
     "movimento": "brake-78",
     "segundos": 1.8,
     "golpe": null,
-    "canais": 33
+    "canais": 38
    },
    {
     "nome": "finalizacao",
     "movimento": "some",
     "segundos": 3.6,
     "golpe": 1.55,
-    "canais": 33
+    "canais": 37
    }
   ]
  },
@@ -5375,8 +5375,8 @@
   "id": 79,
   "nome": "Vitral",
   "arquivo": "animados/79.glb",
-  "kb": 683,
-  "triangulos": 40122,
+  "kb": 809,
+  "triangulos": 53502,
   "materiais": 1,
   "ossos": 34,
   "encaixes": [
@@ -5393,49 +5393,49 @@
     "movimento": "lobby-79",
     "segundos": 9,
     "golpe": null,
-    "canais": 39
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-79",
     "segundos": 5.8,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "poder",
     "movimento": "poder-79",
     "segundos": 6.2,
     "golpe": 3,
-    "canais": 40
+    "canais": 45
    },
    {
     "nome": "travessura",
     "movimento": "prank-79",
     "segundos": 4.6,
     "golpe": null,
-    "canais": 39
+    "canais": 45
    },
    {
     "nome": "vitoria",
     "movimento": "win-79",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "impacto",
     "movimento": "brake-79",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 40
+    "canais": 45
    },
    {
     "nome": "finalizacao",
     "movimento": "queima",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 41
+    "canais": 46
    }
   ]
  },
@@ -5443,10 +5443,10 @@
   "id": 80,
   "nome": "Demolidor",
   "arquivo": "animados/80.glb",
-  "kb": 444,
-  "triangulos": 37700,
+  "kb": 542,
+  "triangulos": 44082,
   "materiais": 1,
-  "ossos": 23,
+  "ossos": 28,
   "encaixes": [
    "handL",
    "handR",
@@ -5461,49 +5461,49 @@
     "movimento": "lobby-80",
     "segundos": 8.4,
     "golpe": null,
-    "canais": 23
+    "canais": 35
    },
    {
     "nome": "entrada",
     "movimento": "enter-80",
     "segundos": 5.6,
     "golpe": null,
-    "canais": 26
+    "canais": 38
    },
    {
     "nome": "poder",
     "movimento": "poder-80",
     "segundos": 6,
     "golpe": 3,
-    "canais": 23
+    "canais": 35
    },
    {
     "nome": "travessura",
     "movimento": "prank-80",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 22
+    "canais": 35
    },
    {
     "nome": "vitoria",
     "movimento": "win-80",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 23
+    "canais": 35
    },
    {
     "nome": "impacto",
     "movimento": "brake-80",
     "segundos": 2,
     "golpe": null,
-    "canais": 24
+    "canais": 36
    },
    {
     "nome": "finalizacao",
     "movimento": "esmaga",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 25
+    "canais": 37
    }
   ]
  },
@@ -5511,8 +5511,8 @@
   "id": 81,
   "nome": "Abóbora",
   "arquivo": "animados/81.glb",
-  "kb": 935,
-  "triangulos": 78048,
+  "kb": 980,
+  "triangulos": 80830,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -5529,49 +5529,49 @@
     "movimento": "lobby-81",
     "segundos": 8.4,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "entrada",
     "movimento": "enter-81",
     "segundos": 5.6,
     "golpe": null,
-    "canais": 51
+    "canais": 55
    },
    {
     "nome": "poder",
     "movimento": "poder-81",
     "segundos": 6,
     "golpe": 2.9,
-    "canais": 45
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-81",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-81",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 47
+    "canais": 51
    },
    {
     "nome": "impacto",
     "movimento": "brake-81",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 45
+    "canais": 49
    },
    {
     "nome": "finalizacao",
     "movimento": "corta",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 45
+    "canais": 49
    }
   ]
  },
@@ -5579,8 +5579,8 @@
   "id": 82,
   "nome": "Reverb",
   "arquivo": "animados/82.glb",
-  "kb": 679,
-  "triangulos": 61439,
+  "kb": 723,
+  "triangulos": 63315,
   "materiais": 1,
   "ossos": 39,
   "encaixes": [
@@ -5597,49 +5597,49 @@
     "movimento": "lobby-82",
     "segundos": 6.43,
     "golpe": null,
-    "canais": 39
+    "canais": 45
    },
    {
     "nome": "entrada",
     "movimento": "enter-82",
     "segundos": 4.83,
     "golpe": null,
-    "canais": 48
+    "canais": 54
    },
    {
     "nome": "poder",
     "movimento": "poder-82",
     "segundos": 5.37,
     "golpe": 2.679,
-    "canais": 43
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-82",
     "segundos": 4.3,
     "golpe": null,
-    "canais": 41
+    "canais": 47
    },
    {
     "nome": "vitoria",
     "movimento": "win-82",
     "segundos": 4.83,
     "golpe": null,
-    "canais": 47
+    "canais": 53
    },
    {
     "nome": "impacto",
     "movimento": "brake-82",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 41
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.2,
     "golpe": 1.429,
-    "canais": 43
+    "canais": 49
    }
   ]
  },
@@ -5647,8 +5647,8 @@
   "id": 83,
   "nome": "Florada",
   "arquivo": "animados/83.glb",
-  "kb": 1125,
-  "triangulos": 89668,
+  "kb": 1164,
+  "triangulos": 91448,
   "materiais": 1,
   "ossos": 36,
   "encaixes": [
@@ -5665,49 +5665,49 @@
     "movimento": "lobby-83",
     "segundos": 9.6,
     "golpe": null,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "entrada",
     "movimento": "enter-83",
     "segundos": 5.8,
     "golpe": null,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "poder",
     "movimento": "poder-83",
     "segundos": 6,
     "golpe": 2.9,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "travessura",
     "movimento": "prank-83",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "vitoria",
     "movimento": "win-83",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 42
+    "canais": 46
    },
    {
     "nome": "impacto",
     "movimento": "brake-83",
     "segundos": 2,
     "golpe": null,
-    "canais": 39
+    "canais": 46
    },
    {
     "nome": "finalizacao",
     "movimento": "voa",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 41
+    "canais": 45
    }
   ]
  },
@@ -5715,8 +5715,8 @@
   "id": 84,
   "nome": "Marfim",
   "arquivo": "animados/84.glb",
-  "kb": 814,
-  "triangulos": 71271,
+  "kb": 873,
+  "triangulos": 76117,
   "materiais": 1,
   "ossos": 42,
   "encaixes": [
@@ -5733,49 +5733,49 @@
     "movimento": "lobby-84",
     "segundos": 9.6,
     "golpe": null,
-    "canais": 41
+    "canais": 45
    },
    {
     "nome": "entrada",
     "movimento": "enter-84",
     "segundos": 5.8,
     "golpe": null,
-    "canais": 49
+    "canais": 53
    },
    {
     "nome": "poder",
     "movimento": "poder-84",
     "segundos": 6.2,
     "golpe": 3.1,
-    "canais": 45
+    "canais": 49
    },
    {
     "nome": "travessura",
     "movimento": "prank-84",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 40
+    "canais": 44
    },
    {
     "nome": "vitoria",
     "movimento": "win-84",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 43
+    "canais": 47
    },
    {
     "nome": "impacto",
     "movimento": "brake-84",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 42
+    "canais": 47
    },
    {
     "nome": "finalizacao",
     "movimento": "congela",
     "segundos": 3.8,
     "golpe": 1.7,
-    "canais": 44
+    "canais": 48
    }
   ]
  },
@@ -5783,8 +5783,8 @@
   "id": 85,
   "nome": "Miragem",
   "arquivo": "animados/85.glb",
-  "kb": 986,
-  "triangulos": 71144,
+  "kb": 1042,
+  "triangulos": 73658,
   "materiais": 1,
   "ossos": 51,
   "encaixes": [
@@ -5801,49 +5801,49 @@
     "movimento": "lobby-85",
     "segundos": 8.4,
     "golpe": null,
-    "canais": 57
+    "canais": 63
    },
    {
     "nome": "entrada",
     "movimento": "enter-85",
     "segundos": 6,
     "golpe": null,
-    "canais": 62
+    "canais": 68
    },
    {
     "nome": "poder",
     "movimento": "poder-85",
     "segundos": 6,
     "golpe": 3,
-    "canais": 58
+    "canais": 64
    },
    {
     "nome": "travessura",
     "movimento": "prank-85",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 61
+    "canais": 67
    },
    {
     "nome": "vitoria",
     "movimento": "win-85",
     "segundos": 5.4,
     "golpe": null,
-    "canais": 58
+    "canais": 64
    },
    {
     "nome": "impacto",
     "movimento": "brake-85",
     "segundos": 1.9,
     "golpe": null,
-    "canais": 57
+    "canais": 63
    },
    {
     "nome": "finalizacao",
     "movimento": "engole",
     "segundos": 3.6,
     "golpe": 1.6,
-    "canais": 57
+    "canais": 63
    }
   ]
  }

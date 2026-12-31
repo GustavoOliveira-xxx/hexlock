@@ -1,4 +1,4 @@
-// Regras do NightFliCK. Tudo é determinístico e por turno: o herói desliza, depois o mundo e os inimigos respondem.
+// Regras do WarloCK. Tudo é determinístico e por turno: o herói desliza, depois o mundo e os inimigos respondem.
 // O golpe acontece da casa anterior: quem derrota fica onde parou, ao lado do inimigo, e não entra na casa dele.
 // Piso: . livre  # obstáculo  R cristal  T trilho  c cipó  f gelo fino  o buraco  > < ^ v correnteza  1 2 portais  p porta aberta em jogada ímpar  q porta aberta em jogada par  b botão  x cortina fechada  y cortina aberta
 // k balde que anda uma casa  g chiclete que prende quem foge  L U N Z cordão que só abre num sentido (esquerda, cima, baixo, direita)  D porta que abre quando sobra um inimigo. F.moeda = casa da moeda. F.passa: quem foge e esbarra em outra Sombra passa o susto adiante

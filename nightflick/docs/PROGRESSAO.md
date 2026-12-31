@@ -1,6 +1,6 @@
 # Progressão, campanha e coleção
 
-Especificação vigente, versão 1. Substitui a proposta anterior de desbloqueio. Base: documento "Progressão, campanha e coleção de skins", de 30/12/2026. NightFliCK é nome de trabalho.
+Especificação vigente, versão 1. Substitui a proposta anterior de desbloqueio. Base: documento "Progressão, campanha e coleção de skins", de 30/12/2026. O jogo se chama WarloCK e a máquina se chama MorphPop.
 
 O que o jogo usa de verdade está em `src/web/colecao.js` (origens, custo e quantidades) e `src/web/progresso.js` (moedas, aberturas e gravação).
 

@@ -138,7 +138,7 @@ function fechaFase(F, s) {
 }
 $('ganhos').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'irEstreia') { mudar('colecao').then(() => abrirSkin()); return; } prog.equipar(+b.dataset.id); b.textContent = 'Equipped'; b.disabled = true; casa.heroi(); };
 // ---------- coleção
-let filtro = 'todas'; const FILTROS = [['todas', 'All', () => true], ['minhas', 'Mine', c => prog.tem(c.id)], ['campanha', 'Campaign', c => c.origem === 'CAMPAIGN'], ['gacha', 'Machine', c => c.origem === 'GACHA']];
+let filtro = 'todas'; const FILTROS = [['todas', 'All', () => true], ['minhas', 'Mine', c => prog.tem(c.id)], ['campanha', 'Campaign', c => c.origem === 'CAMPAIGN'], ['gacha', 'MorphPop', c => c.origem === 'GACHA']];
 const nomeMarco = c => `${MUNDOS[c.mundo - 1].nome}, level ${c.mundo}-${+c.fase.split('-')[1]}`;
 function comoGanha(i) { const c = CATALOGO[i], t = prog.tem(i); if (c.origem === 'DEFAULT') return 'Yours from the start.'; if (c.origem === 'CAMPAIGN') return t ? `Earned in ${nomeMarco(c)}.` : `Clear ${nomeMarco(c)}.`; return t ? `Its token came from the ${NOME_MAQUINA}.` : `Its token is inside the ${NOME_MAQUINA}.`; }
 $('filtros').innerHTML = FILTROS.map(([f, n]) => `<button id="filtro-${f}" data-f="${f}">${n}</button>`).join(''); $('filtros').onclick = e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.f; mostraColecao(); } };

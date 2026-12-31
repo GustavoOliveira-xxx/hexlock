@@ -13,7 +13,7 @@ export const SAIU = [
   ['Uma skin por mundo, na fase 12', 'Virou duas por mundo, nas fases 6 e 12.'],
   ['Ticket por Final Cut', 'Removido. A cena é só espetáculo.'],
 ];
-const DECIDIR = ['Qual vai ser o nome da moeda? Enquanto você não escolhe, o jogo diz só coin.', 'Qual vai ser o nome da máquina? Cast-O-Matic é nome de trabalho.'];
+const DECIDIR = ['Qual vai ser o nome da moeda? Enquanto você não escolhe, o jogo diz só coin.'];
 const DECIDIDO = ['As 20 skins da campanha e a ordem delas.', 'Duas skins fixas por mundo e uma moeda colecionável por fase.', 'Sem estrelas e sem nota por número de jogadas.', 'A Plot Twist abre depois do mundo 10. Neste protótipo ela abre depois do mundo 1, para dar para testar.', 'O gacha é uma máquina que entrega tokens. Pegou o token, o personagem é seu.'];
 export function montarProgressao({ $, dados, posicao, MUNDOS, demo, jogar, colecao, livre }) {
   const cara = (i, x = '') => `<li${x}><i class="tk" style="background-position:${posicao(i)}"></i><span lang="en">${dados[i].nome}</span></li>`;

@@ -31,7 +31,7 @@ Arquivos apagados: `src/web/desbloqueio.js`, `src/web/economia.js`, `src/build/e
 - 36 fases oficiais novas (2-01 a 4-12), uma moeda em cada, skins fixas nas fases 6 e 12. Os ensaios antigos desses mundos saíram.
 - Peças novas: segundo trilho, mala, catraca, trem expresso, regador e terra molhada, planta carnívora, pólen, cipó que cresce, balão, argola, cabines, algodão-doce, carrinho que repete a direção e o pódio.
 - Travamento do Play corrigido. Causa: uma jogada feita durante a animação era guardada e apagada no mesmo instante, e o jogo ficava esperando para sempre. Agora ela entra quando o turno acaba, e há uma rede de proteção que devolve o controle se uma animação falhar.
-- Gacha é a Cast-O-Matic (nome de trabalho): uma máquina própria do jogo, com dois rolos de filme que são os olhos e um tambor com um token por skin que falta. A skin é gravada antes de a manivela girar, e a cena pode ser pulada. Sem contagem regressiva, quase-acerto ou aposta de habilidade.
+- Gacha é a MorphPop: uma máquina própria do jogo, com dois rolos de filme que são os olhos e um tambor com um token por skin que falta. A skin é gravada antes de a manivela girar, e a cena pode ser pulada. Sem contagem regressiva, quase-acerto ou aposta de habilidade.
 - Ficha dos 86 personagens: título, história curta, item, poder, golpe final, do que gosta e o que detesta. Textos em `src/idioma/fichas-en.txt`.
 
 ## Testes rodados

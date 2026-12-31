@@ -1,6 +1,6 @@
-# NightFliCK: 86 skins, finalizações, inimigos, cenários e fases
+# WarloCK: 86 skins, finalizações, inimigos, cenários e fases
 
-- `dist/NightFliCK-offline.html`: protótipo com as oito abas em um único arquivo (cerca de 63 MB), abre sem internet.
+- `dist/WarloCK-offline.html`: protótipo com as oito abas em um único arquivo (cerca de 63 MB), abre sem internet.
 - `dist/animados/NN.glb`: skin com malha, esqueleto e sete animações. `dist/manifesto.json` descreve todas.
 - `dist/glb/NN.glb`: skin sem animação gravada, usada pela galeria (o movimento é calculado na página).
 - `dist/blender/`: cinco skins em `.blend`. As demais saem com os comandos abaixo.
@@ -11,7 +11,7 @@
 - `src/inimigos/`: os 14 inimigos e a gata Ticket (`dist/inimigos/`). `src/cenarios/`: os dez mundos (`dist/cenarios/`), montados por `src/web/cenario.js`.
 - `src/web/regras.js`: regras do jogo e resolvedor. `src/web/fases.js`: as 67 fases jogáveis (mundos 1 a 4 com 48, uma avançada e 18 ensaios). `src/web/jogo.js`: o jogo na tela. `src/web/textos.js`: textos das abas.
 - `src/web/cinema.js`: a cena Final Cut do último inimigo. `src/web/saque.js`: como cada skin pega o item. `src/web/plano.js`: o plano das 200 fases.
-- `src/web/maquina.js`: a Cast-O-Matic, máquina que entrega os tokens. `src/web/casa.js`: tela inicial e ingresso da fase. `src/web/identidade.js` e `identidade.css`: ícones, botões, íris e rebobinar. `src/web/corridas.js` e `auras.js`: corrida, aura e rastro de cada skin. `src/web/cena.js`, `cenas-*.js`, `palcos.js`: as 86 cenas finais. `src/web/tokens.html`, `src/build/tokens.mjs` e `tokens.py`: geram os tokens. `src/web/colecao.js`: origem das 86 skins, custo e quantidades. `src/web/progresso.js`: moedas, sorteio e gravação. `src/web/progressao.js`: a aba Progressão. Regras em `docs/PROGRESSAO.md`.
+- `src/web/maquina.js`: a MorphPop, máquina que entrega os tokens. `src/web/casa.js`: tela inicial e ingresso da fase. `src/web/identidade.js` e `identidade.css`: ícones, botões, íris e rebobinar. `src/web/corridas.js` e `auras.js`: corrida, aura e rastro de cada skin. `src/web/cena.js`, `cenas-*.js`, `palcos.js`: as 86 cenas finais. `src/web/tokens.html`, `src/build/tokens.mjs` e `tokens.py`: geram os tokens. `src/web/colecao.js`: origem das 86 skins, custo e quantidades. `src/web/progresso.js`: moedas, sorteio e gravação. `src/web/progressao.js`: a aba Progressão. Regras em `docs/PROGRESSAO.md`.
 - `src/idioma/`: nomes, golpes e onomatopeias em inglês. `src/idioma/fichas-en.txt` tem a ficha de cada personagem. `src/build/gerar.mjs`, `gerar1.mjs` e `gerar2.mjs` procuram fases novas e `src/build/montafases.mjs` monta o arquivo final.
 - `src/build/build.mjs` e `src/build/sets.mjs`: histórico. Não rode, sobrescrevem `dist/glb/`.
 - `docs/PROGRESSAO.md`, `docs/RELATORIO-PROGRESSAO.md`, `docs/MATRIZ-ORIGEM.md`, `docs/simulacao-economia.md`, `docs/solucoes.md`: regras, mudanças, origem das skins, contas e soluções das fases.

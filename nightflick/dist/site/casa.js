@@ -1,15 +1,16 @@
-// Antes da partida: a fachada do NightFliCK (tela inicial) e o ingresso da fase.
+// Antes da partida: a fachada do WarloCK (tela inicial) e o ingresso da fase.
 import { ICO, LOGO, iris, mola, faiscas, rebobinar } from './identidade.js'; import { bytes } from './look.js';
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, espera = t => new Promise(r => setTimeout(r, t)), dois = n => String(n).padStart(2, '0');
 // a versão de um arquivo só não tem endereço para a imagem: vira um endereço temporário
 const guarda = {}; export const imagem = u => guarda[u] ||= globalThis.NF_ARQUIVOS ? bytes(u).then(b => URL.createObjectURL(new Blob([b], { type: 'image/webp' }))) : Promise.resolve(u);
 export const tokenGrande = i => `tokens/${dois(i)}.webp`;
 export function montarCasa({ $, posicao, dados, FASES, MUNDOS, MARCO, INIMIGOS, lugarVil, lugarMundo, prog, numFase, proxima, mudar, mapa, colecao, maquina, jogar }) {
-  $('casa').innerHTML = `<h1 class="logo" aria-label="NightFliCK">${LOGO}</h1><button id="casaSai" class="bj mini ros" aria-label="Back to the gallery">${ICO.cortina}</button><span id="casaSaldo" class="saldo"></span>
+  $('casa').innerHTML = `<h1 class="logo" aria-label="WarloCK">${LOGO}</h1><button id="casaSai" class="bj mini ros" aria-label="Back to the gallery">${ICO.cortina}</button><span id="casaSaldo" class="saldo"></span>
 <button id="casaHeroi" aria-label="Change hero"><i class="tk" data-heroi></i><span><small>Tonight's star</small><b id="casaNome"></b></span></button>
 <button id="casaJoga" class="ingresso"><span class="ic1"><small>Now showing</small><b id="casaFase"></b><em id="casaFaseNome"></em></span><span class="ic2">${ICO.toca}<b>Play</b></span></button>
-<div id="casaDoca"><button id="casaMapa" class="bj ver">${ICO.ingressos}<b>Levels</b></button><button id="casaCol" class="bj our">${ICO.broche}<b>Tokens</b></button><button id="casaMaq" class="bj rox">${ICO.maquina}<b>Machine</b></button></div>`;
+<div id="casaDoca"><button id="casaMapa" class="bj ver">${ICO.ingressos}<b>Levels</b></button><button id="casaCol" class="bj our">${ICO.broche}<b>Tokens</b></button><button id="casaMaq" class="bj rox">${ICO.maquina}<b>MorphPop</b></button></div>`;
   $('ingresso').innerHTML = `<div id="bilhete"><div class="corpo"><i id="ingMundo"></i><small id="ingOnde"></small><b id="ingNum"></b><h2 id="ingNome"></h2><p id="ingNovo"></p><div class="ingLinha"><small>On stage</small><span id="ingVil"></span></div><div class="ingLinha"><small>You can win</small><span id="ingPremio"></span></div></div><div class="canhoto"><i class="tk" data-heroi></i><span><small>Starring</small><b id="ingHeroi"></b></span><button id="ingTroca" class="bj mini our" aria-label="Change hero">${ICO.vira}</button></div></div><div class="linha"><button id="ingVolta" class="bj faixa ros">${ICO.fecha}<b>Not now</b></button><button id="ingJoga" class="bj faixa ver grande">${ICO.toca}<b>Action!</b></button></div>`;
+  imagem('logo.webp').then(u => { document.querySelector('#casa .logoImg').src = u; });
   let fase = 0, saindo = false;
   const heroi = () => { const i = prog().equipada; for (const e of document.querySelectorAll('[data-heroi]')) e.style.backgroundPosition = posicao(i); $('casaNome').textContent = $('ingHeroi').textContent = dados[i].nome; };
   // o anel do token vira a porta por onde o herói sai
