@@ -4,7 +4,7 @@
 /** SecretSkinDefinition: id, skin, mascote, origem, estado (playable | in_development | planned), nome, pista, enigma, premio, vantagem, ficha */
 export const SECRETAS = [
   {
-    id: 'ck-secret-sentinela-001', skin: 86, mascote: 'ck-mascot-sentinela', origem: 'SECRET_CK', estado: 'playable', nome: 'Sentinela CK', nomeProvisorio: true,
+    id: 'ck-secret-sentinela-001', skin: 86, mascote: 'ck-mascot-sentinela', origem: 'SECRET_CK', estado: 'playable', nome: 'Sentinela CK',
     pista: { id: 'ck-clue-sentinela-001', depoisDe: '1-12', mundo: 1, permanente: true, onde: 'Look at the picture of World 1 on the level map. The old projector is still on.' },
     enigma: { id: 'ck-enigma-sentinela-001', modo: 'SECRET_PUZZLE', fase: 0, moedas: 0, verso: ['Six in the dark, one in the doorway.', 'Do not chase them. Let the V do it.'] },
     premio: { tipo: 'SKIN', skin: 86, unico: true, equipaNaHora: true }, vantagem: false,

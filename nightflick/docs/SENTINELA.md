@@ -1,10 +1,10 @@
 # Ficha de validação: Sentinela CK
 
-ID `ck-secret-sentinela-001`, skin 86. Situação: **revisada, falta a sua aprovação**. Nome provisório.
+ID `ck-secret-sentinela-001`, skin 86. Situação: **revisada, falta a sua aprovação**. Nome definitivo: **Sentinela CK**.
 
-## Direitos
+## Autoria
 
-O rosto, o elmo aberto, o reator no peito e a armadura branca com luz ciano lembram um personagem conhecido de terceiros. O próprio pacote pede que o responsável confirme os direitos. **Não lance antes de confirmar.** Se for preciso, dá para afastar a semelhança em outra rodada.
+Personagem criado e desenhado pelo Gustavo, conforme declarado por ele em 31/12/2026. Nome e desenho estão definidos. **Não alterar o personagem sem um pedido dele, nem no lançamento.**
 
 ## O que veio e o que mudou
 

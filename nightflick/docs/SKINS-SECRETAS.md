@@ -1,6 +1,6 @@
 # Skins Secretas CK
 
-Categoria permanente, separada das 86 skins regulares. Hoje tem uma skin jogável. **Nome, pista e enigma são propostas à espera de aprovação.**
+Categoria permanente, separada das 86 skins regulares. Hoje tem uma skin jogável. O nome, **Sentinela CK**, é definitivo. **Pista e enigma são propostas à espera de aprovação.**
 
 ## Como funciona
 
@@ -18,7 +18,6 @@ Antes da 1-12, a coleção mostra só uma silhueta. Não há nome, nem promessa 
 
 ## Proposta para avaliar
 
-- **Nome provisório:** Sentinela CK.
 - **Pista:** depois da 1-12, o projetor na figura do mundo 1, no mapa, continua ligado. A tela de vitória da 1-12 avisa que há algo no mapa. Tocar nele mostra o verso: "Six in the dark, one in the doorway. Do not chase them. Let the V do it." Há uma dica gratuita.
 - **Enigma CK-01, "First Light":** sete sombras e quatro cristais em forma de V. Seis caem com a luz refletida pelo V e só a última cai pelo golpe. Usa só peças que o mundo 1 já ensinou.
 

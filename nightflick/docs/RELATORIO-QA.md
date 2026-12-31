@@ -41,7 +41,6 @@ Rodada de 31/12/2026: polimento das 86, marca WarloCK, MorphPop e Skins Secretas
 - **Item encostando no corpo:** as pancadas de Comet e Harvest na corrida foram corrigidas. Restam toques abaixo de 0,05 em seis skins e um de 0,06 na travessura de Overclock, medidos contra um volume aproximado.
 - **Punhos:** 12 skins passam de 115 graus por um instante, quase sempre no primeiro quadro do freio.
 - **Progresso salvo:** fica só no navegador deste aparelho. Limpar os dados do site apaga tudo.
-- **Direitos da Sentinela CK:** o visual lembra um personagem de terceiros. Falta a confirmação do responsável antes de lançar.
 - **Pés:** em cinco skins (Kitsune, Micélio, Toxic, Inkborn e Pixel) a referência do pé desce até 0,16 abaixo do chão enquanto o corpo achata.
 - **Inspeção por quadros:** cada estado de ação foi visto em um quadro por skin, e alguns movimentos em sequência. Atravessamentos rápidos podem existir.
 - **Item e corpo:** medido contra um volume aproximado do corpo, a cada 1/30 s. Contato com roupa solta não entra na medida.
