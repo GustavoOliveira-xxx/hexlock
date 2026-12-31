@@ -9,7 +9,7 @@
 | Daily Show, presença diária | Removido |
 | Oito skins pagas e Director's Pass | Removidos. As oito passaram para o gacha gratuito |
 | Audition, skins por estrelas | Removida. Depois, as estrelas saíram do jogo inteiro |
-| Skins secretas | Removidas. Origem e prévia de todas ficam à vista |
+| Skins secretas | A ideia antiga foi removida. A categoria nova, Skins Secretas CK, é outra coisa e está em `SKINS-SECRETAS.md` |
 | Lançamento com 40 skins e 46 em eventos | Removido. As 86 entram juntas |
 | Uma skin por mundo, na fase 12 | Virou duas por mundo, nas fases 6 e 12 |
 | "+1 ticket" ao acertar o Final Cut | Removido |

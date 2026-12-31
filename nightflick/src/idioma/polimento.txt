@@ -1,0 +1,88 @@
+# id|o que mudou em malha e material no polimento WarloCK
+0|Cabeça única, com máscara, sorriso e queixo ligados ao pescoço; nuca fechada; luvas reesculpidas.
+1|Nuca com camadas de cabelo e laço, orelhas e brincos.
+2|Constelações e lua gravadas no chapéu e na nuca.
+3|Costeletas, orelhas e cabelo penteado sob o chapéu.
+4|Cabelo pintado, linha da mandíbula, dobradiça e orelha de madeira.
+5|Aerofólio, respiros, faixa e número no capacete.
+6|Cabeça nova, visor e mandíbula integrados à carcaça; mãos mecânicas reesculpidas.
+7|Aglomerado de cristal na nuca.
+8|Abas do nemes unidas atrás da cabeça.
+9|Arte lateral do gabinete, respiro, tomada e cabo na parte de trás.
+10|Fotóforos e guelras.
+11|Manchas, cristas e nadadeiras.
+12|Cabelo, nó da bandana, trança e costeletas.
+13|Cracas e anêmonas presas no elmo.
+14|Linhas de espuma e gotas correndo pela cabeça.
+15|Máscara e forro do elmo refeitos e ligados à cabeça; mãos reesculpidas.
+16|Laço de cordão e rebites atrás do elmo.
+17|Anéis nos chifres, pelo da bochecha e escamas até a nuca.
+18|Fita, pelagem branca e laranja na nuca e crista.
+19|Rachaduras de raio e nuvens em volta da cabeça.
+20|Parte de trás em cúpula, com lua e estrelas.
+21|Espiral e raios presos ao disco.
+22|Costuras, mangueiras e emblema da missão.
+23|Cabeça e órbitas refeitas como uma peça só; rosto legível no núcleo; mãos reesculpidas.
+24|Respiros e riscos de velocidade no capacete.
+25|Rachaduras de lava e musgo entre as pedras.
+26|Emendas douradas e pintura floral na porcelana.
+27|Aro da caixa, rebites, engrenagens e janela traseira.
+28|Laço e cachos da peruca.
+29|Trança em volta da cabeça, sob a auréola.
+30|Cabelo da nuca, sépalas e orelhas.
+31|Veias e espinhos.
+32|Cogumelos pequenos e esporos na nuca.
+33|Orelha, cabelo e cordão com pingente.
+34|Correias, fivela e selo de risco biológico.
+35|Painel traseiro, botões e cabo.
+36|Costeletas e cachos sob a cabeleira espelhada.
+37|Crateras e estrelas gravadas.
+38|Mechas da nuca, laço e orelhas.
+39|Correia do fole e parafusos.
+40|Cabelo de lã, coração e pontos de costura.
+41|Remendos e palha saindo das emendas.
+42|Floco bordado e barra de pele no capuz.
+43|Trincas de gelo e cristais na nuca.
+44|Remendo e pontos na costura do capuz.
+45|Pingos escorrendo e brilho de tinta fresca.
+46|Orelha desenhada e rabiscos na nuca.
+47|Alvo, orelhas e faixa de brinquedo.
+48|Crista dobrada em papel, com vinco.
+49|Franja de cabelo em cubos.
+50|Costeletas, orelha e trança.
+51|Anel e gema em disco na nuca.
+52|Cabeça e mandíbula refeitas, chifres saindo do crânio, rachaduras contínuas de magma; mãos reesculpidas.
+53|Rachaduras de lava por dentro da obsidiana.
+54|Emendas do casco e gema.
+55|Cabelo da nuca, broche de paus e orelhas.
+56|Cordão de cortina com pingentes.
+57|Cúpula em espiral nas costas da cabeça.
+58|Losangos, franja e laço.
+59|Nó da bandana e gemas nos cantos.
+60|Capuz costurado e corrente.
+61|Correias, fivelas e costura do couro.
+62|Brasas nas trincas, espinhos e musgo.
+63|Cabelo penteado para trás e fita.
+64|Cabelo longo da nuca e orelhas.
+65|Tranças na juba e joia.
+66|Faixa da nuca e gola de pelo.
+67|Trança da juba com anéis e cicatriz.
+68|Quatro camadas de penas na cabeça.
+69|Desenho de óculos da naja e crista.
+70|Orelhas, fivela e brincos.
+71|Lava escorrendo e pedras presas.
+72|Correia dos óculos, manchas e fios soltos.
+73|Cabelo em faixas de aurora e gema.
+74|Porta dos fundos, janelas e hera.
+75|Rosto, máscara e cabelo integrados à cabeça; mãos reesculpidas; voo com partida, planeio e parada.
+76|Cicatriz, manchas e nadadeira ligada ao crânio.
+77|Laço de fita e confeitos.
+78|Cabeça de escorpião nova, em uma peça só, com quelíceras e placas.
+79|Vitral continuado por toda a volta da cabeça, com chumbo.
+80|Cabine de escavadeira nova, com grade, faróis e escape.
+81|Cipós e folhas na nuca.
+82|Respiros, adesivos e tachas.
+83|Nós de madeira, musgo e flores.
+84|Tranças na pelagem e cristal de gelo.
+85|Nó do turbante e pontas soltas.
+86|Base enviada mantida: silhueta, paleta, rosto e reator. Placas facetadas viraram cascos lisos, rosto com pálpebras, olhos, sobrancelhas e boca separados, elmo fechado atrás, pernas com volume, aletas maiores e articuladas.

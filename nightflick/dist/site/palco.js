@@ -2,6 +2,9 @@
 import { T, lights } from './look.js'; import { Actor } from './motion.js'; import { Efeitos, eventos, ambiente } from './fx.js'; import { carregarFinal } from './final.js'; import { FINAIS } from './finais.js'; import { Aura, Rastro } from './auras.js';
 const { sin, cos, PI, min, max, abs, exp, tan } = Math, faixa = (t, a, b) => min(1, max(0, (t - a) / (b - a))), suave = u => u * u * (3 - 2 * u), DT = 1 / 60;
 const SOM_PODER = ["TA-DA!", "BLOOM!", "VWOOM!", "ACTION!", "TWANG!", "WHOOPS!", "BEWM!", "FSSSH!", "VUUM!", "PEW PEW!", "BLOOP!", "SQUISH!", "YARRR!", "SPLASH!", "KA-SPLASH!", "FWIP... SLASH!", "FWOOO!", "ROOOAR!", "FWOOSH!", "KRAKABOOM!", "LIGHTS OUT!", "SHINE!", "FLOAAAT...", "VWOOOM!", "WHEEEE!", "THOOM! KRAK!", "CLINK CLINK!", "TICK... TOCK!", "BY MY ORDER!", "HALLELUJAH!", "FLOOF!", "CHOMP!", "POOF POOF!", "PHEW...", "GLUB BOOM!", "WUB WUB WUB!", "DISCO!", "SHHH...", "FORTISSIMO!", "HOOONK!", "ZIIIP!", "REAP!", "BRRR!", "KRYSTAAAL!", "BOOOO!", "SPLOT!", "SCRIBBLE!", "TOY-OY-OING!", "FLIP FLAP!", "1UP!", "YEEE-HAW!", "JUDGED!", "KRAAACK!", "SLIM! SLAM!", "BZZZT!", "ALL IN!", "BRAVO!", "GONE!", "WHO, ME?", "DOUBLE SIX!", "WOOOO...", "PSSSST!", "KRASH!", "GOOD EVENING!", "LIGHT HO!", "RRROAAAR!", "FLAP FLAP!", "MOOOO!", "RISE!", "HISSSS...", "FORGED!", "KA-BOOM!", "POOF!", "FLOWWW!", "CLICK!", "JUSTICE!", "CHOMP!", "SWEET!", "CLACK CLACK!", "LIIIGHT!", "BEEP. CRUNCH!", "TRICK!", "WEEOOOW!", "BLOOM!", "BROOOM!", "YOUR WISH!"]; SOM_PODER[86] = 'FLUX!';
+// transições como acontecem no jogo: um estado entra no outro sem zerar a pose. s: segundos dos trechos que não têm duração própria
+export const SEQS = { chega: ['enter', 'idle'], corre: ['idle', 'dash', 'brake', 'idle'], bate: ['idle', 'dash', 'bump', 'idle'], usa: ['idle', 'power', 'idle'], brinca: ['idle', 'prank', 'idle'], vence: ['dash', 'fin', 'win', 'idle'] };
+const PASSO = { idle: 1.1, dash: .75 };
 export class Palco {
   constructor() {
     const c = this.cena = new T.Scene(); this.luz = lights(c, { r: 3.2 }); this.fx = new Efeitos(c); this.aura = new Aura(c); this.rastro = new Rastro(c, this.fx); this.h = new T.Group(); c.add(this.h); this.disco = this.pedestal(); c.add(this.disco); this.piso = this.ladrilhos(); this.piso.visible = false; c.add(this.piso);
@@ -20,16 +23,38 @@ export class Palco {
   // traz os adereços da finalização desta skin
   async preparar() { const id = this.a.info.id; if (this.propsId !== id) this.props = null; const p = await carregarFinal(id); if (this.a.info.id === id) { this.props = p; this.propsId = id; } return p; }
   // duração total do estado, já somando deslocamento ou reação do vilão
-  get dur() { const a = this.a, d = a.dur; if (this.estado === 'brake') return .62 + a_dur(a, 'brake') + .35; if (this.estado === 'run') return 5.2; if (this.estado === 'fin') return max(d, this.golpe + FINAIS[a.info.id].d + .35); return d; }
+  trecho(e) { const a = this.a; return PASSO[e] ?? (e === 'fin' ? max(a_dur(a, 'fin'), this.golpeEm() + FINAIS[a.info.id].d) : a_dur(a, e)); }
+  golpeEm() { a_dur(this.a, 'fin'); return this.a.state === 'fin' ? (this.a.clip.hit || 1.1) / (this.a.clip.free ? 1 : this.a.speed) : this.a._g.fin; }
+  get dur() { const a = this.a, d = a.dur; if (SEQS[this.estado]) return SEQS[this.estado].reduce((s, e) => s + this.trecho(e), 0); if (this.estado === 'bump') return .4 + a_dur(a, 'bump') + .3; if (this.estado === 'brake') return .62 + a_dur(a, 'brake') + .35; if (this.estado === 'run') return 5.2; if (this.estado === 'fin') return max(d, this.golpe + FINAIS[a.info.id].d + .35); return d; }
   tocar(estado) {
-    this.estado = estado; this.t = 0; this.fx.limpar(11 + (this.s.info.id || 0)); this.h.position.set(0, 0, 0); this.h.rotation.set(0, 0, 0); this.feito = {}; this.rastro.limpar(); const a = this.a; a.evt = null; a.time = 0;
+    if (SEQS[estado]) { this.a.state = null; for (const e of SEQS[estado]) this.trecho(e); } this.estado = estado; this.t = 0; this.fx.limpar(11 + (this.s.info.id || 0)); this.h.position.set(0, 0, 0); this.h.rotation.set(0, 0, 0); this.feito = {}; this.rastro.limpar(); const a = this.a; a.evt = null; a.time = 0;
     if (this.inimigo) { this.inimigo.voltar(); this.inimigo.g.visible = false; }
-    if (estado === 'run') { a.play('dash', true); this.pista(0); this.reset(); this.rastro.comecar(a, this.h); }
+    this.bloco && (this.bloco.visible = estado === 'bump' || estado === 'bate');
+    if (SEQS[estado]) this.sequencia(0, true); else if (estado === 'bump') { this.muro(); a.play('dash', true); this.h.rotation.y = PI / 2; this.h.position.x = -2.2; this.reset(); } else if (estado === 'run') { a.play('dash', true); this.pista(0); this.reset(); this.rastro.comecar(a, this.h); }
     else if (estado === 'brake') { this.a.play('dash', true); this.h.rotation.y = PI / 2; this.h.position.x = -3.4; this.reset(); }
     else if (estado === 'fin') { a.play('fin', false); this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.h.position.z = -.75; if (this.inimigo) { const e = this.inimigo; e.g.visible = true; e.g.position.set(0, 0, .9); e.g.rotation.y = PI - .5; e.a.time = 0; } }
     else { a.play(estado, estado === 'idle'); if (estado === 'enter') this.reset(); }
     this.a.update(DT);
   }
+  muro() { if (!this.bloco) { const m = this.bloco = new T.Mesh(new T.CapsuleGeometry(.3, .5, 6, 20), this.mAro); m.castShadow = true; m.position.set(1.02, .55, 0); this.cena.add(m); } this.bloco.visible = true; }
+  // um trecho da sequência: só troca a animação, sem zerar molas nem posição
+  sequencia(i, novo) {
+    const L = SEQS[this.estado], e = L[i], a = this.a, h = this.h, golpe = this.estado === 'vence'; this.sq = { i, e, t: 0, d: this.trecho(e), x: h.position.x, z: h.position.z, quer: 0 };
+    if (novo) { if (golpe) h.position.set(0, 0, -2.5); else if (L.includes('dash')) h.position.set(-1.05, 0, 0); if (golpe && this.inimigo) { const v = this.inimigo; v.g.visible = true; v.g.position.set(0, 0, .9); v.g.rotation.y = PI - .5; v.a.time = 0; } if (this.estado === 'bate') this.muro(); this.sq.x = h.position.x; this.sq.z = h.position.z; }
+    a.play(e, e === 'idle' || e === 'dash'); if (novo && e !== 'idle') this.reset(); if (e === 'fin') { this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.sq.d = this.trecho(e); }
+  }
+  passoSeq(dt) {
+    const L = SEQS[this.estado], h = this.h, a = this.a, em = this.em, fx = this.fx; let q = this.sq; q.t += dt; if (q.t >= q.d && q.i < L.length - 1) { this.sequencia(q.i + 1); q = this.sq; }
+    const u = min(1, q.t / q.d), lado = this.estado !== 'vence', antes = h.position.clone(), fimX = this.estado === 'bate' ? .28 : -.28;
+    if (q.e === 'dash') { const k = u * u * (1.6 - .6 * u); if (lado) h.position.x = q.x + (fimX - q.x) * k; else h.position.z = q.z + (-.75 - q.z) * k; }
+    else if (q.e === 'brake') h.position.x = q.x + .28 * (1 - exp(-q.t * 13)); else if (q.e === 'bump') h.position.x = q.x - .28 * (1 - exp(-q.t * 6));
+    if (q.e === 'brake' || q.e === 'bump') this.uma('tq' + q.i, () => { const s = q.e === 'bump' ? .75 : .1; fx.jato(new T.Vector3(s, q.e === 'bump' ? .8 : .08, 0), 'dust', ['#efe6d6', em[1] || em[0]], { n: 12, vel: 2.4, vida: .5, grav: .5, dir: new T.Vector3(q.e === 'bump' ? -1 : 1, .4, 0), abre: .6 }); this.fala(a.clip.som || 'TAC!', new T.Vector3(.9, 1.1, 0)); });
+    const prox = L[q.i + 1], vira = lado && (q.e === 'dash' || (q.e === 'idle' && prox === 'dash' && q.d - q.t < .22) || ((q.e === 'brake' || q.e === 'bump') && u < .55)), alvo = vira ? PI / 2 : 0; h.rotation.y += (alvo - h.rotation.y) * (1 - exp(-dt * (vira ? 22 : 7)));
+    if (q.e === 'fin') { const e = this.inimigo; if (e && q.t > this.golpe - .45) e.assustar(); if (q.t >= this.golpe) this.uma('golpe', () => { const p = new T.Vector3(0, .85, .9); if (e) e.finalizar(a.info.id, this.props, this.cena, { yaw: 0, plateia: 1.02, em, forma: this.forma, fx, fala: (x, y, f) => this.fala(x, y, f), heroi: a }); fx.jato(p, this.forma, em, { n: 18, vel: 3.8, vida: .8 }); fx.onda(new T.Vector3(0, .06, .9), em[0], { ate: 1.7 }); }); }
+    if (!lado && this.inimigo && !this.inimigo.fora) this.inimigo.passo(dt, true); return h.position.distanceTo(antes);
+  }
+  // termina a sequência respirando de onde está, sem recomeçar a pose
+  assentar() { this.estado = 'idle'; this.t = 0; if (this.bloco) this.bloco.visible = false; if (this.inimigo) this.inimigo.g.visible = false; }
   // pista: uma volta em círculo, para ver o ciclo da corrida, o rastro e a aura de todos os lados
   pista(t) { const w = t * 2 * PI / 2.6, R = 1.75, h = this.h, o = this._o ||= new T.Vector3(); o.copy(h.position); h.position.set(R * sin(w), 0, R * cos(w)); h.rotation.y = w + PI / 2; return min(.3, o.distanceTo(h.position)); }
   reset() { const a = this.a; for (const c in a.x) { a.x[c] = a.target(c, 0); a.v[c].fill(0); } for (const c of a.ch) for (const s of c.seg) s.cur = null; }
@@ -37,7 +62,8 @@ export class Palco {
   fala(txt, p, forte) { if (!this.mudo && this.texto) this.texto(txt, p, forte); }
   passo(dt, posar = true) {
     const a = this.a, fx = this.fx, em = this.em; this.t += dt; const t = this.t;
-    let andou = 0; if (this.estado === 'run') andou = this.pista(t);
+    let andou = 0; if (SEQS[this.estado]) andou = this.passoSeq(dt); else if (this.estado === 'run') andou = this.pista(t);
+    else if (this.estado === 'bump') { const p = .4; if (t < p) this.h.position.x = -2.2 + 2.48 * t / p; else { this.uma('bate', () => { a.play('bump', false); fx.jato(new T.Vector3(.75, .8, 0), 'dust', ['#efe6d6', em[1] || em[0]], { n: 14, vel: 2.6, vida: .5, grav: .5, dir: new T.Vector3(-1, .4, 0), abre: .7 }); this.fala(a.clip.som || 'TUM!', new T.Vector3(.9, 1.2, 0)); }); const u = t - p; this.h.position.x = .28 * exp(-u * 6); this.h.rotation.y = PI / 2 * (1 - suave(faixa(u, .55, 1.1))); } }
     else if (this.estado === 'brake') {
       const p = .62; if (t < p) { const u = t / p; this.h.position.x = -3.4 + 3.4 * u; this.h.position.y = 0; if (((t * 60) | 0) % 5 === 0) fx.jato(new T.Vector3(this.h.position.x - .4, .08, 0), 'dust', ['#efe6d6', em[1] || em[0]], { n: 2, vel: 1, vida: .45, grav: -.4, tam: .7, dir: new T.Vector3(-1, .4, 0), abre: .3 }); }
       else { this.uma('freio', () => { a.play('brake', false); fx.jato(new T.Vector3(.35, .08, 0), 'dust', ['#efe6d6', '#cfc4b4'], { n: 16, vel: 2.8, vida: .6, grav: .5, dir: new T.Vector3(1, .35, 0), abre: .55 }); fx.jato(new T.Vector3(.4, .1, 0), this.forma, em, { n: 9, vel: 2.6, vida: .8 }); fx.onda(new T.Vector3(.1, .05, 0), em[0], { ate: 1.3 }); this.fala(a.clip.som || 'TAC!', new T.Vector3(.9, .9, 0)); }); const u = t - p; this.h.position.x = .3 * (1 - exp(-u * 13)) * (1 - suave(faixa(u, .55, 1.15))); this.h.rotation.y = PI / 2 * (1 - suave(faixa(u, .85, 1.45))); }
@@ -67,4 +93,4 @@ export class Palco {
   girar(dx, dy) { if (this.jogo) return; if (!this.solta) { this.q.yaw = this.v.yaw; this.q.pitch = this.v.pitch; this.solta = true; } this.q.yaw -= dx * .009; this.q.pitch = min(1.25, max(-.35, this.q.pitch + dy * .006)); }
   zoom(f) { this.q.z = min(1.7, max(.3, this.q.z * f)); }
 }
-function a_dur(a, e) { if (a.state === e) return a.dur; const n = a.names()[e]; a._d ||= {}; return a._d[e] ||= (() => { const s = { c: a.clip, t: a.t, st: a.state, l: a.loop, tr: a.tr, dn: a.done, h: a.hit }; a.play(e); const d = a.dur; a.clip = s.c; a.t = s.t; a.state = s.st; a.loop = s.l; a.tr = s.tr; a.done = s.dn; a.hit = s.h; return d; })(); }
+function a_dur(a, e) { if (a.state === e) return a.dur; const n = a.names()[e]; a._d ||= {}; return a._d[e] ||= (() => { const s = { c: a.clip, t: a.t, st: a.state, l: a.loop, tr: a.tr, dn: a.done, h: a.hit }; a.play(e); const d = a.dur; (a._g ||= {})[e] = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); a.clip = s.c; a.t = s.t; a.state = s.st; a.loop = s.l; a.tr = s.tr; a.done = s.dn; a.hit = s.h; return d; })(); }

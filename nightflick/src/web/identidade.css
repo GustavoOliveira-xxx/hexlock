@@ -92,3 +92,5 @@ body.naMaquina #cena{background:radial-gradient(ellipse 75% 60% at 50% 42%,#ffb8
 @media(max-height:520px){#ganhos{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(100%,760px)!important;align-items:center}#ganhos>:only-child{grid-column:1/-1}#ganhos .bj{justify-self:center}#cena:has(#ganhos>:nth-child(3)) #fimToken{display:none!important}}
 @media(max-width:380px){#fimFase{padding-inline:12px!important}#fimFase .linha{gap:12px!important}#fimFase .linha .bj{padding-inline:8px 12px!important;gap:6px}}
 body.noEnigma[data-v=jogar] #cena{background:radial-gradient(ellipse 90% 60% at 50% 45%,#125a86,#0a2038 55%,#040a16)!important}body.noEnigma[data-v=jogar] #novo{background:#8fefff}
+
+#faseNum,#faseNome{text-shadow:0 0 3px #0a0a14,0 0 6px #0a0a14,0 0 12px #0a0a14,0 1px 2px #000}

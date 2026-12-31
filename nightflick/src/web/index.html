@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Galeria WarloCK</title>
-<meta name="claude:search" content="Protótipo 3D do WarloCK, um quebra-cabeça de deslizar, em oito abas: 86 skins, 86 finalizações e 86 cenas finais, 14 inimigos, 10 cenários, 67 fases jogáveis (os mundos 1 a 4 completos com moedas, uma fase avançada e 18 ensaios), um token redondo para cada personagem, a coleção com uma máquina de tokens gratuita e sem repetidas, o plano das 200 fases e a progressão das skins. A pessoa gira personagens, troca o inimigo de cada golpe final, vê maquetes vivas e joga com a skin escolhida. Visual de palco noturno colorido, com bonecos cartoon esculpidos. Outros nomes: galeria de personagens, seleção de skins, apresentação de jogo.">
+<meta name="claude:search" content="Protótipo 3D do WarloCK, quebra-cabeça de deslizar, em oito abas: 86 skins e 1 skin secreta ligada a um enigma, cada uma com finalização e cena final próprias, 14 inimigos, 10 cenários e 67 fases jogáveis. A coleção tem a MorphPop, máquina de tokens gratuita e sem repetidas. A pessoa gira e compara personagens, lê o registro de cada um, vê maquetes vivas e joga com a skin escolhida. Visual de palco noturno colorido, com bonecos cartoon esculpidos. Outros nomes: galeria de personagens, seleção de skins, apresentação de jogo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/WarloCK-AppIcon-192.png"><link rel="apple-touch-icon" href="icones/WarloCK-AppIcon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="WarloCK"><meta name="application-name" content="WarloCK">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@500;700&display=swap">
@@ -37,7 +37,7 @@ canvas:active{cursor:grabbing}
 #ficha b{font-weight:700}
 #foco{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
 #antes{position:absolute;left:24px;bottom:20px;margin:0;width:min(210px,34%);border-radius:16px;overflow:hidden;background:#0c1018}
-#antes div{aspect-ratio:210/240;background:url(antigas.webp) 0 0/1000% 900%}
+#antes div{aspect-ratio:210/240;background:url(anteriores.webp) 0 0/1000% 900%}#antes.rascunho div{background-image:url(antigas.webp)}#antes button{display:block;width:100%;padding:0;border-radius:0;background:none}#registro{max-height:150px;overflow:auto}#registro p{margin:0 0 8px}
 #antes figcaption{padding:8px 12px;font-size:14px}
 #aviso{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--creme);color:var(--tinta);border-radius:12px;padding:10px 16px;max-width:90%;text-align:center}
 body[data-v=jogar] #aviso,body[data-v=cenarios] #aviso{bottom:auto;top:14px;width:max-content}
@@ -252,7 +252,7 @@ body[data-v=colecao]{grid-template-rows:auto minmax(0,42fr) minmax(0,58fr)}body[
     <canvas id="tela" tabindex="0" aria-label="3D scene. Drag to rotate, scroll or pinch to zoom."></canvas>
     <div id="ficha"><h1 id="nome">86 skins in 3D</h1><p id="sobre">Every character has its own body and its own act.</p><p id="extra"></p><button id="verFicha2">Character card</button></div>
     <div id="foco" role="group" aria-label="Close-up"></div>
-    <figure id="antes" hidden><div></div><figcaption>Previous version</figcaption></figure>
+    <figure id="antes" hidden><button aria-describedby="antesQual"><div></div></button><figcaption id="antesQual"></figcaption></figure>
     <div id="painelJogo" hidden>
       <div id="topo"><button id="sair" class="bj mini ros" aria-label="Back to the lobby"></button><div><div id="faseNum"></div><div id="faseNome"></div><div id="novo"></div><div id="premio" hidden></div></div><button id="abreMapa" class="bj mini ver" aria-label="Choose a level"></button><div id="placa"><div id="alvos" role="img"></div><div id="moedaHud" hidden></div></div></div>
       <div id="pe"><p id="placar" role="status"></p><div id="cruz" role="group" aria-label="Directions"></div><div class="linha"><button id="volta" class="bj redondo rox"></button><button id="zera" class="bj redondo agu"></button><button id="ajuda" class="bj redondo ver"></button><button id="trocaSkin" class="bj redondo our"></button></div></div>
@@ -272,14 +272,15 @@ body[data-v=colecao]{grid-template-rows:auto minmax(0,42fr) minmax(0,58fr)}body[
       <div class="linha" id="linhaFinal" hidden><button id="verCena" class="forte">Watch the Final Cut</button><button id="denovo">Watch again</button><button id="antesSkin">Previous</button><button id="depoisSkin">Next</button><select id="alvo" aria-label="Enemy taking the hit"></select><button id="todosFinais" aria-pressed="false">Play them all</button></div>
       <div class="linha" id="linhaColecao" hidden><button id="equipa" class="forte">Equip</button><button id="verFicha">Card</button><button id="jogaColecao">Play</button><button id="verPoder">Power</button></div>
       <div class="linha" id="linhaTempo"><button id="toca" aria-pressed="false">Pause</button><input id="tempo" type="range" min="0" max="1" step="0.001" value="0" aria-label="Animation position"><select id="vel" aria-label="Speed"><option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select></div>
-      <div class="linha" id="opcoes"><button id="todas">See all 86</button><button id="repete" aria-pressed="false">Loop</button><button id="compara" aria-pressed="false">Compare with previous</button><button id="camJogo" aria-pressed="false">Game camera</button><button id="passa" aria-pressed="false">Parade</button></div>
+      <div class="linha" id="opcoes"><button id="todas">See all 87</button><select id="seq" aria-label="Transitions between states"></select><button id="verRegistro" aria-pressed="false">Polish record</button><button id="repete" aria-pressed="false">Loop</button><button id="compara" aria-pressed="false">Compare</button><button id="camJogo" aria-pressed="false">Game camera</button><button id="passa" aria-pressed="false">Parade</button></div>
     </div>
+    <div id="registro" class="info" lang="pt-BR" hidden></div>
     <div id="painelVil" class="info" hidden><p><b>What it does</b><span id="vilFaz"></span></p><p><b>How to beat it</b><span id="vilVence"></span></p><div class="linha" id="vilEstados" role="group" aria-label="Enemy animations"></div></div>
     <div id="painelMundo" class="info" hidden><p><b id="mundoRegra"></b><span id="mundoComo"></span></p><p><b>Who shows up</b><span id="mundoQuem"></span></p><div class="linha"><select id="faseMundo" aria-label="Level shown"></select><button id="jogaMundo" class="forte">Play this level</button><button id="vistaJogo" aria-pressed="false">Game camera</button></div></div>
   </section>
 </main>
 <div id="cine" aria-hidden="true"><div id="iris"></div><div id="anel"></div><div class="barra a"></div><div class="barra b"></div><div id="miraTexto">Close the iris on the gold ring<small>Tap anywhere, or press space</small></div><div id="titulo"><b>Final Cut!</b><span id="golpeNome"></span><p id="golpeQuem"></p></div><div id="clarao"></div></div>
-<aside class="lado" id="elenco" aria-label="Skins"><div id="busca"><h2><span id="conta">86 skins</span><button id="fecha">Close</button></h2><input id="procura" type="search" placeholder="Find a skin" aria-label="Find a skin"><select id="colecao" aria-label="Collection"><option value="">All collections</option></select></div><ul class="lista" id="lista"></ul></aside>
+<aside class="lado" id="elenco" aria-label="Skins"><div id="busca"><h2><span id="conta">87 skins</span><button id="fecha">Close</button></h2><input id="procura" type="search" placeholder="Find a skin" aria-label="Find a skin"><select id="colecao" aria-label="Collection"><option value="">All collections</option></select></div><ul class="lista" id="lista"></ul></aside>
 <aside class="lado" id="ladoVil" aria-label="Enemies" hidden><h2>14 enemies and a cat</h2><ul class="lista" id="listaVil"></ul></aside>
 <aside class="lado" id="ladoMundo" aria-label="Worlds" hidden><h2>10 worlds</h2><ul class="lista" id="listaMundo"></ul></aside>
 <aside class="lado" id="ladoColecao" aria-label="Collection" hidden><div id="cofre"><div class="linha"><h2>Collection</h2><span id="colTotal"></span></div><progress id="colBarra" max="86" value="1" aria-label="Skins collected"></progress><div id="bilheteria"><span id="saldo" class="saldo"></span><button id="abreSkin" class="bj ver"></button><p id="regraEstreia"></p></div><p id="painelSegredo" hidden></p><p id="demoAviso" hidden>Demo progress, not yours.<button id="demoSai">Back to mine</button></p><div id="filtros" class="linha" role="group" aria-label="Filter"></div></div><ul class="lista" id="listaColecao"></ul></aside>

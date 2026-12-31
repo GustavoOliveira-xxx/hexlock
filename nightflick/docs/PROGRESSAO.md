@@ -8,7 +8,8 @@ O que o jogo usa de verdade está em `src/web/colecao.js` (origens, custo e quan
 
 | Tema | Regra |
 |---|---|
-| Skins | 86: 1 padrão (Emerald), 20 da campanha, 65 do gacha gratuito. Tabela em `MATRIZ-ORIGEM.md` |
+| Skins regulares | 86: 1 padrão (Emerald), 20 da campanha, 65 do gacha gratuito. Tabela em `MATRIZ-ORIGEM.md` |
+| Skins secretas | 1, fora das 86, do sorteio e das moedas. Vem de um enigma. Regras em `SKINS-SECRETAS.md` |
 | Campanha principal | 10 mundos de 12 fases. Fases 6 e 12 entregam uma skin fixa na primeira vitória |
 | Campanha avançada | 10 mundos de 8 fases, permanente, aberta ao vencer o mundo 10 |
 | Moeda | Uma por fase, com ID próprio, 200 no total. Só vale se a fase for vencida com ela na mão |
@@ -26,6 +27,7 @@ Não existe farm, tarefa diária, compra, anúncio, passe, fragmento, repetida n
 - Fica no aparelho, em duas cópias alternadas com conferência. Se uma estragar, a outra vale.
 - O saldo não é guardado: é sempre moedas únicas menos o que foi gasto.
 - A abertura grava a skin e o gasto juntos, antes da animação. Fechar no meio mostra a mesma skin na volta. Se a gravação falhar, nada é gasto.
+- As skins secretas têm uma gaveta própria no mesmo save. Saves antigos continuam valendo, com o mesmo endereço de gravação do nome antigo do jogo.
 - O progresso da versão anterior (três fases do mundo 1) é aproveitado como fase vencida, sem criar moeda.
 - No protótipo é o navegador que guarda: limpar os dados do site apaga o progresso. Não há sincronização entre aparelhos.
 

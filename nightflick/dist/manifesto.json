@@ -5846,5 +5846,94 @@
     "canais": 63
    }
   ]
+ },
+ {
+  "id": 86,
+  "nome": "Sentinela CK",
+  "arquivo": "animados/86.glb",
+  "kb": 1050,
+  "triangulos": 111425,
+  "materiais": 1,
+  "ossos": 47,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": null,
+  "maoDoItem": null,
+  "animacoes": [
+   {
+    "nome": "Idle",
+    "movimento": "idle-86",
+    "segundos": 3,
+    "golpe": null,
+    "canais": 59
+   },
+   {
+    "nome": "Entrance",
+    "movimento": "enter-86",
+    "segundos": 2.2,
+    "golpe": null,
+    "canais": 60
+   },
+   {
+    "nome": "Power",
+    "movimento": "power-86",
+    "segundos": 1.65,
+    "golpe": 1,
+    "canais": 62
+   },
+   {
+    "nome": "Run",
+    "movimento": "run-86",
+    "segundos": 1.2,
+    "golpe": null,
+    "canais": 59
+   },
+   {
+    "nome": "Prank",
+    "movimento": "prank-86",
+    "segundos": 1.7,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "Victory",
+    "movimento": "win-86",
+    "segundos": 2.5,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "Impact",
+    "movimento": "bump-86",
+    "segundos": 0.8,
+    "golpe": null,
+    "canais": 60
+   },
+   {
+    "nome": "Finisher",
+    "movimento": "fin-86",
+    "segundos": 1.8,
+    "golpe": 0.95,
+    "canais": 60
+   },
+   {
+    "nome": "HoverStart",
+    "movimento": "run-86",
+    "segundos": 0.42,
+    "golpe": null,
+    "canais": 59
+   },
+   {
+    "nome": "HoverBrake",
+    "movimento": "brake-86",
+    "segundos": 0.48,
+    "golpe": null,
+    "canais": 60
+   }
+  ]
  }
 ]
