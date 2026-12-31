@@ -1,0 +1,114 @@
+// Trombada: o que cada personagem faz quando tenta ir para onde não dá. Nove maneiras de bater, e cada skin tem a sua com força, tempo e som próprios.
+import { lerAto } from './atos.js';
+const n = (x, k = 1) => +(x * k).toFixed(3);
+const JEITOS = {
+  // cara na parede, corpo achata, volta tonto
+  pasta: k => `|0 C.2|.07! B0,0,.14 C.12 H0,0,.1 q${n(1 - .3 * k)} L.6,1.5,.55,.4 R-.6,1.5,.55,.4 c1,1 N0,0,.05,-.2 *j:h:5:star *q:.05|.24 B0,0,.1 q${n(1 + .1 * k)}|.5 B0,0,-.1 C${n(-.28, k)} H0,-.06,-.06 L.75,1.0,.1 R-.75,1.0,.1 N0,0,0,-.25 q.97|.85 B0,0,-.06 C0,0,${n(.14, k)} N0,0,0,.1,.2,.2|1.12 C0,0,${n(-.1, k)} N0,0,0,.05,-.2,-.15`,
+  // segura com as duas mãos e empurra de volta
+  palmas: k => `|0 C.1|.09! L.36,1.42,.78,-1.2 R-.36,1.42,.78,-1.2 c1,1 C.24 H0,-.06,.08 B0,0,.08 N0,0,0,-.18 *k:f:.6 *q:.03|.4 C.3 H0,-.1,.04 q.95|.62! C-.12 B0,0,-.05 L.4,1.36,.7,-1.2 R-.4,1.36,.7,-1.2 q1.04|.95 C-.05`,
+  // ricocheteia, pula para trás e cai de pé
+  mola: k => `|0 C.15|.06! B0,0,.12 q.76 C.2 L.7,1.3,.3 R-.7,1.3,.3 c1,1 *j:c:6:star|.3 B0,${n(.42, k)},-.12,${n(-.35, k)} q1.12 l0,.1,.2 r0,.05,.3 L.95,1.6,-.1 R-.95,1.6,-.1 N0,0,0,-.1|.52! B0,0,-.06 q.8 H0,-.14 l0 r0 C.2 *p:b:7|.74 q1.05 H0,.01|.95 q1`,
+  // pesado: a parede é que sente
+  muro: k => `|0 C.14 H0,-.05|.1! B0,0,.1 C.3,-.45 H0,-.08,.1 N0,-.02,.03,.12 *q:${n(.1, k)} *p:f:9 *k:f:.8 q.95|.34 B0,0,.02 C.1,-.2|.6 C-.08 N0,0,0,-.14,.3|.95 N0,0,0,-.1,-.3`,
+  // máquina: tranco seco, recalcula em etapas
+  lata: k => `|0 C.05|.05! B0,0,.08 C.12 q.92 N0,-.03,0,.1 *j:c:5:spark *q:.04|.14- B0,0,-.08 C-.16 q1.02 N0,0,0,-.16|.4- C0,.3 N0,0,0,0,.5|.44- C0,.3 N0,0,0,0,.5|.62- C0,-.3 N0,0,0,0,-.5|.8- C0,-.3 N0,0,0,0,-.5|1- C0`,
+  // no ar: vira de costas, boia e se endireita
+  ar: k => `|0 B0,.05,.05,.2|.08! B0,.1,.12,.35 C.2 q.88 L.6,1.5,.5 R-.6,1.5,.5 c1,1 *k:f:.6|.36 B${n(.06, k)},.28,-.16,${n(-.6, k)},0,${n(.25, k)} L.9,1.4,-.2 R-.9,1.4,-.2 l0,.1,.25 r0,.05,.32 N0,0,0,.2|.75 B${n(-.05, k)},.12,-.05,.14,0,${n(-.12, k)} l0 r0|1.1 B0,0,0,0,0,0`,
+  // elegante: para com um dedo e ajeita a roupa
+  classe: k => `|0 C.05|.1! R-.22,1.45,.82,-1.3 c.3,.9 C.08,-.25 H0,-.02,.03 N0,.02,0,-.08,.1 *e:r:3|.45 R-.24,1.45,.78,-1.3 N0,.03,0,-.14,.45 C.02,-.2|.75! R-.28,1.18,.44,.2 c.7 C-.08 N0,.03,0,-.12,-.1|.92! R-.26,1.05,.46,.2|1.1 R-.28,1.2,.42,.2`,
+  // rodopia com o impacto e tenta fingir que foi de propósito
+  roda: k => `|0 C.1|.07! B0,0,.1 C.15 q.86 L.7,1.4,.4 R-.7,1.4,.4 c1,1 *j:c:6:star|.5 B0,.08,-.08,0,6.283 q1.04 L1.0,1.3,0 R-1.0,1.3,0|.7 B0,0,0,0,6.283,.12 H.05 C0,0,-.12|.9 B0,0,0,0,6.283,-.06 C0,0,.08 L.85,1.45,.25 R-.85,1.45,.25 N0,.02,0,-.14|1.1 B0,0,0,0,6.283`,
+  // leva o golpe na testa, segura a cabeça e bate o pé
+  testa: k => `|0 N0,0,.05,.2|.07! B0,0,.1 N0,-.03,.08,.28 C.16 q.94 *j:h:4:star *q:.03|.26 B0,0,-.08 N0,0,-.04,-.35 C-.2 R-.7,1.4,.3|.5 R-.24,1.95,.62,-1.2,.3 c.7 C.18 H0,-.08 N0,0,0,.18,0,.14 e.3,.7|.72 r0,.14,.12 R-.24,1.98,.62,-1.2,.3|.84! r0,0 q.96 *p:f:4|1.0 C.05`,
+};
+const D = { pasta: 1.4, palmas: 1.15, mola: 1.15, muro: 1.2, lata: 1.15, ar: 1.35, classe: 1.4, roda: 1.4, testa: 1.3 };
+// jeito, força, som
+const Q = `0 classe 1 AHEM
+1 classe 1.1 TSK
+2 roda .9 TWIRL
+3 lata 1 CLICK
+4 pasta 1.3 CLACK
+5 palmas 1.1 SKID
+6 lata 1.2 BZZT
+7 mola 1 TINK
+8 lata .8 CLANG
+9 pasta 1.2 BLIP
+10 ar .8 BLUB
+11 ar 1 SQUISH
+12 testa 1.1 ARRR
+13 palmas .9 CLACK
+14 ar 1.1 SPLOSH
+15 palmas .8 HMM
+16 muro 1 CLANK
+17 muro 1.1 GRRR
+18 mola 1.1 YIP
+19 roda 1.1 CRACKLE
+20 classe .9 HUSH
+21 mola 1.2 PING
+22 ar 1.1 THUNK
+23 ar .9 WARP
+24 mola 1.3 ZIP
+25 muro 1.4 THUD
+26 classe 1 PFFT
+27 lata 1.1 TOCK
+28 classe 1 HMPH
+29 ar .7 HUM
+30 testa .8 OOPS
+31 pasta 1.1 CHOMP
+32 mola .8 POOF
+33 testa 1 CREAK
+34 pasta 1.4 SPLAT
+35 palmas 1.2 SKRRT
+36 roda 1.2 WHOA
+37 ar .9 SHH
+38 testa 1 AGAIN
+39 mola 1.3 HONK
+40 pasta 1 FLOP
+41 roda .8 RUSTLE
+42 palmas .8 BRRR
+43 ar .8 CLINK
+44 pasta .9 UGH
+45 pasta 1.5 BLOT
+46 pasta 1.3 SMUDGE
+47 lata 1.2 CLONK
+48 mola .8 FOLD
+49 lata 1.3 BEEP
+50 testa 1 DANG
+51 classe .8 HALT
+52 muro 1.3 KRAK
+53 muro .9 CHIP
+54 testa 1.1 CLICK
+55 roda 1 BUST
+56 roda .9 GASP
+57 ar 1.1 VOID
+58 pasta 1.4 BOING
+59 mola 1.2 ROLL
+60 ar 1.2 BOO
+61 palmas .7 HMM
+62 muro 1.2 GRIND
+63 classe 1.1 BLEH
+64 testa .9 OOF
+65 palmas 1.2 GRR
+66 ar 1.1 FLIT
+67 muro 1.1 BUTT
+68 ar 1 FWOOM
+69 ar .9 HISS
+70 muro .9 CLANG
+71 muro 1.2 BUBBLE
+72 pasta 1.2 EUREKA
+73 ar .8 GLOW
+74 palmas 1 LEVEL
+75 mola 1.1 BONK
+76 testa 1.2 CHOMP
+77 pasta 1.3 SQUISH
+78 lata 1 TWANG
+79 palmas .7 TING
+80 lata 1.3 CLUNK
+81 mola 1.1 BONK
+82 roda 1.1 FEEDBACK
+83 roda .8 PETALS
+84 classe .8 REST
+85 ar 1 SHIMMER
+86 ar 1 CLANK`;
+export const BATIDAS = Object.fromEntries(Q.split('\n').map(l => { const [id, j, k, som] = l.split(' '); return [id, lerAto(`${D[j]} !${som} ` + JEITOS[j](+k))]; }));
+export const JEITO = Object.fromEntries(Q.split('\n').map(l => l.split(' ').slice(0, 2)));

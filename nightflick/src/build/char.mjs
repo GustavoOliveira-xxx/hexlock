@@ -43,24 +43,27 @@ export class Char{
  // a mão do item tem duas formas: punho (segurando) e aberta (item ainda não chegou ou foi solto); a atuação troca uma pela outra
  hand(side,kind,m,o={}){if(!this.done)this.fin();
   if(side==='L'&&kind==='fist'&&!o.bn&&!o.so){for(const n of ['fistL','maoL'])this.bone(n,this.J.handL,'handL',{rot:this.F.handL.clone()});this.oculto='maoL';const r=this.hand('L','fist',m,{...o,bn:'fistL'});const {fx,claw,rh,back,...q}=o;this.hand('L','open',m,{...q,bn:'maoL',back:back??.006,claw:claw||undefined,h:(o.h??.0105)*1.12});return r}
-  const h=o.s??this.hs,sg=side==='R'?1:-1,b=o.bn||'hand'+side,sq=o.sq??0,fr=o.fr??1,nf=o.n??3,xs=nf===3?[.084,0,-.084]:nf===4?[.093,.031,-.031,-.093]:[.06,-.06],rr=(nf===4?.041:nf===2?.066:.052)*fr;
+  // cinco volumes de verdade: palma que alarga nos nós, base do polegar, borda da palma, dedos de comprimentos diferentes que afinam até a ponta
+  const h=o.s??this.hs,sg=side==='R'?1:-1,b=o.bn||'hand'+side,sq=o.sq??0,fr=o.fr??1,nf=o.n??3,ab=nf===3?.0915:nf===4?.034:.066,xs=nf===3?[ab*fr,0,-ab*fr]:nf===4?[.099,.034,-.032,-.096]:[.064,-.064],rr=(nf===4?.0375:nf===2?.063:.0475)*fr;
+  const cm=nf===3?[.95,1.06,.87]:nf===4?[.93,1.06,.99,.79]:[1,.93],gr=nf===3?[1,1.03,.93]:nf===4?[1,1.02,.98,.86]:[1,.96];// comprimento e grossura de cada dedo
   const fl=f=>{f=sg<0?flipX(f):f;return Q.sc(f,h)},w=[b];let mesh,bk;const claws=[];
-  if(kind==='fist'){const rh=o.rh??.04,cy=.15,cz=.085,a=rh+rr*.96;
-   const pts=[[0,.17,-.03],[0,cy+a*.95,cz-.045],[0,cy+a*.93,cz+.045],[0,cy+a*.25,cz+a],[0,cy-a*.62,cz+a*.72],[0,cy-a*.85,cz+.005]];
-   const fs=xs.map((x,i)=>Tube(pts.map((p,j)=>[x*(1+.05*(j===2)),p[1]-(i===0||i===nf-1?.006:0),p[2],rr*(j===5?.86:j===2||j===3?1.04:1)]),4));
-   const palm=SU(.05,B(.128*fr,.095,.052,.045,0,.105,-.005),E(.1,.075,.055,-.02,.05,.035),Cap([0,-.05,0],[0,.03,0],.078,.092));
-   const fg=SU(.014,...fs);const th=Tube([[.085,.035,.015,.05*fr],[.142,.085,.075,.054*fr],[.128,.135,.148,.052*fr],[.055,.158,.197,.05*fr],[.012,.163,.203,.043*fr]],4);
-   mesh=SU(.012,SU(.03,palm,fg),th);bk=palm;
+  const palma=(z=0)=>SU(.045,Loft([[-.045,.078,.052,z],[.03,.094*(.5+.5*fr),.056,z],[.105,.124*fr,.055,z],[.155,.131*fr,.047,z],[.178,.118*fr,.034,z]],2.5,.02),at(rot(E(.05,.078,.044),0,0,-.5),.074*fr,.062,z+.03),E(.043,.07,.036,-.078*fr,.066,z+.024));
+  if(kind==='fist'){const rh=o.rh??.04,cy=.15,cz=.085,a=rh+rr*.98;
+   const pts=[[0,.165,-.03,1],[0,cy+a*.97,cz-.045,1.1],[0,cy+a*.95,cz+.045,.98],[0,cy+a*.34,cz+a*1.02,1.07],[0,cy-a*.36,cz+a*.93,.94],[0,cy-a*.82,cz+a*.42,.95],[0,cy-a*.84,cz-.005,.82]];
+   const fs=xs.map((x,i)=>Tube(pts.map((p,j)=>[x*(1+.05*(j===3)),p[1]-(cm[i]<.96?.007:0)-(cm[i]<.9?.006:0),p[2],rr*gr[i]*p[3]]),4));
+   const palm=SU(.04,B(.126*fr,.09,.05,.042,0,.1,-.005),E(.1*fr,.075,.055,-.02,.05,.035),at(rot(E(.046,.07,.05),0,0,-.45),.082*fr,.05,.03),Cap([0,-.05,0],[0,.03,0],.076,.09));
+   const fg=SU(.0075,...fs);const th=Tube([[.085*fr,.03,.012,.052*fr],[.138*fr,.075,.066,.05*fr],[.136*fr,.128,.138,.0535*fr],[.082*fr,.154,.186,.0455*fr],[.026*fr,.163,.205,.047*fr],[.004,.165,.206,.038*fr]],4);
+   mesh=SU(.009,SU(.022,palm,fg),th);bk=palm;
    if(o.claw)xs.forEach(x=>claws.push([Cap([x,cy-a*.75,cz+.02],[x,cy-a*.5,cz-.03],rr*.5,.008),b]))
-  }else{const cu=o.curl??1,sp=o.splay??1,L=o.len??1;const palm=SU(.05,SD(.06,B(.13*fr,.1,.052,.046,0,.1,0),S(.17,0,.12,.19)),E(.062,.075,.045,.075,.065,.02),Cap([0,-.05,0],[0,.03,0],.078,.092));
-   const fs=[];xs.forEach((x,i)=>{const a=-x*2.6*sp,c1=.2*cu,c2=.75*cu,c3=1.15*cu,l1=.105*L,l2=.085*L,l3=.055*L;const d=(c)=>[-sin(a)*cos(c),cos(a)*cos(c),sin(c)];const p0=[x*1.02,.165,-.004],p1=p0.map((v,k)=>v+d(c1)[k]*l1),p2=p1.map((v,k)=>v+d(c2)[k]*l2),p3=p2.map((v,k)=>v+d(c3)[k]*l3);
-     fs.push(Tube([[...p0,rr*.98],[...p1,rr*1.03],[...p2,rr],[...p3,rr*(o.claw?.72:.88)]],4));const nm=side+(i+1);const X=p=>{const v=V([p[0]*sg,p[1],p[2]].map(q=>q*h)).applyMatrix4(this.F[b]);return v.toArray()};
+  }else{const cu=o.curl??1,sp=o.splay??1,L=o.len??1;const palm=SU(.04,SD(.05,palma(),S(.15,.0,.115,.178)),Cap([0,-.05,0],[0,.03,0],.076,.088));
+   const fs=[];xs.forEach((x,i)=>{const a=-x*2.75*sp,c1=.2*cu,c2=.75*cu,c3=1.15*cu,K=L*cm[i],g=rr*gr[i],l1=.112*K,l2=.086*K,l3=.056*K;const d=(c)=>[-sin(a)*cos(c),cos(a)*cos(c),sin(c)];const p0=[x*1.0,.162-abs(x)*.12,-.006],p1=p0.map((v,k)=>v+d(c1)[k]*l1),p2=p1.map((v,k)=>v+d(c2)[k]*l2),p3=p2.map((v,k)=>v+d(c3)[k]*l3),mid=(q,u,t=.5)=>q.map((v,k)=>v+(u[k]-v)*t);
+     fs.push(Tube([[...p0,g*1.0],[...mid(p0,p1),g*.95],[...p1,g*1.04],[...mid(p1,p2),g*.9],[...p2,g*.95],[...mid(p2,p3,.55),g*.93],[...p3,g*(o.claw?.7:.76)]],3));const nm=side+(i+1);const X=p=>{const v=V([p[0]*sg,p[1],p[2]].map(q=>q*h)).applyMatrix4(this.F[b]);return v.toArray()};
      if(!o.rigid){this.bone(nm+'a',X(p0),b,{rot:this.F[b].clone().setPosition(V(X(p0)))});this.bone(nm+'b',X(p1),nm+'a',{rot:this.F[b].clone().setPosition(V(X(p1)))});this.seg[nm+'a']=[X(p0),X(p1)];this.seg[nm+'b']=[X(p1),X(p3)];w.push(nm+'a',nm+'b')}
-     if(o.claw)claws.push([Tube([[...p2,rr*.4],[...p3.map((v,k)=>v+d(c3)[k]*.02),rr*.6],[...p3.map((v,k)=>v+d(c3+.5)[k]*.085),.006]],4),o.rigid?b:nm+'b'])});
-   const t0=[.098,.06,.02],t1=[.182*(o.tw??1),.105,.055],t2=[.215*(o.tw??1),.17,.1];const th=Tube([[...t0,.052*fr],[...t1,.053*fr],[...t2,.044*fr]],5);
+     if(o.claw)claws.push([Tube([[...p2,g*.4],[...p3.map((v,k)=>v+d(c3)[k]*.02),g*.62],[...p3.map((v,k)=>v+d(c3+.5)[k]*.085),.006]],4),o.rigid?b:nm+'b'])});
+   const tw=o.tw??1,t0=[.094*fr,.05,.02],t1=[.17*tw*fr,.1,.052],t2=[.204*tw*fr,.176,.088];const th=Tube([[...t0,.054*fr],[.136*tw*fr,.072,.036,.049*fr],[...t1,.0515*fr],[.192*tw*fr,.138,.072,.0475*fr],[...t2,.0395*fr]],4);
    {const X=p=>V([p[0]*sg,p[1],p[2]].map(q=>q*h)).applyMatrix4(this.F[b]).toArray(),nm=side+'T';if(!o.rigid){this.bone(nm+'a',X(t0),b,{rot:this.F[b].clone().setPosition(V(X(t0)))});this.seg[nm+'a']=[X(t0),X(t2)];w.push(nm+'a')}
     if(o.claw)claws.push([Tube([[...t2,rr*.55],[.225,.235,.13,.006]],3),o.rigid?b:nm+'a'])}
-   mesh=SU(.03,palm,SU(.016,...fs),th);bk=palm}
+   mesh=SU(.02,palm,SU(.006,...fs),th);bk=palm}
   if(o.back!==0&&kind!=='x'){const g=o.back??.006;mesh=groove(mesh,(x,y,z)=>z>-.02||y<.06||y>.17?1:min(...(nf===3?[.042,-.042]:[0,.06,-.06]).map(q=>abs(x-q))),.008,g)}
   if(o.fx)mesh=o.fx(mesh);
   this.seg[b]=[this.J[b],V([0,.14*h,0]).applyMatrix4(this.F[b]).toArray()];

@@ -1,5 +1,5 @@
 // Monta uma skin sobre o projeto original: mesmo corpo, mesmas cores, volumes fundidos e resculpidos.
-import * as T from 'three';import * as Q from '../build/sdf.mjs';import {Char as Base,M} from '../build/char.mjs';import {chainLinks} from '../build/kits.mjs';import {pecas,funde,herda,O,ESC,ALTO} from './molde.mjs';
+import * as T from 'three';import * as Q from '../build/sdf.mjs';import {Char as Base,M} from '../build/char.mjs';import {chainLinks} from '../build/kits.mjs';import {pecas,funde,herda,O,ESC,ALTO} from './molde.mjs';import CABECAS from './cabecas.mjs';
 const {Tube,mk,at,SU,U,sc,flipX,lerp,ss}=Q;const {min,max,abs,hypot,exp,sin,round}=Math;
 const e=ESC,W3=(x,y,z)=>[x*e,y*e,z*e],hx=s=>[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)),lum=s=>{const [r,g,b]=hx(s);return (.3*r+.59*g+.11*b)/255},sat=s=>{const c=hx(s);return (max(...c)-min(...c))/(max(...c)||1)};
 const METAL=new Set(['f3ba52','505269','9e5426','819bb6','b6d6e9','596b83','556880','56617c','cf9d73']),LUZ=new Set(['fff6c9','fffafa','ffffff','f1fff9']),LACA=new Set(['090b16','09091a','0b0c21','0c142a','07071a','182c57','142340','16112d','040312']);
@@ -26,8 +26,8 @@ export class Molde extends Base{
   if(/^tail-?1/.test(g))return 'tail'+s;if(/^(thigh|shin)/.test(g))return 'leg'+s;if(/^foot/.test(g))return 'foot'+s;if(/^(arm|sleeve)/.test(g))return 'arm'+s;
   if(/^hat|^plume/.test(g))return this.id===23&&g[0]==='p'?'plume':'hat';if(/^head/.test(g))return 'head';
   if(m=g.match(/^(eye|brow)(-?1)/))return m[1]==='eye'?'eye'+s:'brow'+s;return g}
- monta(){const k=this.id,cfg=this.cfg,{P,papel}=pecas(k);this.papel=papel;this.junta();const B=new Map();const cor=O.gloveColors(k),vest=O.dressed(k)&&!cfg.pernasDele,bota=!cfg.botasDele&&(vest||[15,75,76,77,81,82].includes(k));this.vest=vest;
-  const vivo=P.filter(p=>!(vest&&/^(thigh|shin)/.test(p.group))&&!(bota&&/^foot/.test(p.group)&&(p.cam||p.m!=='f9edd1'||p.tam<.05))&&!(p.group==='head'&&p.b[4]<1.6)&&!/^(mist|spark|ember|finger|hand|chain)/.test(p.group)&&!(/^(thigh|shin|foot)/.test(p.group)&&p.cam&&!cfg.riscos)&&!(/^(arm|sleeve)/.test(p.group)&&(p.m==='9e5426'||p.m==='a86443'))&&!(cfg.tira&&cfg.tira(p)));
+ monta(){const k=this.id,cfg=this.cfg,cab=CABECAS[k],{P,papel}=pecas(k);this.papel=papel;this.junta();const B=new Map();const cor=O.gloveColors(k),vest=O.dressed(k)&&!cfg.pernasDele,bota=!cfg.botasDele&&(vest||[15,75,76,77,81,82].includes(k));this.vest=vest;
+  const vivo=P.filter(p=>!(vest&&/^(thigh|shin)/.test(p.group))&&!(bota&&/^foot/.test(p.group)&&(p.cam||p.m!=='f9edd1'||p.tam<.05))&&!(p.group==='head'&&p.b[4]<1.6)&&!/^(mist|spark|ember|finger|hand|chain)/.test(p.group)&&!(/^(thigh|shin|foot)/.test(p.group)&&p.cam&&!cfg.riscos)&&!(/^(arm|sleeve)/.test(p.group)&&(p.m==='9e5426'||p.m==='a86443'))&&!(cfg.tira&&cfg.tira(p))&&!(cab&&cab.tira(p)));
   for(const p of vivo){// linhas finas demais viram sujeira: saem ou ganham corpo
    if(p.cam){const r=max(...p.rai)/e;const lim=/^(head|hat|eye|mouth|brow|power|cane)/.test(p.group)?(cfg.linhaC??.0155):(cfg.linha??.0205);if(r<lim)continue}
    else if(p.tam<(cfg.miudo??.03)&&!/^(eye|mouth|pupil|power|cane)/.test(p.group))continue;
@@ -72,6 +72,7 @@ export class Molde extends Base{
   if(vest)this.legs(M.cloth('#'+(cfg.calca||papel.coat)),{r:[.198,.2,.168,.16],end:.17,folds:1.15,h:.0125});
   if(bota)this.botas(cor,papel);
   if(P.some(p=>p.group==='chain'&&p.m===papel.gold)&&!cfg.semCorrente){const l=[],pt=U(...peito);for(let j=0;j<2;j++)l.push(chainLinks(Array.from({length:9},(_,i)=>{const t=i/8,q=W3(.17+.89*t,2.41+.23*t-(.32+.175*j)*sin(Math.PI*t),.775-.165*t*t);q[2]=max(q[2],min(q[2]+.12,Q.surf(pt,q[0],q[1])+.012));return q}),.03,.0085));this.add(l[0],M.gold('#'+papel.gold),'chest',{world:1,h:.0075,err:.0022});this.add(l[1],M.gold('#'+papel.gold),'chest',{world:1,h:.0075,err:.0022})}
+  if(cab)cab.faz(this);
   if(cfg.luvas!==0)this.luvas(P);
   if(!cfg.semFio)this.wisp(M.glow('#'+papel.light,.9),0,{y0:-.04,y1:.36,r:.055,th:.034,n:3,tw:5.2});
   const sp={};for(const o of feitos){if(o==='dial')sp.dial=[0,0,.9];if(o==='orbitFace')sp.orbitFace=[0,0,-.8];if(o==='moon')sp.moon=[0,.8,0];if(o==='motor')sp.motor=[0,0,1.2];if(/^signal/.test(o));}
