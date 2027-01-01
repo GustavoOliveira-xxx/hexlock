@@ -27,6 +27,7 @@ const G = {
 // pl: rosto plano (o olhar desliza em vez de girar); ri: máscara rígida (boca mexe pouco)
 const R = (r, g, i, q, d, x = {}) => ({ r, g: g.split(' '), i, q, d, ...x });
 export const ROSTOS = {
+  53: R([1, 0, 1, 1, 0], 'varre pulsa dupla olha', 1.1, 2.0, 'aperta'), 55: R([1, 0, 1, 1, 0], 'olha dupla ceu espia', 1, 2.2, 'olha', { ri: 1 }), 63: R([.95, .03, 1, 1, 0], 'aperta varre espia', .8, 2.9, 'aperta', { ri: 1 }), 77: R([1, 0, 1, 1, 0], 'rosna aperta varre desdem', .7, 2.6, 'rosna', { ri: 1 }),
   0: R([.94, .03, 1, 1.02, .02], 'sorri espia pisca ri desdem', 1, 2.1, 'ri'), 1: R([.86, 0, 1, 1, .05], 'desdem pisca suspira sorri', .85, 2.8, 'desdem'), 2: R([1, -.04, 1, 1, 0], 'ceu pulsa sorri dupla', .8, 3, 'ceu'),
   3: R([1.04, 0, 1, 1, 0], 'susto olha espia dupla fala', 1.25, 1.5, 'susto'), 4: R([1, 0, 1, 1, .04], 'fala doido falha ri', 1.1, 1.8, 'doido'), 5: R([.9, .05, 1, 1, 0], 'aperta olha dupla rosna', .9, 2.2, 'aperta'),
   6: R([1, 0, 1, 1, 0], 'varre falha pulsa fala dupla', 1.1, 1.6, 'susto', { pl: 1 }), 7: R([1, 0, 1, 1, 0], 'pulsa varre aperta', .9, 2.7, 'aperta'), 8: R([.95, 0, 1, 1, 0], 'varre falha desdem', .8, 3, 'varre'),
@@ -43,15 +44,15 @@ export const ROSTOS = {
   42: R([.93, -.02, 1, 1, 0], 'suspira ceu sorri olha', .9, 2.7, 'suspira'), 43: R([.88, .04, 1, 1, 0], 'aperta varre desdem', .75, 3.4, 'aperta'), 44: R([.96, .04, 1, 1, .03], 'mastiga rosna doido sono', 1.1, 2, 'rosna'),
   46: R([1, 0, 1, 1, .03], 'falha olha susto fala', 1.15, 1.6, 'falha'), 47: R([1.02, 0, 1, 1, 0], 'varre dupla sorri fala', 1.1, 1.6, 'sorri'),
   48: R([1, 0, 1, 1, 0], 'dupla aperta olha', .85, 2.6, 'aperta'), 49: R([1, 0, 1, 1, 0], 'dupla falha varre susto', 1, 1.7, 'falha', { pl: 1 }), 50: R([.78, .03, 1, 1, .08], 'aperta mastiga espia desdem', .95, 2.7, 'aperta'),
-  51: R([.92, .03, 1, 1, 0], 'desdem aperta varre', .8, 3.1, 'aperta'), 52: R([.98, .05, 1, 1, 0], 'rosna mastiga aperta pulsa', 1.1, 2.1, 'rosna'), 53: R([.9, .05, 1, 1, 0], 'aperta espia rosna', .85, 2.9, 'aperta'),
-  55: R([.94, .02, 1, 1.02, .08], 'pisca ri espia sorri', 1.1, 1.7, 'sorri'), 56: R([1, 0, 1, 1, 0], 'suspira ri fala susto', 1, 2.1, 'fala', { ri: 1 }),
+  51: R([.92, .03, 1, 1, 0], 'desdem aperta varre', .8, 3.1, 'aperta'), 52: R([.98, .05, 1, 1, 0], 'rosna mastiga aperta pulsa', 1.1, 2.1, 'rosna'), 
+  56: R([1, 0, 1, 1, 0], 'suspira ri fala susto', 1, 2.1, 'fala', { ri: 1 }),
   57: R([.92, .04, 1, 1, 0], 'pulsa falha espia', .9, 2.9, 'pulsa'), 58: R([1, 0, 1, 1.03, .05], 'ri doido pisca sorri susto', 1.3, 1.1, 'doido'), 59: R([1, 0, 1, 1, 0], 'dupla susto sorri olha', 1.05, 1.8, 'susto', { pl: 1 }),
   60: R([1, -.05, 1, 1, 0], 'suspira susto pulsa sono', 1, 2.5, 'susto'), 61: R([.9, 0, 1, 1, 0], 'espia aperta', .8, 3, 'aperta'), 62: R([.86, .06, 1, 1, 0], 'sono rosna olha', .9, 3.4, 'rosna'),
-  63: R([.88, .04, 1, 1, .05], 'desdem ri aperta sorri', 1, 2.4, 'desdem'), 64: R([.92, 0, 1, 1, 0], 'olha aperta sono dupla', .95, 2.7, 'olha'), 
+  64: R([.92, 0, 1, 1, 0], 'olha aperta sono dupla', .95, 2.7, 'olha'), 
   66: R([1.04, -.03, 1, 1, 0], 'olha pulsa susto dupla', 1, 2, 'olha'), 67: R([.92, .08, 1, 1, 0], 'rosna aperta mastiga', 1.1, 2, 'rosna'), 68: R([.94, .05, 1, 1, 0], 'ceu rosna pulsa', .95, 2.5, 'pulsa'),
   70: R([.88, .04, 1, 1, .03], 'aperta suspira ri fala', 1, 2.3, 'aperta'), 71: R([1, .08, 1, 1, 0], 'rosna pulsa susto', 1.15, 1.8, 'rosna'),
   72: R([1.06, 0, 1, 1, .04], 'doido susto ri fala', 1.35, 1.2, 'doido'), 74: R([1, 0, 1, 1, 0], 'aperta varre fala olha', .9, 2.3, 'varre'),
-  75: R([.97, .03, 1, 1.03, .06], 'sorri pisca aperta ceu', 1.1, 2, 'aperta'), 76: R([.95, .06, 1, 1.02, 0], 'ri espia mastiga rosna', 1.1, 1.8, 'rosna'), 77: R([1.02, -.05, 1, 1.03, 0], 'sorri ri pisca susto', 1.2, 1.4, 'ri'),
+  75: R([.97, .03, 1, 1.03, .06], 'sorri pisca aperta ceu', 1.1, 2, 'aperta'), 76: R([.95, .06, 1, 1.02, 0], 'ri espia mastiga rosna', 1.1, 1.8, 'rosna'), 
   78: R([.92, .05, 1, 1, 0], 'varre aperta dupla', .95, 2.2, 'aperta'), 79: R([.95, -.02, 1, 1, 0], 'suspira ceu pulsa', .7, 3.3, 'ceu'), 80: R([.95, .06, 1, 1, 0], 'varre rosna pulsa', 1, 2.2, 'rosna'),
   81: R([1, .05, 1, 1.03, 0], 'ri pulsa espia', 1.1, 1.7, 'ri'), 
   84: R([.88, 0, 1, 1, 0], 'suspira olha sono', .85, 3.3, 'suspira'), 85: R([.9, .02, 1, 1, .06], 'desdem pisca pulsa sorri', 1, 2.3, 'desdem'),

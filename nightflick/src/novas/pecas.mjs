@@ -41,3 +41,13 @@ export const escama=(p,d,n,L,W,o={})=>{const V=v=>new T.Vector3(...v),D=V(d).nor
 export const fileiras=(c,r,rows,mats,add,o={})=>{rows.forEach(([th,n,a0,a1,L,W],j)=>{for(let i=0;i<n;i++){const a=n===1?(a0+a1)/2:lerp(a0,a1,(i+(o.alt&&j%2?.5:0))/(n-(o.alt&&j%2?0:1)||1)),st=sin(th),ct=cos(th),N=[st*sin(a),ct,st*cos(a)],p=[c[0]+r[0]*N[0],c[1]+r[1]*N[1],c[2]+r[2]*N[2]],d=[ct*sin(a),-st,ct*cos(a)],g=Q.hash(j*13+i),G=o.dir?o.dir(d,N,a,th):d;add(escama(p,G,[N[0]/r[0],N[1]/r[1],N[2]/r[2]],L*(.9+.2*g),W*(.94+.12*g),o.e),mats[(i*2+j)%mats.length],N,p)}})};
 // mesma pega da mão do item, do outro lado
 export const outraMao=(k,n)=>{const S_=new T.Matrix4().makeScale(-1,1,1),F=S_.clone().multiply(k.frame('item')).multiply(S_);k.bone(n,[F.elements[12],F.elements[13],F.elements[14]],'handR',{rot:F});return n};
+
+// alça do escudo: barra que passa por dentro do punho, presa ao disco por duas hastes
+export const alca=(k,m,lin,g=.24)=>{k.bone('alca',k.J.escudo,'escudo',{rot:k.F.escudo.clone()});k.add(Tube([[-.2,0,-.03,.028],[-.19,0,-g*.72,.03],[-.12,0,-g,.032],[.12,0,-g,.032],[.19,0,-g*.72,.03],[.2,0,-.03,.028]],4),m,'alca',{h:.0098});k.add([S(.04,-.2,0,-.05),S(.04,.2,0,-.05)],lin,'alca',{h:.0098})};
+// símbolo CK: C em arco e K de três traços, altura h; fl=-1 quando a skin é esculpida ao espelho
+export const CK=(h,x=0,y=0,fl=1,w=.1)=>t2(u2(stroke(rng(15,i=>{const a=.72+i/14*(2*PI-1.44);return [-.34+.4*cos(a),.46*sin(a)]}),w,1),stroke([[.2,-.46],[.2,.46]],w,1),stroke([[.62,.46],[.27,.0]],w,1),stroke([[.3,.05],[.64,-.46]],w,1)),x,y,0,h,fl);
+export const disco=(R,h,r=.01)=>rx(Cyl(R,h,r),PI/2),aro=(R,r)=>rx(Tor(R,r),PI/2);
+// emblema CK: aro, fundo e letras em relevo, virado para n
+export const selo=(k,add,p,R,m,o={})=>{const q=f=>P.olha(rx(f,-PI/2),p,o.n||[0,0,1]);add(q(SU(.008,disco(R*.95,o.e??.03,.01),at(aro(R,R*.14),0,0,.02))),m.aro,{h:.0098});add(q(at(disco(R*.86,.012,.004),0,0,(o.e??.03)+.006)),m.fundo,{h:.0098});add(q(at(Ext(CK(R*(o.t??1.0),-R*.07*(o.fl??1),0,o.fl??1,.1),.012,.004),0,0,(o.e??.03)+.02)),m.letra,{h:.0066,err:.0007})};
+// ponto a caminho de dois pontos
+export const meio=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));

@@ -1,6 +1,10 @@
 // Ficha de origem das skins trocadas (mesmo ID, coleção e raridade de quem estava no lugar) e das seis novas (94 a 99). Entra por cima de docs/catalogo-origem.json.
 // Comet (24) e Aurora (73) continuam as mesmas personagens: só o registro do que preservar muda.
 export const TROCAS={
+53:{"name": "Alien Virus", "concept": "Alien Virus", "power": "Living Puddle", "loadout": "Symbiotic Spiral", "itemKind": "none", "reviewStatus": "trocada", "preserve": "Lente ciclope verde, cauda nas costas, circuitos acesos, palmas em espiral. Duas pernas sólidas e simétricas; a poça é só habilidade."},
+55:{"name": "Bubblerob", "concept": "Bubblerob", "power": "Perfect Bubble", "loadout": "Anchor Zip", "itemKind": "none", "reviewStatus": "trocada", "preserve": "Armadura perolada, zíper violeta da testa ao umbigo, âncora, estrela dourada, selo CK e a corrida em estrela herdada do Ace of Clubs."},
+63:{"name": "Tough Bat", "concept": "Tough Bat", "power": "Iron Echo", "loadout": "Siege Hammer", "itemKind": "cane", "reviewStatus": "trocada", "preserve": "Chifres de lâmina, ombreiras com espinhos, peitoral em grade, placa CK, capa rasgada e marreta rebitada."},
+77:{"name": "Cannonball", "concept": "Cannonball", "power": "Meteor Curl", "loadout": "Armor Plates", "itemKind": "none", "reviewStatus": "trocada", "preserve": "Corpo esférico, cúpula noite, olhos verdes, selo CK, placas amarelas e três garras por pata. Corre enrolado."},
 9:{"name": "Gumball", "concept": "Gumball", "power": "Sugar Rush", "loadout": "Jawbreaker", "itemKind": "none", "reviewStatus": "trocada", "preserve": "Redoma com balas, tampa vermelha, manivela e polegar para cima."},
 11:{"name": "Abyss Diver", "concept": "Abyss Diver", "power": "Crush Depth", "loadout": "Pressure Valve", "itemKind": "none", "reviewStatus": "trocada", "preserve": "Escafandro de latão, visor verde com grade e bolhas."},
 12:{"name": "Gondolier", "concept": "Gondolier", "power": "High Tide", "loadout": "Long Oar", "itemKind": "cane", "reviewStatus": "trocada", "preserve": "Máscara de bico, chapéu de palha com pluma e remo."},

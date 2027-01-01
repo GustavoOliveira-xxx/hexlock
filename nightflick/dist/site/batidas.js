@@ -76,9 +76,9 @@ const Q = `0 classe 1 AHEM
 50 testa 1 DANG
 51 classe .8 HALT
 52 muro 1.3 KRAK
-53 muro .9 CHIP
+53 mola 1 SPLUT
 54 muro 1.5 DOOM
-55 roda 1 BUST
+55 ar 1 BLOOP
 56 roda .9 GASP
 57 ar 1.1 VOID
 58 pasta 1.4 BOING
@@ -86,7 +86,7 @@ const Q = `0 classe 1 AHEM
 60 ar 1.2 BOO
 61 palmas .7 HMM
 62 muro 1.2 GRIND
-63 classe 1.1 BLEH
+63 muro 1.1 KLANG
 64 testa .9 OOF
 65 mola 1 CLACK
 66 ar 1.1 FLIT
@@ -100,7 +100,7 @@ const Q = `0 classe 1 AHEM
 74 palmas 1 LEVEL
 75 mola 1.1 BONK
 76 testa 1.2 CHOMP
-77 pasta 1.3 SQUISH
+77 muro 1 KRUNCH
 78 lata 1 TWANG
 79 palmas .7 TING
 80 lata 1.3 CLUNK

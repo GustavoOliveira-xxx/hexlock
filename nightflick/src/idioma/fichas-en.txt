@@ -52,9 +52,9 @@
 50|The Law at Noon|Has arrested three trains and a sunset.|Creaky doors|Saddle sores
 51|The Honest Scale|Weighs one heart a night and never comments on the result.|A light conscience|Fingers on the scale
 52|The Bad News From Above|Met the dinosaurs. Once.|Dramatic entrances|Telescopes
-53|The Black Mirror|Born in one second, sharp forever.|Volcano season|Fingerprints
+53|Two Legs, One Puddle|It is a suit, a friend and a mess, in that order. It always puts itself back together.|Warm pipes|Mops
 54|Older Than the Temple|They built the steps around him. He let them. He is awake now and in no hurry.|Patient visitors|Flash photography
-55|The Extra Ace|There are four aces in a deck. Do not count them near this one.|A straight face|A fresh deck
+55|Clean Exit|Came up from the harbor spotless and never said why. The anchor is for balance.|Soft water|Sharp corners
 56|The Whole Opera|Sings every part, moves the scenery and throws the roses too.|Balcony seats|Coughing in the quiet bit
 57|The Trick With No Bottom|Put a hand in the hat once. Still falling, enjoying the view.|Empty boxes|Being asked what is inside
 58|Two Bells, No Plan|Laughs first and thinks of the joke later.|A serious audience|Explaining it
@@ -62,7 +62,7 @@
 60|The Passenger Without a Ticket|Boarded the last train and missed every stop since.|Cold corridors|Ticket inspectors
 61|The Doctor Is Out|Has a cure for everything. Has not asked if you wanted one.|Lavender|Second opinions
 62|The Rooftop Regular|Sat on the same tower for six centuries. Finally got bored.|Thunder|Pigeons
-63|The Perfect Host|Dinner is at midnight. Do not ask what is on the menu.|Heavy curtains|Brunch
+63|The Wall That Walks|He does not hide in the dark. The dark is standing behind him, to be safe.|Well made doors|Small talk
 64|The Light on the Cliff|Has guided a thousand ships home and never left the stairs.|Fog, honestly|Moths
 65|The Road Is Round|Travels light, sleeps anywhere, arrives rolling. Apologizes to doors afterwards.|Long downhill roads|Being used as a football
 66|Drawn to the Lamp|Knows it is a bad idea. Goes anyway, beautifully.|Porch lights|Wool prices
@@ -76,7 +76,7 @@
 74|The Way Out Is Left|Designed a labyrinth without an exit. Visits often.|Dead ends|Shortcuts
 75|One of the First Five|Was here before the stage, the lights and the name on the door.|A clean start|Being called retro
 76|Shallow Water Trouble|Swims in puddles, if the puddle deserves it.|A nervous beach|Pool ladders
-77|Sweet to a Point|Smells like a birthday. Bites like a dentist's bill.|Extra sprinkles|Sugar-free
+77|Rolls Into Work|Most problems are downhill if you lean far enough. He always leans.|Steep streets|Stairs, going up
 78|Desert Etiquette|Polite until stepped on. Check your boots.|Warm stones|Sandals
 79|The Window That Walked|Watched the same square for eight hundred years, then went to see the rest.|Late sun|Football
 80|Two Tons of Tidy|Leaves every place flatter than before. Calls it cleaning.|Scrap day|Parking tickets
