@@ -8,3 +8,6 @@ d.sort((a,b)=>a.id-b.id);if(d.some((x,i)=>x.id!==TODAS[i]))throw Error('lista do
 fs.copyFileSync('branding/WarloCK-logo-original.webp',S+'/logo.webp');fs.copyFileSync('branding/manifest.json',S+'/manifest.json');fs.mkdirSync(S+'/icones',{recursive:true});for(const n of [180,192,512])fs.copyFileSync(`branding/WarloCK-AppIcon-${n}.png`,`${S}/icones/WarloCK-AppIcon-${n}.png`);
 // registro do polimento, um por skin: vira o painel da galeria e docs/POLIMENTO.md
 {const {registro}=await import('./polimento.mjs');fs.writeFileSync(S+'/polimento.json',JSON.stringify(registro(d)))}
+// o artefato aceita até 512 arquivos: as partes de finais e cenas viram um arquivo só no site; as fontes seguem separadas
+for(const q of ['finais','cenas']){let s=fs.readFileSync(`src/web/${q}.js`,'utf8');s=s.replace(/import (\w+) from '\.\/((?:finais|cenas)-\w)\.js';/g,(_,v,f)=>{const t=fs.readFileSync(`src/web/${f}.js`,'utf8');if(t.split('export default').length!==2||/^\s*import /m.test(t))throw Error(f+' não dá para juntar');fs.rmSync(`${S}/${f}.js`,{force:true});return `const ${v} = (() => {\n${t.replace('export default','const tudo_ =')}\nreturn tudo_;\n})();`});fs.writeFileSync(`${S}/${q}.js`,s)}
+{const n=fs.readdirSync(S,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).length;if(n>512)throw Error('site com '+n+' arquivos, o artefato aceita 512')}
