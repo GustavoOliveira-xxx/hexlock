@@ -1,0 +1,36 @@
+// Peças comuns das 28 skins da troca: proporção de boneco da prancha aprovada, rosto escuro com olhos de luz, olhos bravos, fitas soltas e ornamentos.
+import * as P from '../secretas/pecas.mjs';export * from '../secretas/pecas.mjs';const {Q,M,T,rng,sheet,surf,almofada}=P;
+const {S,E,B,Cap,Cyl,Tor,U,SU,D,SD,at,rot,rx,rz,mir,Tube,Loft,Ext,Puff,Skin3,Dec,reg,mk,lerp,ss,poly,cpoly,circ,star,stroke,u2,d2,t2,m2}=Q;const {PI,sin,cos,max,min,abs}=Math;
+// esqueleto de boneco: cabeça grande, tronco curto, pernas firmes
+export const esq=(k,o={})=>{Object.assign(k.J,{head:[0,2.0,0],armL:[.42,1.34,-.01],foreL:[.64,1.07,0],handL:[.8,.85,.06],legL:[.19,.7,0],shinL:[.215,.44,.01],footL:[.24,.17,.01],hips:[0,.74,0],chest:[0,1,0],power:[-1,1.45,.45]},o.J);k.hs=o.hs??1.2;k.footY=o.footY??.2;k.seg.hips=[[0,.6,0],[0,.88,0]];k.seg.chest=[[0,1,0],[0,1.4,0]]};
+// olho de luz: 'oval' | 'bravo' | 'sereno'; com miolo mais claro e halo fundo
+export const forma={oval:(w,h)=>circ(h,0,0,w/h),bravo:(w,h)=>cpoly([[-w,-h*.05],[-w*.35,h*.2],[w*.5,h*.85],[w,h*1.15],[w*1.02,h*.35],[w*.62,-h*.6],[-w*.1,-h*.8],[-w*.72,-h*.5]],5),sereno:(w,h)=>cpoly([[-w,-h*.2],[-w*.4,h*.55],[w*.35,h*.8],[w,h*.45],[w*.6,-h*.55],[-w*.3,-h*.6]],5)};
+export const luz=(k,tipo,c,o={})=>{const {x=.13,y=0,w=.05,h=.085,on=k.hd,t=.012,one}=o,f=forma[tipo];k.eye(f(w*1.22,h*1.16),M.glow(o.fundo||c,.55),{x,y,on,t,one,a:o.a});k.eye(f(w,h),M.glow(c,o.s??1.25),{x,y,on,t:t+.007,one,a:o.a});k.eye(t2(f(w*.5,h*.55),0,-h*.05),M.glow(o.claro||'#fffbe0',1.5),{x,y,on,t:t+.013,one,a:o.a})};
+// placa escura de rosto, assentada na superfície
+export const rosto=(k,on,g,m,t=.014)=>k.H(Dec(on,g,t,1,.04),m,{h:.0095});
+// fita solta: corrente + lâmina larga com ondulação e ponta. pts do modelo; w(v) meia largura; lado = direção da largura
+export const fita=(k,n,pts,par,m,lin,o={})=>{const c=k.chain(n,pts.map(p=>p.slice(0,3)),par,{k:o.k??46,c:o.c??6,g:o.g??.7,amp:o.amp??.1,sp:o.sp??1,ph:o.ph??0}),s=Q.spl(pts,8),L=o.lado||[1,0,0],W=o.w||(v=>.1),at_=(v)=>{const q=v*(s.length-1),i=min(s.length-2,Math.floor(q)),f=q-i;return s[i].map((a,j)=>lerp(a,s[i+1][j],f))};
+ const fn=(u,v,e=0)=>{const q=(u-.5)*2,p=at_(v),w=W(v),z=(o.dobra??.02)*sin(u*PI*(o.n??2)+v*5)*(.4+v)+e;return [p[0]+L[0]*q*w+z*(o.nz?.[0]??0),p[1]+L[1]*q*w+z*(o.nz?.[1]??0)-(o.bico??0)*v**6*(1-abs(q)),p[2]+L[2]*q*w+z*(o.nz?.[2]??1)]},w=[...(o.preso||[par]),...c],op={world:1,w,soft:o.soft??.14};
+ k.add(sheet((u,v)=>fn(u,v),12,26,o.th??.022,lin?1:0),m,c[0],op);if(lin)k.add(sheet((u,v)=>fn(u,v),12,26,.012,-1),lin,c[0],op);
+ if(o.trim)k.add(Tube([...rng(15,i=>[...fn(.02,i/14*.985),o.tr??.013]),...rng(7,i=>[...fn(.02+i/6*.96,.985),o.tr??.013]),...rng(15,i=>[...fn(.98,(1-i/14)*.985),o.tr??.013])],1),o.trim,c[0],{...op,h:.0095});return {c,fn}};
+// bota com biqueira e aro; joelheira de metal
+export const joelho=(k,m,o={})=>{const [x,y,z]=k.J.shinL;k.pair(Loft([[y-(o.b??.07),(o.r??.15),(o.r??.15),0],[y,(o.r??.15)*1.06,(o.r??.15)*1.08],[y+(o.a??.06),(o.r??.15),(o.r??.15)]].map(q=>[q[0],q[1],q[2],z,x]),2,.02),m,'shinL',{world:1})};
+// membro de boneco com juntas de borracha
+export const juntas=(k,m,o={})=>{const r=o.r??.1,n=o.n??7;k.sleeve(m,{folds:0,r:[r,r,r,r,r],end:.95,fx:(f,s,{a,e,h})=>{const ax=h.clone().sub(a).normalize();return mk((x,y,z)=>f(x,y,z)-.009*sin(((x-e.x)*ax.x+(y-e.y)*ax.y+(z-e.z)*ax.z)*(o.fr??78)),f.b)}})};
+export const pernasBor=(k,m,o={})=>{const r=o.r??.115;k.legs(m,{folds:0,pelvis:o.pelvis??0,r:[r,r,r,r],fx:f=>mk((x,y,z)=>f(x,y,z)-.008*sin(y*78),f.b)})};
+// volutas de nuvem/filigrana: traço em espiral
+export const vol=(x,y,r,a=0,w=.009,t=1.4,s=1)=>t2(stroke(rng(18,i=>{const u=i/17,g=u*t*2*PI,q=r*(1-.86*u);return [q*cos(g)*s,q*sin(g)]}),u=>w*(1-.45*u),2),x,y,a);
+export const anelB=(k,s,t,R,r,m,o={})=>{const b=o.b||'fore',A=k.J[(b==='fore'?'fore':'arm')+s],H=k.J[(b==='fore'?'hand':'fore')+s];k.add(P.torno(A,H,s==='L'?1:-1,[[t-(o.l??.1),R],[t,R*(o.inc??1.02)],[t+(o.l??.1),R]],{q:r??.02}),m,b+s,{world:1,h:.0105})};
+export const punhos=(k,t,R,m,o)=>{anelB(k,'L',t,R,.02,m,o);anelB(k,'R',t,R,.02,m,o)};
+export const nevada=(k,a,b)=>0;
+
+// cabeça de boneco: aumenta tudo o que vive na cabeça em torno do pescoço, ossos e correntes junto
+export const cabecao=(k,s)=>{const H=k.J.head,filho=n=>{for(let q=n;q;q=k.par[q])if(q==='head')return 1;return 0},m=new T.Matrix4().makeTranslation(...H).multiply(new T.Matrix4().makeScale(s,s,s)).multiply(new T.Matrix4().makeTranslation(...H.map(v=>-v))),e=p=>p.map((v,i)=>i<3?H[i]+(v-H[i])*s:v);for(const n of Object.keys(k.J))if(n!=='head'&&filho(n)){k.J[n]=e(k.J[n]);if(k.F[n])k.F[n]=k.F[n].clone().setPosition(...k.J[n]);if(k.seg[n])k.seg[n]=k.seg[n].map(e)}for(const c of k.chains)if(filho(c.n[0]))c.tip=e(c.tip);for(const p of k.parts)if(filho(p.b)||p.o.cab)p.F=m.clone().multiply(p.F)};
+// só a metade da frente de um volume que não está no centro da cabeça
+export const so=(f,z0)=>mk((x,y,z)=>z<z0?.3:f(x,y,z),[f.b[0],f.b[1],z0,f.b[3],f.b[4],f.b[5]]);
+export const ouro=(c='#ffb23c',o)=>M.gold(c,{m:.72,r:.27,...o});
+
+// mão de boneco: dedos curtos e cheios
+export const mao=(k,s,tipo,m,o={})=>P.mao(k,s,tipo,m,{len:.84,fr:1.16,...o});
+// calota: meia casca de ombreira ou joelheira, apoiada em p e inclinada
+export const calota=(rx_,ry_,rz_,corte=0)=>Q.SI(.02,E(rx_,ry_,rz_),reg((x,y,z)=>corte-y));
