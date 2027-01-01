@@ -6,15 +6,17 @@
 // t catraca que tranca atrás de você (X trancada)  h regador que faz crescer cipó na terra molhada m  P planta que engole quem parar na frente da boca (F.boca = [casa, sentido])  n pólen que esconde você por duas jogadas
 // a balão que estoura e assusta a linha e a coluna  r argola que segura o próximo que ia fugir  d algodão-doce que para você sem assustar ninguém  u carrinho bate-bate que repete a sua direção
 // F.trem = de quantas em quantas jogadas ele passa (3)  F.uTrem: o último desce do trem  F.cresce: casas onde nasce cipó, uma por jogada  F.casca: casca rachada foge  F.contra: discos que giram ao contrário  F.para: discos param quando sobram dois  F.roda = [a, b]: cabine que troca as duas casas a cada duas jogadas
-import { FASES, MUNDOS } from './fases.js'; import { ENIGMAS, BASE_ENIGMA } from './secretas.js';
+import { FASES, MUNDOS } from './fases.js'; import { ENIGMAS, BASE_ENIGMA, ENERGIA } from './secretas.js';
 export { FASES, MUNDOS, ENIGMAS, BASE_ENIGMA };
 // fases comuns pelo índice; enigmas secretos a partir de BASE_ENIGMA, para nunca entrarem na contagem das fases
 export const faseDe = i => FASES[i] || ENIGMAS[i - BASE_ENIGMA];
+// célula de energia da Operação Sentinela: uma casa a mais em oito fases, apanhada como a moeda e sem mudar regra nenhuma
+for (const f of FASES) if (ENERGIA[f.id] !== undefined) f.energia = ENERGIA[f.id];
 export const LADO = 6, DIRS = [[-1, 0, 'esquerda'], [0, -1, 'cima'], [0, 1, 'baixo'], [1, 0, 'direita']], CORDA = { L: 0, U: 1, N: 2, Z: 3 }, OPOSTO = [3, 2, 1, 0], GIRA = [1, 3, 0, 2];
 const MEDROSO = { sombra: 1, gato: 1 }, SETA = { '<': 0, '^': 1, v: 2, '>': 3 }, CHEFE = { realejo: 3, madame: 3, penumbra: 4 };
 export const xy = i => [i % LADO, Math.floor(i / LADO)];
 export function vizinho(p, d) { const x = p % LADO + DIRS[d][0], y = Math.floor(p / LADO) + DIRS[d][1]; return x < 0 || x >= LADO || y < 0 || y >= LADO ? -1 : y * LADO + x; }
-export function inicio(F) { const z = F.mapa.join(''); const v = F.v.slice(); if (F.u) v.push([F.u[0], F.u[1]]); return { p: z.indexOf('@'), m: z.replace('@', '.'), n: 0, mo: 0, alt: 0, gi: 1, noite: 0, po: 0, arg: 0, cr: 0, tb: [], eco: -1, ecoN: 0, fim: '', v: v.map(([t, p, x], k) => ({ k, t, p, h: CHEFE[t] || (t === 'casca' ? 2 : 1), d: typeof x === 'number' ? x : 2, r: Array.isArray(x) ? x : null, i: 0, ca: 0, an: 0, ...(F.u && k === F.v.length ? { u: 1, ca: 9 } : {}) })) }; }
+export function inicio(F) { const z = F.mapa.join(''); const v = F.v.slice(); if (F.u) v.push([F.u[0], F.u[1]]); return { p: z.indexOf('@'), m: z.replace('@', '.'), n: 0, mo: 0, en: 0, mi: 0, fe: 0, alt: 0, gi: 1, noite: 0, po: 0, arg: 0, cr: 0, tb: [], eco: -1, ecoN: 0, fim: '', v: v.map(([t, p, x], k) => ({ k, t, p, h: CHEFE[t] || (t === 'casca' ? 2 : 1), d: typeof x === 'number' ? x : 2, r: Array.isArray(x) ? x : null, i: 0, ca: 0, an: 0, ...(F.u && k === F.v.length ? { u: 1, ca: 9 } : {}) })) }; }
 export const portaAberta = (c, n) => c === 'p' ? n % 2 === 1 : n % 2 === 0;
 export const restam = s => s.v.filter(e => e.h > 0 && !e.u && e.t !== 'gato').length;
 export function fechado(s, i, d) { const c = s.m[i]; return c === '#' || c === 'A' || c === 'B' || c === 'k' || c === 'X' || c === 'P' || c === 'u' || (CORDA[c] !== undefined && CORDA[c] !== d) || (c === 'D' && restam(s) > 1) || s.eco === i || ((c === 'p' || c === 'q') && !portaAberta(c, s.n)) || (c === 'x' && !s.alt) || (c === 'y' && s.alt === 1); }
@@ -53,8 +55,8 @@ function turno(F, st, d0) {
   }
   if (!valeu) return null; s.p = p; s.n++; const conta = e => e.h > 0 && !e.u && e.t !== 'gato', vivos = () => s.v.some(conta), ult = s.v.find(e => e.u); if (s.fim) return { ...s, ev };
   // acabou? sem último marcado, vence; com ele, o holofote acende e ele surge
-  const fecha = () => { if (vivos() || s.fim) return; if (!ult || ult.h <= 0) { s.fim = 'venceu'; return; } if (ult.ca && p !== ult.p && (!F.uTrem || s.n % (F.trem || 3) === 0)) { const x = s.v.find(e => e !== ult && e.h > 0 && e.p === ult.p); if (x) return; ult.ca = 0; ev.push({ t: 'surge', k: ult.k, i: ult.p }); } };
-  if (!vivos() && (!ult || ult.h <= 0)) { s.fim = 'venceu'; return { ...s, ev }; }
+  const fecha = () => { if (vivos() || s.fim || F.mi) return; if (!ult || ult.h <= 0) { s.fim = 'venceu'; return; } if (ult.ca && p !== ult.p && (!F.uTrem || s.n % (F.trem || 3) === 0)) { const x = s.v.find(e => e !== ult && e.h > 0 && e.p === ult.p); if (x) return; ult.ca = 0; ev.push({ t: 'surge', k: ult.k, i: ult.p }); } };
+  if (!F.mi && !vivos() && (!ult || ult.h <= 0)) { s.fim = 'venceu'; return { ...s, ev }; }
   if (s.eco >= 0 && --s.ecoN <= 0) { ev.push({ t: 'ecoSome', i: s.eco }); s.eco = -1; } if (ecoEm >= 0 && ecoEm !== p && !quem(ecoEm)) { s.eco = ecoEm; s.ecoN = 2; ev.push({ t: 'eco', i: ecoEm }); }
   // telefone: quem enxerga o outro aparelho em linha reta vai atender; o mais perto primeiro
   for (const o of ligou) { let m = null; for (let j = 0; j < 4; j++) { let q = o, k = 0; while ((q = vizinho(q, j)) >= 0) { k++; const e = quem(q); if (e) { if (!CHEFE[e.t] && !e.u && (!m || k < m.k)) m = { e, k, d: OPOSTO[j] }; break; } if (!livre(q) && g[q] !== 'o') break; } } if (m && o !== p && !quem(o)) { const e = m.e, de = e.p; let q = e.p, foi = false; while (q !== o) { q = vizinho(q, m.d); if (g[q] === 'o' && e.t !== 'gato') { foi = true; break; } } e.p = q; e.d = m.d; ev.push({ t: 'atende', k: e.k, de, para: q, d: m.d }); if (foi) cai(e, 'buraco'); } }
@@ -80,16 +82,35 @@ function turno(F, st, d0) {
   if (!s.fim && !s.po) for (const e of s.v) if (e.t === 'vigia' && e.h > 0 && !e.u && vista(s, e).includes(p)) { s.fim = 'visto'; ev.push({ t: 'visto', k: e.k }); break; }
   fecha(); return { ...s, ev };
 }
-// a moeda é apanhada ao passar por cima ou parar nela; não muda nenhuma outra regra
+// a moeda e a célula de energia são apanhadas ao passar por cima ou parar nelas; não mudam nenhuma outra regra
+const pisou = (e, i) => ((e.t === 'anda' || e.t === 'leva') && e.i === i) || ((e.t === 'portal' || e.t === 'mola') && e.para === i);
 export function mover(F, st, d0) {
-  const n = turno(F, st, d0); if (!n || F.moeda === undefined || st.mo) return n; let k = n.ev.findIndex(e => ((e.t === 'anda' || e.t === 'leva') && e.i === F.moeda) || ((e.t === 'portal' || e.t === 'mola') && e.para === F.moeda)); if (k < 0) return n;
-  n.ev.splice(k + 1, 0, { t: 'moeda', i: F.moeda }); n.mo = 1; return n;
+  const n = turno(F, st, d0); if (!n) return n;
+  for (const [c, t, casa] of [['mo', 'moeda', F.moeda], ['en', 'energia', F.energia]]) { if (casa === undefined || st[c]) continue; const k = n.ev.findIndex(e => pisou(e, casa)); if (k >= 0) { n.ev.splice(k + 1, 0, { t, i: casa }); n[c] = 1; } }
+  return F.mi ? missao(F, n) : n;
 }
-const chave = s => s.p + '|' + s.m + '|' + s.n % 6 + s.alt + s.gi + s.noite + s.eco + s.ecoN + s.po + s.arg + '.' + s.cr + '|' + s.v.map(e => e.h > 0 ? e.p + ',' + e.h + ',' + e.d + ',' + e.i + ',' + e.ca + e.an : '').join(';');
+// Missão dos Enigmas CK, por cima das regras comuns. F.mi = { casas, ordem, erra, para, ritmo, feitos, saida, falsas }
+// casas: selos, terminais, conexões ou sinais. ordem: só valem em sequência. erra: fora de ordem apaga todos. para: é preciso parar em cima. ritmo: só acende na jogada em que o trem passa
+// feitos: o que precisa acontecer no tabuleiro (carro, susto, cristal, disco). saida: casa que vence com tudo aceso e ninguém de pé. falsas: saídas erradas
+export const todos = M => (1 << (M.casas?.length || 0)) - 1, FEITOS = { carro: e => e.t === 'carro' && e.k !== undefined, susto: e => e.t === 'foge' && e.passou, cristal: e => e.t === 'cai' && e.como === 'luz', disco: e => e.t === 'levaV' };
+function missao(F, s) {
+  const M = F.mi, C = M.casas || [], tot = todos(M), ev = []; let fim = 0; const fica = (() => { let q = -1; for (const e of s.ev) { if (e.t === 'mundo') break; if (e.t === 'anda') q = e.i; else if (e.t === 'portal' || e.t === 'mola') q = e.para; } return q; })();
+  const limpo = () => !s.v.some(e => e.h > 0 && !e.u && e.t !== 'gato') && !s.v.some(e => e.u && e.h > 0), feitos = () => (M.feitos || []).every((_, k) => s.fe >> k & 1);
+  for (const [n_, e] of s.ev.entries()) {
+    ev.push(e); (M.feitos || []).forEach((f, k) => { if (!(s.fe >> k & 1) && FEITOS[f](e)) { s.fe |= 1 << k; ev.push({ t: 'feito', k }); } });
+    const i = e.t === 'anda' || e.t === 'leva' ? e.i : e.t === 'portal' || e.t === 'mola' ? e.para : -1; if (i < 0 || fim) continue;
+    const k = C.indexOf(i); if (k >= 0 && !(s.mi >> k & 1) && (!M.para || i === fica && e.t !== 'leva')) { const vez = s.mi === (1 << k) - 1; if (M.ritmo && s.n % M.ritmo) ev.push({ t: 'apagado', i, k }); else if (!M.ordem || vez) { s.mi |= 1 << k; ev.push({ t: 'selo', i, k, n: C.filter((_, q) => s.mi >> q & 1).length }); } else if (M.erra && s.mi) { s.mi = 0; ev.push({ t: 'quebrou', i, k }); } else ev.push({ t: 'apagado', i, k }); }
+    if (M.falsas?.includes(i)) fim = 'via'; else if (i === M.saida && s.mi === tot && feitos() && limpo() && !s.ev.slice(n_ + 1).some(q => q.t === 'cai' || q.t === 'golpe')) fim = 'venceu';
+  }
+  if (!s.fim && fim) { s.fim = fim; ev.push({ t: fim === 'via' ? 'viaErrada' : 'saida', i: fim === 'via' ? s.p : M.saida }); }
+  if (!s.fim && M.saida === undefined && limpo()) { if (!feitos()) s.fim = 'faltou'; else if (s.mi === tot) s.fim = 'venceu'; }
+  s.ev = ev; return s;
+}
+const chave = s => s.mi + '/' + s.fe + '/' + s.p + '|' + s.m + '|' + s.n % 6 + s.alt + s.gi + s.noite + s.eco + s.ecoN + s.po + s.arg + '.' + s.cr + '|' + s.v.map(e => e.h > 0 ? e.p + ',' + e.h + ',' + e.d + ',' + e.i + ',' + e.ca + e.an : '').join(';');
 // Busca em largura: devolve a menor sequência de direções, [] se já venceu, null se não há saída
-// moeda = true exige terminar com a moeda na mão
+// moeda = true exige terminar com a moeda na mão; moeda = 'en', com a célula de energia
 export function resolver(F, e, lim = 60000, moeda = false) {
-  if (e.fim) return e.fim === 'venceu' && (!moeda || e.mo) ? [] : null; const chv = moeda ? s => s.mo + chave(s) : chave; const visto = new Set([chv(e)]), q = [{ s: e, a: -1, d: -1 }];
-  for (let i = 0; i < q.length && i < lim; i++) for (let d = 0; d < 4; d++) { const n = mover(F, q[i].s, d); if (!n) continue; if (n.fim === 'venceu' && (!moeda || n.mo)) { const h = [d]; for (let j = i; q[j].a >= 0; j = q[j].a) h.unshift(q[j].d); resolver.vistos = q.length; return h; } if (n.fim) continue; delete n.ev; const c = chv(n); if (visto.has(c)) continue; visto.add(c); q.push({ s: n, a: i, d }); }
+  if (e.fim) return e.fim === 'venceu' && (!moeda || e[moeda === 'en' ? 'en' : 'mo']) ? [] : null; const qual = moeda === 'en' ? 'en' : 'mo', chv = moeda ? s => s[qual] + chave(s) : chave; const visto = new Set([chv(e)]), q = [{ s: e, a: -1, d: -1 }];
+  for (let i = 0; i < q.length && i < lim; i++) for (let d = 0; d < 4; d++) { const n = mover(F, q[i].s, d); if (!n) continue; if (n.fim === 'venceu' && (!moeda || n[qual])) { const h = [d]; for (let j = i; q[j].a >= 0; j = q[j].a) h.unshift(q[j].d); resolver.vistos = q.length; return h; } if (n.fim) continue; delete n.ev; const c = chv(n); if (visto.has(c)) continue; visto.add(c); q.push({ s: n, a: i, d }); }
   resolver.vistos = q.length; return null;
 }

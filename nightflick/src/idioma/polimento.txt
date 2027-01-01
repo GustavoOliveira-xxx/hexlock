@@ -85,4 +85,11 @@
 83|Nós de madeira, musgo e flores.
 84|Tranças na pelagem e cristal de gelo.
 85|Nó do turbante e pontas soltas.
-86|Base enviada mantida: silhueta, paleta, rosto e reator. Placas facetadas viraram cascos lisos, rosto com pálpebras, olhos, sobrancelhas e boca separados, elmo fechado atrás, pernas com volume, aletas maiores e articuladas.
+86|Refeito sobre a arte aprovada do pacote Secret CK: roupa civil, matéria viva e placas no mesmo corpo, com a armadura percorrendo o tronco em onda contínua e reversível; rosto humano sempre à vista.
+87|Modelo novo a partir da arte aprovada: capuz e capa em camadas, placas facetadas, livro em relevo, cajado e orbe com anéis próprios; ossos extras para o orbe, os anéis e a barra da capa.
+88|Modelo novo a partir da arte aprovada: sino esculpido com rosto vivo, crista de folhas, selo solar em relevo, capa com peso e martelo de sino.
+89|Modelo novo a partir da arte aprovada: juntas mecânicas separadas, lente com íris, rosto do tórax animado à parte e mangas sanfonadas.
+90|Modelo novo a partir da arte aprovada: cachos em volume, rosto com dentes e barba rala, traje claro com costuras e nós de luz nas mãos.
+91|Modelo novo a partir da arte aprovada: cúpula com fitas de energia, gola alta, manto em camadas, runas de cobre e três anéis orbitais.
+92|Modelo novo a partir da arte aprovada, sem pernas: chassi com rodas que giram, lentes independentes, bigode e lenço com balanço próprio e pino na mão.
+93|Modelo novo a partir da arte aprovada: máscara com friso dourado, halo de raios em osso próprio, pelagem em mechas, cinturão com CK e sabre com brilho de lâmina.

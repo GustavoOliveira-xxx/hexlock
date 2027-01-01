@@ -1,12 +1,15 @@
 // Progresso do jogador: fases, moedas, skins e aberturas. Sem tela e sem sorte escondida, para poder ser testado sozinho.
 // O saldo nunca é guardado: é sempre moedas únicas menos o que foi gasto. Por isso não existe moeda em dobro.
-import { REGRA, PADRAO, MARCO, GACHA, CATALOGO, OFICIAIS } from './colecao.js'; import { SECRETAS, secretaDe, secretaId, progressoVazio, jogaveis } from './secretas.js';
+import { REGRA, PADRAO, MARCO, GACHA, CATALOGO, OFICIAIS } from './colecao.js'; import { SECRETAS, secretaDe, secretaId, progressoVazio, jogaveis, ENIGMAS, ENERGIA } from './secretas.js'; import { FASES } from './fases.js';
 const CHAVES = ['nf-progresso-a', 'nf-progresso-b'], ORIGEM = Object.fromEntries(CATALOGO.map(c => [c.id, c]));
+// quantos inimigos cada fase tem: a contagem global sai das fases vencidas, então repetir fase não rende e save antigo já entra somado
+const VILOES = Object.fromEntries(FASES.map(f => [f.id, f.v.filter(v => v[0] !== 'gato').length + (f.u ? 1 : 0)]));
 const soma = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-const vazio = () => ({ v: 1, catalogo: REGRA.versao, rev: 0, fases: {}, moedas: [], skins: [PADRAO], aberturas: [], equipada: PADRAO, secretas: {} });
+const vazio = () => ({ v: 1, catalogo: REGRA.versao, rev: 0, fases: {}, moedas: [], skins: [PADRAO], aberturas: [], equipada: PADRAO, secretas: {}, energia: [] });
 // sorteio uniforme de verdade: descarta a sobra para nenhum número sair mais que outro
 export function sorteioJusto(n) { const m = Math.floor(4294967296 / n) * n, b = new Uint32Array(1); do crypto.getRandomValues(b); while (b[0] >= m); return b[0] % n; }
 export const memoria = (m = {}) => ({ getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } });
+const idsDe = s => s.enigma.fases.map(f => ENIGMAS[f].id);
 export class Progresso {
   constructor(armazem, sorteio = sorteioJusto) { this.arm = armazem; this.sorteio = sorteio; this.guarda = true; this.d = vazio(); this.ler(); }
   // ---------- guardar: duas cópias alternadas com conferência; se uma estragar, a outra vale
@@ -20,7 +23,7 @@ export class Progresso {
   // confere o que foi lido: skin de marco que faltou é entregue, repetição some, nada conquistado é tirado
   arrumar() { const d = this.d; d.moedas = [...new Set(d.moedas)]; for (const f in d.fases) if (MARCO[f] !== undefined) d.skins.push(MARCO[f]); for (const a of d.aberturas) d.skins.push(a.skin); d.skins = [...new Set([PADRAO, ...d.skins])]; this.arrumarSecretas(d); if (!this.tem(d.equipada)) d.equipada = PADRAO; }
   // save de antes das secretas ganha a gaveta vazia; IDs que esta versão não conhece ficam guardados como estão. Secreta nunca fica entre as 86
-  arrumarSecretas(d) { if (!d.secretas || typeof d.secretas !== 'object' || Array.isArray(d.secretas)) d.secretas = {}; d.skins = d.skins.filter(i => !secretaDe(i)); for (const s of SECRETAS) { const q = d.secretas[s.id]; if (!q) continue; const n = { ...progressoVazio(), ...q }; if (n.enigma) n.skin = true; if (n.skin) n.pista = true; d.secretas[s.id] = n; } }
+  arrumarSecretas(d) { if (!d.secretas || typeof d.secretas !== 'object' || Array.isArray(d.secretas)) d.secretas = {}; d.skins = d.skins.filter(i => !secretaDe(i)); for (const s of SECRETAS) { const q = d.secretas[s.id]; if (!q) continue; const n = { ...progressoVazio(), ...q }; if (!Array.isArray(n.feitos)) n.feitos = []; if (n.skin || n.enigma) n.feitos = [...new Set([...n.feitos, ...idsDe(s)])]; n.enigma = idsDe(s).every(i => n.feitos.includes(i)); if (n.skin || n.feitos.length) n.pista = true; d.secretas[s.id] = n; } d.energia = Array.isArray(d.energia) ? [...new Set(d.energia)] : []; this.liberar(d); }
   // ---------- perguntas
   get saldo() { return this.d.moedas.length - this.d.aberturas.reduce((a, b) => a + b.custo, 0); }
   get faltam() { return GACHA.filter(i => !this.tem(i)); }
@@ -33,20 +36,32 @@ export class Progresso {
   get secretasTotal() { return jogaveis.filter(s => this.secreta(s.id).skin).length; }
   get secretasMeta() { return jogaveis.length; }
   get segredoPendente() { return jogaveis.find(s => { const q = this.secreta(s.id); return q.skin && !q.vista; }) || null; }
-  pistaVisivel(s) { return s.estado === 'playable' && this.fez(s.pista.depoisDe); }
+  pistaVisivel(s, d = this.d) { return s.estado === 'playable' && (s.pista.secretas ? SECRETAS.filter(q => q !== s && d.secretas?.[q.id]?.skin).length >= s.pista.secretas : !!d.fases[s.pista.depoisDe]); }
+  temEnergia(f) { return !!this.d.energia?.includes(f); }
+  golpes(d = this.d) { return Object.keys(d.fases).reduce((a, f) => a + (OFICIAIS.has(f) ? VILOES[f] || 0 : 0), 0); }
+  // cada pedido da missão com quanto já tem e quanto precisa
+  pedidos(s, d = this.d) {
+    const q = d.secretas?.[s.id], n = { energia: () => (d.energia || []).filter(f => ENERGIA[f] !== undefined).length, golpes: () => this.golpes(d), enigmas: () => idsDe(s).filter(i => q?.feitos?.includes(i)).length, secretas: () => SECRETAS.filter(z => z !== s && d.secretas?.[z.id]?.skin).length, campanha: () => Object.keys(d.fases).filter(f => OFICIAIS.has(f)).length, moedas: () => d.moedas.length };
+    return s.missao.pedidos.map(p => { const de = p.n ?? { enigmas: s.enigma.fases.length, campanha: OFICIAIS.size, moedas: OFICIAIS.size }[p.t]; return { t: p.t, tem: Math.min(de, n[p.t]()), de }; });
+  }
+  // entrega o que já fechou, em qualquer ordem. Mexe só no rascunho recebido; quem chama grava de uma vez
+  liberar(d) { const l = []; for (const s of jogaveis) { const q = d.secretas[s.id]; if (!q || q.skin || !q.feitos?.length || !this.pedidos(s, d).every(p => p.tem >= p.de)) continue; d.secretas[s.id] = { ...q, pista: true, enigma: true, skin: true }; l.push(s); } return l; }
   marcar(id, o) { const n = this.copia(); n.secretas = { ...n.secretas, [id]: { ...progressoVazio(), ...n.secretas?.[id], ...o } }; this.gravar(n); }
   achar(id) { this.ler(); const s = secretaId(id); if (!s || !this.pistaVisivel(s)) return false; if (!this.secreta(id).pista) this.marcar(id, { pista: true }); return true; }
-  // chamada só com o enigma vencido. Entrega uma única vez, sem moeda; repetir devolve a mesma skin e não muda nada
-  decifrar(id) { this.ler(); const s = secretaId(id), r = { skin: null, primeira: false }; if (!s || !this.pistaVisivel(s)) return r; r.skin = s.skin; if (this.secreta(id).skin) return r; this.marcar(id, { pista: true, enigma: true, skin: true }); r.primeira = true; return r; }
+  // chamada só com o enigma vencido. Guarda o enigma e, se a missão fechou, entrega uma única vez, sem moeda; repetir não muda nada
+  decifrar(id, enigma) {
+    this.ler(); const s = secretaId(id), r = { skin: null, primeira: false, nova: false }; if (!s || !this.pistaVisivel(s)) return r; const ids = idsDe(s), e = enigma ?? ids[0], q = this.secreta(id); if (!ids.includes(e)) return r; if (q.skin) { r.skin = s.skin; return r; } if (q.feitos.includes(e)) return r;
+    const n = this.copia(), feitos = [...q.feitos, e]; n.secretas = { ...n.secretas, [id]: { ...q, pista: true, feitos, enigma: ids.every(i => feitos.includes(i)) } }; r.primeira = true; r.nova = this.liberar(n).includes(s); this.gravar(n); if (r.nova) r.skin = s.skin; return r;
+  }
   viuSecreta(id) { this.ler(); const q = this.secreta(id); if (!q.skin || q.vista) return; try { this.marcar(id, { vista: true }); } catch { } }
   temMoeda(f) { return this.d.moedas.includes(f); }
   fez(f) { return !!this.d.fases[f]; }
   podeAbrir() { return this.saldo >= REGRA.custo && this.faltam.length > 0; }
   // ---------- mudanças
   // chamada só quando a fase foi vencida. A skin do marco não depende da moeda
-  concluir(f, { moeda = false, estrelas = 1 } = {}) {
-    this.ler(); const r = { moeda: false, skin: null, primeira: false }; if (!OFICIAIS.has(f)) return r; const n = this.copia(), era = n.fases[f]; r.primeira = !era; if (moeda && !n.moedas.includes(f)) { n.moedas.push(f); r.moeda = true; } const s = MARCO[f]; if (s !== undefined && !n.skins.includes(s)) { n.skins.push(s); r.skin = s; }
-    if (era && era.e >= estrelas && !r.moeda && r.skin === null) return r; n.fases[f] = { e: Math.max(era?.e || 0, estrelas) }; this.gravar(n); return r;
+  concluir(f, { moeda = false, energia = false, estrelas = 1 } = {}) {
+    this.ler(); const r = { moeda: false, skin: null, primeira: false, energia: false, secretas: [] }; if (!OFICIAIS.has(f)) return r; const n = this.copia(), era = n.fases[f]; r.primeira = !era; if (moeda && !n.moedas.includes(f)) { n.moedas.push(f); r.moeda = true; } if (energia && ENERGIA[f] !== undefined && !(n.energia ||= []).includes(f)) { n.energia.push(f); r.energia = true; } const s = MARCO[f]; if (s !== undefined && !n.skins.includes(s)) { n.skins.push(s); r.skin = s; }
+    if (era && era.e >= estrelas && !r.moeda && !r.energia && r.skin === null) return r; n.fases[f] = { e: Math.max(era?.e || 0, estrelas) }; r.secretas = this.liberar(n); this.gravar(n); return r;
   }
   // várias fases de uma vez, com moeda, abrindo a cada par: usado na demonstração e nas contas
   lote(ids) { for (const f of ids) { this.concluir(f, { moeda: true, estrelas: 2 }); while (this.podeAbrir()) { const a = this.abrir(); this.d.aberturas[a.n].vista = true; } } return this; }

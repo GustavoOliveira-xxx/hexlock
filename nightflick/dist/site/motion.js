@@ -6,7 +6,7 @@ import { CLIPS, STANCE } from './clips.js';
 import { ATOS, POSES } from './atos.js';
 import { SAQUES, planejar, situar } from './saque.js';
 import { correr } from './corridas.js';
-import { Propulsao } from './propulsao.js'; import { Rosto } from './rosto.js';
+import { Propulsao } from './vivos.js'; import { Rosto } from './rosto.js';
 import { BATIDAS } from './batidas.js';
 const { sin, cos, PI, max, min, abs, hypot, exp, sqrt } = Math, TAU = 2 * PI;
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Qn = () => new T.Quaternion();
