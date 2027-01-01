@@ -1,6 +1,6 @@
 // Peças comuns das 28 skins da troca: proporção de boneco da prancha aprovada, rosto escuro com olhos de luz, olhos bravos, fitas soltas e ornamentos.
 import * as P from '../secretas/pecas.mjs';export * from '../secretas/pecas.mjs';const {Q,M,T,rng,sheet,surf,almofada}=P;
-const {S,E,B,Cap,Cyl,Tor,U,SU,D,SD,at,rot,rx,rz,mir,Tube,Loft,Ext,Puff,Skin3,Dec,reg,mk,lerp,ss,poly,cpoly,circ,star,stroke,u2,d2,t2,m2}=Q;const {PI,sin,cos,max,min,abs}=Math;
+const {S,E,B,Cap,Cyl,Tor,U,SU,D,SD,at,rot,rx,rz,mir,Tube,Loft,Ext,Puff,Skin3,Dec,reg,mk,lerp,ss,poly,cpoly,circ,star,stroke,u2,d2,t2,m2}=Q;const {PI,sin,cos,max,min,abs,sqrt}=Math;
 // esqueleto de boneco: cabeça grande, tronco curto, pernas firmes
 export const esq=(k,o={})=>{Object.assign(k.J,{head:[0,2.0,0],armL:[.42,1.34,-.01],foreL:[.64,1.07,0],handL:[.8,.85,.06],legL:[.19,.7,0],shinL:[.215,.44,.01],footL:[.24,.17,.01],hips:[0,.74,0],chest:[0,1,0],power:[-1,1.45,.45]},o.J);k.hs=o.hs??1.2;k.footY=o.footY??.2;k.seg.hips=[[0,.6,0],[0,.88,0]];k.seg.chest=[[0,1,0],[0,1.4,0]]};
 // olho de luz: 'oval' | 'bravo' | 'sereno'; com miolo mais claro e halo fundo
@@ -34,3 +34,10 @@ export const ouro=(c='#ffb23c',o)=>M.gold(c,{m:.72,r:.27,...o});
 export const mao=(k,s,tipo,m,o={})=>P.mao(k,s,tipo,m,{len:.84,fr:1.16,...o});
 // calota: meia casca de ombreira ou joelheira, apoiada em p e inclinada
 export const calota=(rx_,ry_,rz_,corte=0)=>Q.SI(.02,E(rx_,ry_,rz_),reg((x,y,z)=>corte-y));
+
+// placa de escama ou tufo de pelo: nasce em p, cresce para d, com a face para n
+export const escama=(p,d,n,L,W,o={})=>{const V=v=>new T.Vector3(...v),D=V(d).normalize(),Nn=V(n),s=new T.Vector3().crossVectors(D,Nn).normalize();Nn.crossVectors(s,D).normalize();const l=o.l??.05,c=o.c??.05,b=o.b??.7;return sheet((u,v)=>{const q=(u-.5)*2,w=W*(v<b?lerp(.62,1,sin(v/b*PI/2)):o.pt?max(0,1-(v-b)/(1-b))**o.pt:sqrt(max(0,1-((v-b)/(1-b))**(o.po??1.5)))),e=l*sin(v*PI*.8)+(o.ab??.03)*v-c*q*q*(.4+v)+.006*(1-abs(q))*4*(o.q??1);return [0,1,2].map(i=>p[i]+D.getComponent(i)*L*v+s.getComponent(i)*q*w+Nn.getComponent(i)*e)},o.nu??6,o.nv??8,o.th??.026)};
+// espalha placas em fileiras sobre um elipsoide: a cai do topo para baixo, com direção de queda
+export const fileiras=(c,r,rows,mats,add,o={})=>{rows.forEach(([th,n,a0,a1,L,W],j)=>{for(let i=0;i<n;i++){const a=n===1?(a0+a1)/2:lerp(a0,a1,(i+(o.alt&&j%2?.5:0))/(n-(o.alt&&j%2?0:1)||1)),st=sin(th),ct=cos(th),N=[st*sin(a),ct,st*cos(a)],p=[c[0]+r[0]*N[0],c[1]+r[1]*N[1],c[2]+r[2]*N[2]],d=[ct*sin(a),-st,ct*cos(a)],g=Q.hash(j*13+i),G=o.dir?o.dir(d,N,a,th):d;add(escama(p,G,[N[0]/r[0],N[1]/r[1],N[2]/r[2]],L*(.9+.2*g),W*(.94+.12*g),o.e),mats[(i*2+j)%mats.length],N,p)}})};
+// mesma pega da mão do item, do outro lado
+export const outraMao=(k,n)=>{const S_=new T.Matrix4().makeScale(-1,1,1),F=S_.clone().multiply(k.frame('item')).multiply(S_);k.bone(n,[F.elements[12],F.elements[13],F.elements[14]],'handR',{rot:F});return n};
