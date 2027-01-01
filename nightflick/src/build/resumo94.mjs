@@ -8,11 +8,11 @@ const PROPRIO={0:['Na cena final em tela cheia a boca se separava do rosto: o co
 86:['Íris castanha, e o pedido é azul.','Íris azul em todos os estados e telas. Rosto, cabelo e barba não mudaram. A armadura viva foi revista em entrada, parada, freada e travessura, e segue contínua.'],
 87:['Máscara, capuz e capa com pouca leitura, parada genérica e parecida com a do Kairo.','Máscara facetada e capuz refeitos, capa com forro verde e física corrigida, brilho contido. Parada nova, em que ela consulta o orbe e bate o cajado no chão, e corrida nova com o cajado plantando a cada duas passadas.'],
 88:['A capa vermelha se amassava e mostrava o avesso.','Capa refeita em faces únicas, com peso, caimento e colisão nas pernas. Vista de costas, na cena final e nas quatro direções.'],
-89:['Andar genérico, sem peso de máquina.','Marcha pesada nova, Heavy Firmware: o quadril cai sobre a perna de apoio, o pé bate inteiro e os braços atrasam. Os dois rostos seguem voltados para a frente.'],
+89:['Andar genérico, sem peso de máquina.','Trote pesado refeito pelo vídeo de referência, Heavy Firmware: passada longa que paira no ar, calcanhar esticado à frente, tronco reto e antebraços na altura da cintura. A freada planta os dois pés bem abertos. Os dois rostos seguem voltados para a frente.'],
 90:['Cabelo diferente do logotipo e corrida estranha.','Cabelo refeito a partir do logotipo. A corrida virou levitação, Office Hours, escolhida depois de comparada com uma versão no chão. É só visual e não muda a regra.'],
 93:['A corrida não lembrava um ninja.','Corrida nova, Gilded Shinobi: corpo baixo, passo curto, sabre firme atrás e rastro dourado e violeta.']};
 const CENA={2:'a estrela',10:'o corte fechado',14:'o corte baixo',18:'o bule',32:'o cogumelo',38:'o inimigo',69:'a serpente',78:'o pote'};
-const LIMITE={87:'Em um instante do poder a ponta da bota aparece ao lado da capa.',63:'A capa junta por um instante no giro do poder.',89:'O vídeo de referência do andar não chegou. A marcha é criação própria e pode ser ajustada quando ele vier.',93:'O caminho até o Baron depende das 200 fases, e 49 existem. Testado com save completo.'};
+const LIMITE={87:'Em um instante do poder a ponta da bota aparece ao lado da capa.',63:'A capa junta por um instante no giro do poder.',93:'O caminho até o Baron depende das 200 fases, e 49 existem. Testado com save completo.'};
 const linhas=D.map(d=>{const i=d.id,ruim=[],fez=[];if(PROPRIO[i]){ruim.push(PROPRIO[i][0]);fez.push(PROPRIO[i][1])}
  if(CENA[i]){ruim.push(i===10||i===14?`No encerramento da cena final ${CENA[i]} cortava o herói.`:`No encerramento da cena final ${CENA[i]} tampava o herói.`);fez.push('Câmera do encerramento refeita, com o herói inteiro à vista.')}
  if(FORRO.includes(i)){ruim.push('O forro da capa aparecia através do pano.');fez.push('Pano e forro refeitos em faces únicas.')}
@@ -50,7 +50,7 @@ ${linhas.join('\n')}
 ## Limites desta rodada
 
 - Tudo foi visto em quadros parados, em sequência, num navegador sem placa de vídeo. Nada foi testado em iPhone.
-- O vídeo do andar do Zola não veio junto com o pedido.
+- O vídeo do andar do Zola mostra cerca de um segundo de corrida, sempre de três quartos; as vistas de costas e de frente são interpretação.
 - Não há som no jogo.
 - A aprovação artística final é do Gustavo.
 `);console.log('linhas',linhas.length);

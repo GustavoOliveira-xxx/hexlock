@@ -6076,7 +6076,7 @@
   "id": 89,
   "nome": "ZolaCK",
   "arquivo": "animados/89.glb",
-  "kb": 786,
+  "kb": 788,
   "triangulos": 84294,
   "materiais": 1,
   "ossos": 52,
@@ -6127,7 +6127,7 @@
    {
     "nome": "impacto",
     "movimento": "brake-89",
-    "segundos": 0.5,
+    "segundos": 0.63,
     "golpe": null,
     "canais": 59
    },

@@ -114,7 +114,7 @@ Na coluna "Clips próprios" estão, nesta ordem, a corrida, a finalização e a 
 | 86 | Sentinela CK | Íris castanha, e o pedido é azul. | Íris azul em todos os estados e telas. Rosto, cabelo e barba não mudaram. A armadura viva foi revista em entrada, parada, freada e travessura, e segue contínua. Recebeu o ajuste geral: boca presa à superfície do rosto. | Flux Glide; Pocket Size; Good Night, City | Personagem original do Gustavo, com nome definitivo. |
 | 87 | Oracle CK | Máscara, capuz e capa com pouca leitura, parada genérica e parecida com a do Kairo. | Máscara facetada e capuz refeitos, capa com forro verde e física corrigida, brilho contido. Parada nova, em que ela consulta o orbe e bate o cajado no chão, e corrida nova com o cajado plantando a cada duas passadas. | Prophet Stride; Checked Out; Any Door You Like | O cajado brota do piso ao lado da mão e só depois é segurado. Em um instante do poder a ponta da bota aparece ao lado da capa. |
 | 88 | Bong | A capa vermelha se amassava e mostrava o avesso. | Capa refeita em faces únicas, com peso, caimento e colisão nas pernas. Vista de costas, na cena final e nas quatro direções. Recebeu o ajuste geral: boca presa à superfície do rosto. | Bell Charge; Lunch Bell; Domino Hour | Na finalização a mão passa rente ao quadril por um instante. |
-| 89 | ZolaCK | Andar genérico, sem peso de máquina. | Marcha pesada nova, Heavy Firmware: o quadril cai sobre a perna de apoio, o pé bate inteiro e os braços atrasam. Os dois rostos seguem voltados para a frente. | Heavy Firmware; Recycle Bin; Are You Sure? | O vídeo de referência do andar não chegou. A marcha é criação própria e pode ser ajustada quando ele vier. |
+| 89 | ZolaCK | Andar genérico, sem peso de máquina. | Trote pesado refeito pelo vídeo de referência, Heavy Firmware: passada longa que paira no ar, calcanhar esticado à frente, tronco reto e antebraços na altura da cintura. A freada planta os dois pés bem abertos. Os dois rostos seguem voltados para a frente. | Heavy Firmware; Recycle Bin; Are You Sure? | Nenhum. |
 | 90 | Senhor ConneCK | Cabelo diferente do logotipo e corrida estranha. | Cabelo refeito a partir do logotipo. A corrida virou levitação, Office Hours, escolhida depois de comparada com uma versão no chão. É só visual e não muda a regra. Recebeu o ajuste geral: boca presa à superfície do rosto. | Office Hours; Graduation Day; Extra Credit | Nenhum. |
 | 91 | Kairo | Nenhum defeito próprio visto. | Nada a corrigir. | Low Orbit; In Sync; Constellation | Nenhum. |
 | 92 | italiCK | Nenhum defeito próprio visto. | Nada a corrigir. | Espresso Delivery; Uno, Due, Pizza; La Via Della Pizza | Nenhum. |
@@ -123,6 +123,6 @@ Na coluna "Clips próprios" estão, nesta ordem, a corrida, a finalização e a 
 ## Limites desta rodada
 
 - Tudo foi visto em quadros parados, em sequência, num navegador sem placa de vídeo. Nada foi testado em iPhone.
-- O vídeo do andar do Zola não veio junto com o pedido.
+- O vídeo do andar do Zola mostra cerca de um segundo de corrida, sempre de três quartos; as vistas de costas e de frente são interpretação.
 - Não há som no jogo.
 - A aprovação artística final é do Gustavo.

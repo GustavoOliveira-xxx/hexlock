@@ -131,15 +131,19 @@ export const CORRIDAS = {
   87: { n: 'Prophet Stride', x: 'passada longa com o cajado fincando a cada dois passos e o orbe guiando à frente', f: (k, t) => { const f = TAU * 1.9 * t, c = cos(f), s = sin(f), e = ss(t / .22), g = k.g; k.pernas(1.9, .44, .2).inclina(.2 * e).tronco(.1, .05); g.B[1] += .035 * abs(s) - .03; g.H[0] += .03 * s;
     k.mao('L', .74, 1.1 + .13 * max(0, s), .3 + .24 * c, -.12 - .3 * c, 0, 0).mao('R', -.6, 1.3 + .035 * sin(2 * f - .6), .42 + .05 * c).cab(-.1 * e, .05 * s, .02 * c); }, r: 'p:runa:16 d:risca' },
   88: { n: 'Bell Charge', f: (k, t) => k.pernas(2.7, .46, .26).bate(.11).corpo(.1).tronco(.16, .05).inclina(.2).vai('N', 5, .09, 2.7).mao('R', -.74, 1.42, .1).vai('R', 1, .06, 5.4).bracos(.12, .04), r: 'p:raio:16 p:dust:8', peso: 1 },
-  // andar de Zola: tronco pesado que pende para o lado do apoio, joelho puxado por servo, pé que bate inteiro e segura; o rosto do peito fica sempre para a frente
-  89: { n: 'Heavy Firmware', x: 'marcha pesada de máquina: o quadril cai sobre a perna de apoio, o pé bate inteiro e os braços grossos atrasam', f: (k, t) => { const hz = 1.75, f = TAU * hz * t, g = k.g, e = ss(t / .25), c = cos(f), bt = exp(-dente(hz * 2 * t) * 5.5), la = sin(f);
-      const perna = (q, a) => { const u = dente(a), no = u < .56, v = no ? u / .56 : (u - .56) / .44, z = no ? .3 - .6 * v : -.3 + .6 * ss(v); q[2] += z; q[1] += no ? 0 : .2 * sin(PI * v) ** .8; q[3] += no ? (v > .78 ? (v - .78) * 1.6 : 0) : .45 * (1 - v) - .22 * sin(PI * v); q[0] += no ? 0 : (q === g.l ? .03 : -.03); };
-      perna(g.l, hz * t); perna(g.r, hz * t + .5);
-      const ap = sin(f - .55); g.B[1] += -.05 * e - .05 * bt * e + .035 * abs(sin(f - .2)); g.B[0] += .075 * ap * e; g.B[5] -= .085 * ap * e; g.H[5] += .07 * ap; g.H[4] -= .13 * c; g.C[1] += .09 * c; g.C[0] += (.13 + .05 * bt) * e; g.q[0] *= 1 - .035 * bt;
-      // braços de peso: ombro lidera, antebraço chega depois; abrem para não raspar no tronco largo
-      const b = cos(f - .5), b2 = cos(f - .95); k.mao('L', .74 + .03 * abs(b), .84 + .07 * abs(b2), .12 - .3 * b, -.25 + .55 * b2, 0, .1).mao('R', -.74 - .03 * abs(b), .84 + .07 * abs(b2), .12 + .3 * b, -.25 - .55 * b2, 0, -.1); g.c[0] = g.c[1] = .72;
-      // o rosto de cima corrige o balanço e confere a rota com pequenos passos de câmera
-      const ol = sin(floor(t * 1.4) * 2.4) * .12; k.cab(-.1 * e - .05 * bt, ol * ss(dente(t * 1.4) * 4) - .04 * c, .06 * ap); }, r: 'p:bit:14 p:dust:5 d:risca', peso: 1 },
+  // trote de máquina, conforme o vídeo de referência: passada longa que paira no ar, calcanhar esticado à frente, pé de trás erguido, tronco reto e antebraços na altura da cintura
+  // ajuste fino: hz = passadas por segundo, A = comprimento, AP = parte do ciclo com o pé no chão (menos de .5 cria o voo entre os passos)
+  89: { n: 'Heavy Firmware', x: 'trote pesado de máquina: passada longa que paira no ar, tronco reto e antebraços na altura da cintura', f: (k, t) => { const hz = 1.45, A = .62, AP = .38, g = k.g, e = ss(t / .18), a0 = hz * t + .62, f = TAU * a0;
+      const perna = (q, a, x) => { const u = dente(a); q[0] += x; q[2] += .1 * e; if (u < AP) { const v = u / AP; q[2] += (A - 2 * A * v) * e; q[3] += (v < .22 ? -.4 * (1 - v / .22) : v > .7 ? (v - .7) * 2 : 0) * e; }
+        else { const v = (u - AP) / (1 - AP), w = ss(v / .74); q[2] += (-A + 2 * A * w) * e; q[1] += (.3 * sin(PI * min(1, v * 1.25) ** .7) + .12 * ss(v / .5) * (1 - ss((v - .84) / .16))) * e; q[3] += (v < .62 ? .6 + .45 * sin(PI * v / .62) - 1.0 * ss(v / .62) : -.4) * e; } };
+      perna(g.l, a0, -.03); perna(g.r, a0 + .5, .03);
+      // o corpo sobe no voo, cai no contato e amassa um pouco: o peso está aqui, não no balanço lateral
+      const m = dente(2 * a0), voo = m > 2 * AP ? sin(PI * (m - 2 * AP) / (1 - 2 * AP)) : 0, bt = exp(-m * 6), c = cos(f - .25);
+      g.B[1] += (.05 + .05 * cos(TAU * (m - .9)) + .06 * voo - .05 * bt) * e; g.B[3] += .03 * e; g.C[0] += (.05 + .05 * bt) * e; g.H[4] -= .1 * c * e; g.C[1] += .1 * c * e; g.q[0] *= 1 - .03 * bt * e;
+      // cotovelos dobrados e antebraços quase na horizontal; só vão e vêm um pouco, contra as pernas
+      const b = cos(f - .35), b2 = cos(f - .7); k.mao('L', .7, 1.14 + .05 * abs(b2), .46 - .17 * b * e, -.1 + .16 * b2, 0, .5).mao('R', -.7, 1.14 + .05 * abs(b2), .46 + .17 * b * e, -.1 - .16 * b2, 0, -.5); g.c[0] = g.c[1] = .9;
+      // os dois rostos ficam travados na direção da corrida; o de cima absorve o impacto
+      k.cab(-.05 * e - .04 * bt, -.03 * c, 0); }, r: 'p:bit:14 p:dust:5 d:risca', peso: 1 },
   // levitação de professor: recolhe, sobe um palmo, inclina para onde vai e deixa paletó, braços, pernas e globos chegarem depois
   90: { n: 'Office Hours', x: 'levita em postura de professor, levemente inclinado, com pernas soltas e globos a reboque', voa: 1, f: (k, t) => { const g = k.g, a = ss(t / .12) * (1 - ss((t - .12) / .16)), s = ss((t - .1) / .28), v = ss((t - .22) / .3), w = TAU * t / 1.7, o = sin(w), o2 = sin(w - .9), d = sin(2 * w);
       g.B[1] = -.05 * a + .24 * s + .032 * d * v; g.B[2] -= .06 * a; g.B[3] = -.12 * a + .25 * s + .02 * d * v; g.B[5] += .045 * o * v; g.B[0] += .025 * o2 * v; g.C[0] += .05 * s - .05 * a; g.C[1] += .05 * o * v; g.H[3] += .1 * s;
