@@ -155,7 +155,7 @@ export class Actor {
     const { b, R, x } = this, set = (n, p, q, s) => { const o = b[n]; if (!o) return; if (p) o.position.copy(p); if (q) o.quaternion.copy(q); if (s) o.scale.copy(s) };
     const X = this._ || (this._ = {}); const B = x.B, H = x.H, C = x.C, N = x.N; const qB = qe(B[3], B[4], B[5]); const sq = clamp(x.q[0], this.clip.mole ? .04 : .62, 1.7), es = max(.02, x.q[1]), sw = min(1.7, 1 / sqrt(sq)) * es, gup = v3.set(0, 1, 0).applyQuaternion(qB).y, giro = this.eixoGiro(ss((Math.acos(clamp(gup, -1, 1)) - .55) / .75), dt), by = max(B[1], this.fly ? -9 : -.02 - giro);
     const pB = V(B[0], by, B[2]); { // cambalhota gira pelo meio do corpo, não pelos pés
-      const up = v3.set(0, 1, 0).applyQuaternion(qB), g = giro; if (g > 0) { const c = 1.15 * es; pB.x -= up.x * c * g; pB.y += (1 - up.y) * c * g; pB.z -= up.z * c * g } }
+      const up = v3.set(0, 1, 0).applyQuaternion(qB), g = giro; if (g > 0) { const alvo = this.clip.pv || 1.15, c = (this.pv = dt > 0 && this.pv ? this.pv + (alvo - this.pv) * (1 - exp(-dt * 8)) : alvo) * es; pB.x -= up.x * c * g; pB.y += (1 - up.y) * c * g; pB.z -= up.z * c * g } }
     set('body', pB, qB, V(sw, sq * es, sw));
     const sy = sq * es, qH = qe(H[3], H[4], H[5], 'XYZ'), pH = R.hips.p.clone().add(V(H[0], min(H[1], .1), H[2])); set('hips', pH.clone().sub(R.body.p), qH);
     const qCl = qe(C[0], C[1], C[2], 'XYZ'), qC = qH.clone().multiply(qCl), pC = R.chest.p.clone().sub(R.hips.p).applyQuaternion(qH).add(pH); set('chest', null, qCl);

@@ -6,7 +6,7 @@ async function leve(de,para,alvo,erro,abs){const d=await io.read(de);const sk=d.
   const mapa=new Int32Array(n).fill(-1),ord=[];const saida=new Uint32Array(novo.length);for(let i=0;i<novo.length;i++){const a=novo[i];if(mapa[a]<0){mapa[a]=ord.length;ord.push(a)}saida[i]=mapa[a]}
   for(const s of p.listSemantics()){const A=p.getAttribute(s),k=A.getElementSize(),o=A.getArray(),q=new o.constructor(ord.length*k);for(let i=0;i<ord.length;i++)for(let j=0;j<k;j++)q[i*k+j]=o[ord[i]*k+j];A.setArray(q)}I.setArray(ord.length<65535?new Uint16Array(saida):saida);depois+=novo.length/3}
  fs.mkdirSync(para.replace(/\/[^/]+$/,''),{recursive:true});fs.writeFileSync(para,await io.writeBinary(d));conta.de+=antes;conta.para+=depois;const kb=fs.statSync(para).size/1024;conta.kb+=kb;return `${de.split('/').pop()} ${antes|0}>${depois|0} ${kb|0}kB`}
-const q=process.argv[2]||'skins',[a,b]=(process.argv[3]||'0-99').split('-').map(Number),l=[];
-if(q==='skins')for(let i=a;i<=b;i++){const n=String(i).padStart(2,'0');l.push(await leve(`dist/glb/${n}.glb`,`dist/leve/${n}.glb`,24000,.006))}
+const q=process.argv[2]||'skins',ar=process.argv[3]||'0-99',l=[],ids=ar.split(',').flatMap(x=>{const [a,b=a]=x.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)});
+if(q==='skins')for(const i of ids){const n=String(i).padStart(2,'0');l.push(await leve(`dist/glb/${n}.glb`,`dist/leve/${n}.glb`,24000,.006))}
 else for(const [p,t,e,ab] of [['inimigos',6000,.008],['cenarios',0,0,.008]])for(const f of fs.readdirSync('dist/'+p).filter(f=>f.endsWith('.glb')))l.push(await leve(`dist/${p}/${f}`,`dist/leve-${p}/${f}`,t||1,e,ab));
 console.log(l.join(' | '));console.log('triângulos',conta.de|0,'>',conta.para|0,'|',(conta.kb/1024).toFixed(1),'MB');
