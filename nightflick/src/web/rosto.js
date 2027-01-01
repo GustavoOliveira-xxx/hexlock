@@ -104,7 +104,7 @@ export class Rosto {
     for (const q of this.sob) { const v = max(-.05, min(.05, (min(e0 * r0, 1.35) - .92) * .06 + x.by * .024 * (1 + .25 * q.s * (x.as || 0)) + max(0, -x.as * q.s) * .03)); q.o.position.set(q.p.x - q.s * max(0, x.bt) * .008, q.p.y + v, q.p.z); const g = q.s * (x.bt * .16 + r1 * .6 - max(0, x.by) * .05) / 2; q.o.quaternion.set(0, 0, sin(g), cos(g)).multiply(q.q); }
     if (this.boca) {
       const q = this.boca, d = this.p.ri ? .5 : 1, g = r4 + x.mr * d, lx = max(.6, r3 * (1 + x.mw * d) * (1 + .06 * (e1 - 1))), ly = max(.22, min(2.3, r2 * e1 * (1 + x.mo * d))), c = q.o.userData.boca;
-      if (c) { const L = c.cy - 1, a = ly > 1 ? 1 + L * (1 - exp(-(ly - 1) / max(.05, L))) : ly; this.abre = a; c.e.set(min(c.cx, lx), a, g, x.mx * .03 * d); c.d.value = -max(0, x.mo) * .006; } // aproxima do limite do queixo sem bater nele
+      if (c) { const L = c.cy - 1, a = ly > 1 ? 1 + L * (1 - exp(-(ly - 1) / max(.05, L))) : ly; this.abre = a; c.e.set(min(c.cx, lx), a, g, x.mx * .03 * d); c.d.value = -max(0, x.mo) * .006; if (globalThis.EXPORTA) { q.o.scale.set(min(c.cx, lx), a, 1); q.o.quaternion.set(0, 0, sin(g / 2), cos(g / 2)).multiply(q.q); } } // aproxima do limite do queixo sem bater nele
       else { this.abre = ly; q.o.scale.set(lx, ly, 1); q.o.position.set(q.p.x + x.mx * .03 * d, q.p.y - max(0, x.mo) * .012, q.p.z); q.o.quaternion.set(0, 0, sin(g / 2), cos(g / 2)).multiply(q.q); }
     }
   }
