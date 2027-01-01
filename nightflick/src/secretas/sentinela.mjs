@@ -26,7 +26,7 @@ export default function sentinela(k){
  // ---------- CIVIL: camiseta, jeans, tênis, antebraços e mãos de pele
  k.cam='civil';
  let cm=Loft([[.72,.262,.2],[.84,.262,.2],[1.0,.268,.2],[1.18,.33,.225,.004],[1.33,.37,.222],[1.44,.29,.18,-.008],[1.5,.185,.15,-.01]],2.3,.03);const cd=mk((x,y,z)=>cm(x,y,z)-.006*sin((y+x*.5)*40)*exp(-(((y-.95)/.16)**2)),cm.b);k.seg.hips=[[0,.6,0],[0,.88,0]];k.seg.chest=[[0,1,0],[0,1.4,0]];k.C(cd,CA,{w:['hips','chest'],soft:.12,h:.013});k.C(at(sc3(Tor(.165,.019),1,1,.9),0,1.5,0),CG,{h:.0105});
- k.sleeve(SK,{r:[.12,.1,.095,.08,.075],folds:0});lados(k,(s,sg,A,F)=>{k.add(SU(.03,torno(A,F,sg,[[-.1,.15],[.3,.15],[.78,.142]],{q:.03}),E(.15,.14,.15,...A)),CA,'arm'+s,{world:1,w:['arm'+s,'chest'],soft:.18});k.add(anel(A,F,sg,.77,.132,.014),CG,'arm'+s,{world:1})});
+ k.sleeve(SK,{r:[.12,.1,.095,.08,.075],folds:0});lados(k,(s,sg,A,F)=>{k.add(SU(.03,torno(A,F,sg,[[-.14,.162],[.3,.156],[.78,.142]],{q:.03}),E(.19,.17,.18,...A)),CA,'arm'+s,{world:1,w:['arm'+s,'chest'],soft:.18});k.add(anel(A,F,sg,.77,.132,.014),CG,'arm'+s,{world:1})});
  k.legs(JE,{r:[.165,.145,.13,.13],folds:1.5});k.W(Loft([[.8,.262,.2],[.86,.262,.2]],2.3,.01),CT);k.pair(torno(k.J.footL,k.J.shinL,1,[[.05,.14],[.3,.138]],{q:.02}),JC,'shinL',{world:1});
  {const bt=SU(.03,Loft([[-.12,.11,.17,.07],[-.04,.11,.165,.065],[.03,.09,.11,.02],[.1,.085,.09,0]],2.3,.03));k.pair(bt,TE,'footL',{h:.012});k.pair(Loft([[-.16,.122,.185,.07],[-.115,.122,.185,.07]],2.4,.015),SO,'footL',{h:.011});k.pair(U(...rng(3,i=>at(rz(Cap([-.045,0,0],[.045,0,0],.009),0),0,.02-.022*i,.1+.035*i))),JC,'footL',{h:.0088})}
  const hs=k.hs;k.hs=1.04;mao(k,'L','open',SK,{curl:.6,back:.003});mao(k,'R','open',SK,{curl:.6,back:.003});k.hs=hs;
