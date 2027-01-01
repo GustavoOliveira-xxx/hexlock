@@ -1,4 +1,4 @@
-// Folhas de inspeção das 94: docs/fichas/detalhes-N.jpg (5 vistas) e estados-N.jpg (9 estados), seis skins por folha de cada parte. folhas.mjs 0-21 fotografa; folhas.mjs junta monta
+// Folhas de inspeção de todas as skins: docs/fichas/detalhes-N.jpg (5 vistas) e estados-N.jpg (9 estados), seis skins por folha de cada parte. folhas.mjs 0-21 fotografa; folhas.mjs junta monta
 import {open,base,srv} from './shot.mjs';import fs from 'fs';import {execFileSync} from 'child_process';const D='dist/novo/folhas',modo=process.argv[2];fs.mkdirSync(D,{recursive:true});
 if(modo==='junta'){srv.close();execFileSync('python3',['-I','-c',`
 from PIL import Image,ImageDraw,ImageFont
@@ -7,8 +7,8 @@ n=[x['nome'] for x in json.load(open('dist/site/dados.json'))]
 for f in glob.glob('docs/fichas/detalhes-*.jpg')+glob.glob('docs/fichas/estados-*.jpg'): os.remove(f)
 for k,cols in (('detalhes',2),('estados',1)):
     por=18 if k=='detalhes' else 15
-    for s in range(0,94,por):
-        im=[Image.open('${D}/%s-%02d.jpg'%(k,i)) for i in range(s,min(94,s+por))];w,h=im[0].size;L=(len(im)+cols-1)//cols
+    for s in range(0,len(n),por):
+        im=[Image.open('${D}/%s-%02d.jpg'%(k,i)) for i in range(s,min(len(n),s+por))];w,h=im[0].size;L=(len(im)+cols-1)//cols
         o=Image.new('RGB',(w*cols,L*(h+22)),(24,22,28));d=ImageDraw.Draw(o)
         for j,m in enumerate(im):
             x=j%cols*w;y=j//cols*(h+22);d.text((x+8,y+5),'%d  %s'%(s+j,n[s+j]),fill=(255,240,214));o.paste(m,(x,y+22))

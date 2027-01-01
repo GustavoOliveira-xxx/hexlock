@@ -23,7 +23,7 @@ export const CAMPANHA = [
   [9, 6, 38, 'Rege a orquestra da ópera.'],
   [9, 12, 56, 'A ópera em pessoa: cortina, máscara e palco no corpo.'],
   [10, 6, 20, 'A sombra elegante que é dona do último mundo.'],
-  [10, 12, 23, 'O que sobra depois do eclipse. A maior mudança de presença do elenco, e ainda há 80 fases para usar.'],
+  [10, 12, 23, 'O que sobra quando a Vesper apaga a última luz. A maior mudança de presença do elenco, e ainda há 80 fases para usar.'],
 ];
 const dois = n => String(n).padStart(2, '0');
 export const idFase = (mundo, fase, virada) => (virada ? 'T' : '') + mundo + '-' + dois(fase);
