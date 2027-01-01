@@ -28,7 +28,7 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 13 | Coral | Deep Sea | 478 / 213 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
 | 14 | Tsunami | Deep Sea | 448 / 210 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
 | 15 | Ronin | Blades | 662 / 215 KB | sim | 0 | 0 | 0 | 170° | Sem observação. |
-| 16 | Shogun | Blades | 580 / 226 KB | sim | 0 | 0 | 0.018 | 87° | Sem observação. |
+| 16 | Shogun | Blades | 568 / 220 KB | sim | 0 | 0 | 0.018 | 87° | Sem observação. |
 | 17 | Imperial Dragon | Blades | 529 / 203 KB | sim | 0 | 0 | 0 | 94° | Sem observação. |
 | 18 | Kitsune | Blades | 568 / 222 KB | sim | 0 | -0.04 | 0 | 84° | Sem observação. |
 | 19 | Tempest | Blades | 431 / 206 KB | sim | 0 | 0 | 0.001 | 83° | Sem observação. |
@@ -40,7 +40,7 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 25 | Basalt | Relics | 310 / 329 KB | sim | 0 | 0 | 0.038 | 93° | Sem observação. |
 | 26 | Cobalt | Relics | 449 / 172 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
 | 27 | Clockwork | Relics | 443 / 189 KB | sim | 0 | 0 | 0 | 138° | Sem observação. |
-| 28 | Monarch | Relics | 548 / 207 KB | sim | 0 | 0 | 0 | 67° | Sem observação. |
+| 28 | Monarch | Relics | 535 / 201 KB | sim | 0 | 0 | 0 | 67° | Sem observação. |
 | 29 | Divinity | Relics | 653 / 334 KB | sim | 0 | 0 | 0 | 80° | Na vitória o cetro passa rente à cabeça por um instante. |
 | 30 | Poppy | Greenhouse | 634 / 305 KB | sim | 0 | 0 | 0 | 88° | Sem observação. |
 | 31 | Carnivora | Greenhouse | 623 / 273 KB | sim | 0 | 0 | 0.012 | 88° | Sem observação. |
@@ -56,7 +56,7 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 41 | Harvest | Patchwork | 425 / 182 KB | sim | 0 | 0 | 0.043 | 83° | Sem observação. |
 | 42 | Frost | Patchwork | 593 / 202 KB | sim | 0 | 0 | 0 | 104° | Sem observação. |
 | 43 | Absolute Zero | Patchwork | 296 / 314 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
-| 44 | Revenant | Patchwork | 467 / 235 KB | sim | 0 | 0 | 0 | 64° | Sem observação. |
+| 44 | Revenant | Patchwork | 454 / 228 KB | sim | 0 | 0 | 0 | 64° | Sem observação. |
 | 45 | Inkborn | Atelier | 380 / 202 KB | sim | 0 | -0.04 | 0 | 131° | Sem observação. |
 | 46 | Sketch | Atelier | 512 / 181 KB | sim | 0 | 0 | 0.029 | 116° | Sem observação. |
 | 47 | Toybox | Atelier | 353 / 178 KB | sim | 0 | 0 | 0.019 | 134° | Sem observação. |
@@ -68,14 +68,14 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 53 | Obsidian | Old Lands | 200 / 198 KB | sim | 0 | -0.001 | 0.013 | 101° | Sem observação. |
 | 54 | Scarab | Old Lands | 453 / 195 KB | sim | 0 | 0 | 0 | 95° | Na vitória o cajado passa rente à cabeça por um instante. |
 | 55 | Ace of Clubs | Stage | 397 / 186 KB | sim | 0 | 0 | 0 | 89° | Sem observação. |
-| 56 | Opera | Stage | 596 / 255 KB | sim | 0 | 0 | 0 | 142° | Sem observação. |
+| 56 | Opera | Stage | 581 / 248 KB | sim | 0 | 0 | 0 | 142° | Sem observação. |
 | 57 | Void | Stage | 464 / 195 KB | sim | 0 | -0.003 | 0 | 81° | Na finalização o cetro passa rente ao quadril por um instante. |
 | 58 | Jester | Stage | 425 / 194 KB | sim | 0 | 0 | 0.002 | 81° | Sem observação. |
 | 59 | Dice | Stage | 498 / 187 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
 | 60 | Specter | Midnight | 268 / 184 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
 | 61 | Plague | Midnight | 403 / 214 KB | sim | 0 | 0 | 0.007 | 145° | Sem observação. |
 | 62 | Gargoyle | Midnight | 361 / 204 KB | sim | 0 | 0 | 0 | 107° | Sem observação. |
-| 63 | The Count | Midnight | 435 / 211 KB | sim | 0 | 0 | 0.007 | 77° | Sem observação. |
+| 63 | The Count | Midnight | 420 / 204 KB | sim | 0 | 0 | 0.007 | 77° | Sem observação. |
 | 64 | Lightkeeper | Midnight | 540 / 198 KB | sim | 0 | 0 | 0 | 80° | Sem observação. |
 | 65 | Lionheart | Bestiary | 663 / 188 KB | sim | 0 | 0 | 0 | 115° | Sem observação. |
 | 66 | Moth | Bestiary | 445 / 194 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
@@ -93,16 +93,16 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 78 | Stinger | Metamorphoses I | 322 / 174 KB | sim | 0 | -0.008 | 0.024 | 96° | Sem observação. |
 | 79 | Stained Glass | Metamorphoses I | 468 / 326 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
 | 80 | Wrecker | Metamorphoses I | 268 / 175 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
-| 81 | Pumpkin | Metamorphoses II | 575 / 277 KB | sim | 0 | 0 | 0.044 | 103° | Na entrada, encolhida, a mão toca a abóbora por um instante. |
+| 81 | Pumpkin | Metamorphoses II | 561 / 270 KB | sim | 0 | 0 | 0.044 | 103° | Na entrada, encolhida, a mão toca a abóbora por um instante. |
 | 82 | Reverb | Metamorphoses II | 385 / 189 KB | sim | 0 | -0.018 | 0 | 88° | Sem observação. |
 | 83 | Blossom | Metamorphoses II | 796 / 528 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
 | 84 | Ivory | Metamorphoses II | 504 / 232 KB | sim | 0 | 0 | 0 | 110° | Sem observação. |
 | 85 | Mirage | Metamorphoses II | 458 / 202 KB | sim | 0 | 0 | 0 | 81° | Sem observação. |
 | 86 | Sentinela CK | CK Secret Skins | 790 / 211 KB | sim | 0 | 0 | 0 | 89° | Personagem original do Gustavo, com nome definitivo. |
-| 87 | Oracle CK | CK Secret Skins | 606 / 200 KB | sim | 0 | 0 | 0 | 74° | O cajado brota do piso ao lado da mão e só depois é segurado. |
-| 88 | Bong | CK Secret Skins | 631 / 224 KB | sim | 0 | 0 | 0 | 81° | Na finalização a mão passa rente ao quadril por um instante. |
-| 89 | ZolaCK | CK Secret Skins | 507 / 182 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
-| 90 | Senhor ConneCK | CK Secret Skins | 657 / 195 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
+| 87 | Oracle CK | CK Secret Skins | 751 / 192 KB | sim | 0 | -0.004 | 0 | 74° | O cajado brota do piso ao lado da mão e só depois é segurado. |
+| 88 | Bong | CK Secret Skins | 592 / 213 KB | sim | 0 | 0 | 0 | 81° | Na finalização a mão passa rente ao quadril por um instante. |
+| 89 | ZolaCK | CK Secret Skins | 507 / 182 KB | sim | 0 | -0.001 | 0 | 83° | Sem observação. |
+| 90 | Senhor ConneCK | CK Secret Skins | 761 / 196 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
 | 91 | Kairo | CK Secret Skins | 526 / 243 KB | sim | 0 | 0 | 0 | 77° | Sem observação. |
 | 92 | italiCK | CK Secret Skins | 369 / 191 KB | sim | 0 | 0 | 0 | 80° | Sem observação. |
-| 93 | Baron CK | CK Secret Skins | 762 / 181 KB | sim | 0 | 0 | 0.009 | 88° | Sem observação. |
+| 93 | Baron CK | CK Secret Skins | 762 / 181 KB | sim | 0 | -0.006 | 0.009 | 88° | Sem observação. |
