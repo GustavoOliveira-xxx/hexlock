@@ -1227,7 +1227,7 @@
   "id": 18,
   "nome": "Kitsune",
   "arquivo": "animados/18.glb",
-  "kb": 1188,
+  "kb": 1187,
   "triangulos": 87354,
   "materiais": 1,
   "ossos": 63,
@@ -5851,10 +5851,10 @@
   "id": 86,
   "nome": "Sentinela CK",
   "arquivo": "animados/86.glb",
-  "kb": 1050,
-  "triangulos": 111425,
-  "materiais": 1,
-  "ossos": 47,
+  "kb": 1192,
+  "triangulos": 123336,
+  "materiais": 4,
+  "ossos": 45,
   "encaixes": [
    "handL",
    "handR",
@@ -5869,55 +5869,55 @@
     "movimento": "idle-86",
     "segundos": 3,
     "golpe": null,
-    "canais": 59
+    "canais": 55
    },
    {
     "nome": "Entrance",
     "movimento": "enter-86",
     "segundos": 2.2,
     "golpe": null,
-    "canais": 60
+    "canais": 58
    },
    {
     "nome": "Power",
     "movimento": "power-86",
     "segundos": 1.65,
     "golpe": 1,
-    "canais": 62
+    "canais": 58
    },
    {
     "nome": "Run",
     "movimento": "run-86",
     "segundos": 1.2,
     "golpe": null,
-    "canais": 59
+    "canais": 58
    },
    {
     "nome": "Prank",
     "movimento": "prank-86",
     "segundos": 1.7,
     "golpe": null,
-    "canais": 61
+    "canais": 58
    },
    {
     "nome": "Victory",
     "movimento": "win-86",
     "segundos": 2.5,
     "golpe": null,
-    "canais": 61
+    "canais": 60
    },
    {
     "nome": "Impact",
     "movimento": "bump-86",
     "segundos": 0.8,
     "golpe": null,
-    "canais": 60
+    "canais": 59
    },
    {
     "nome": "Finisher",
     "movimento": "fin-86",
     "segundos": 1.8,
-    "golpe": 0.95,
+    "golpe": 1,
     "canais": 60
    },
    {
@@ -5925,14 +5925,490 @@
     "movimento": "run-86",
     "segundos": 0.42,
     "golpe": null,
-    "canais": 59
+    "canais": 58
    },
    {
     "nome": "HoverBrake",
     "movimento": "brake-86",
     "segundos": 0.48,
     "golpe": null,
+    "canais": 59
+   }
+  ]
+ },
+ {
+  "id": 87,
+  "nome": "Oracle CK",
+  "arquivo": "animados/87.glb",
+  "kb": 914,
+  "triangulos": 101593,
+  "materiais": 1,
+  "ossos": 49,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": "Verdant Staff",
+  "maoDoItem": "L",
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-87",
+    "segundos": 4.2,
+    "golpe": null,
+    "canais": 56
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-87",
+    "segundos": 3.6,
+    "golpe": null,
+    "canais": 63
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-87",
+    "segundos": 2,
+    "golpe": 1.15,
     "canais": 60
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-87",
+    "segundos": 2,
+    "golpe": null,
+    "canais": 57
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-87",
+    "segundos": 2.6,
+    "golpe": null,
+    "canais": 59
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-87",
+    "segundos": 0.5,
+    "golpe": null,
+    "canais": 59
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2,
+    "golpe": 1.05,
+    "canais": 59
+   }
+  ]
+ },
+ {
+  "id": 88,
+  "nome": "Bong",
+  "arquivo": "animados/88.glb",
+  "kb": 975,
+  "triangulos": 98996,
+  "materiais": 1,
+  "ossos": 59,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": null,
+  "maoDoItem": null,
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-88",
+    "segundos": 4,
+    "golpe": null,
+    "canais": 70
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-88",
+    "segundos": 2.6,
+    "golpe": null,
+    "canais": 71
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-88",
+    "segundos": 1.9,
+    "golpe": 1.05,
+    "canais": 71
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-88",
+    "segundos": 2,
+    "golpe": null,
+    "canais": 71
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-88",
+    "segundos": 2.7,
+    "golpe": null,
+    "canais": 72
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-88",
+    "segundos": 0.5,
+    "golpe": null,
+    "canais": 72
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2,
+    "golpe": 1.05,
+    "canais": 73
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "nome": "ZolaCK",
+  "arquivo": "animados/89.glb",
+  "kb": 784,
+  "triangulos": 84294,
+  "materiais": 1,
+  "ossos": 52,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": null,
+  "maoDoItem": null,
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-89",
+    "segundos": 4,
+    "golpe": null,
+    "canais": 56
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-89",
+    "segundos": 2.8,
+    "golpe": null,
+    "canais": 58
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-89",
+    "segundos": 1.9,
+    "golpe": 1.05,
+    "canais": 57
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-89",
+    "segundos": 2.1,
+    "golpe": null,
+    "canais": 57
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-89",
+    "segundos": 2.6,
+    "golpe": null,
+    "canais": 60
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-89",
+    "segundos": 0.5,
+    "golpe": null,
+    "canais": 59
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2,
+    "golpe": 1.05,
+    "canais": 59
+   }
+  ]
+ },
+ {
+  "id": 90,
+  "nome": "Senhor ConneCK",
+  "arquivo": "animados/90.glb",
+  "kb": 988,
+  "triangulos": 111555,
+  "materiais": 2,
+  "ossos": 46,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": null,
+  "maoDoItem": null,
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-90",
+    "segundos": 4,
+    "golpe": null,
+    "canais": 58
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-90",
+    "segundos": 2.6,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-90",
+    "segundos": 1.9,
+    "golpe": 1.05,
+    "canais": 62
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-90",
+    "segundos": 2.2,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-90",
+    "segundos": 2.6,
+    "golpe": null,
+    "canais": 62
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-90",
+    "segundos": 0.5,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2,
+    "golpe": 1.05,
+    "canais": 62
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "nome": "Kairo",
+  "arquivo": "animados/91.glb",
+  "kb": 875,
+  "triangulos": 77770,
+  "materiais": 2,
+  "ossos": 52,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": null,
+  "maoDoItem": null,
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-91",
+    "segundos": 4.4,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-91",
+    "segundos": 2.7,
+    "golpe": null,
+    "canais": 66
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-91",
+    "segundos": 2,
+    "golpe": 1.15,
+    "canais": 65
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-91",
+    "segundos": 2.2,
+    "golpe": null,
+    "canais": 64
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-91",
+    "segundos": 2.8,
+    "golpe": null,
+    "canais": 66
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-91",
+    "segundos": 0.5,
+    "golpe": null,
+    "canais": 64
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2.1,
+    "golpe": 1.1,
+    "canais": 65
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "nome": "italiCK",
+  "arquivo": "animados/92.glb",
+  "kb": 686,
+  "triangulos": 58377,
+  "materiais": 1,
+  "ossos": 53,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": null,
+  "maoDoItem": null,
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-92",
+    "segundos": 4,
+    "golpe": null,
+    "canais": 58
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-92",
+    "segundos": 2.8,
+    "golpe": null,
+    "canais": 61
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-92",
+    "segundos": 1.9,
+    "golpe": 1.05,
+    "canais": 63
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-92",
+    "segundos": 2.2,
+    "golpe": null,
+    "canais": 60
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-92",
+    "segundos": 2.8,
+    "golpe": null,
+    "canais": 62
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-92",
+    "segundos": 0.5,
+    "golpe": null,
+    "canais": 62
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2,
+    "golpe": 1.05,
+    "canais": 63
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "nome": "Baron CK",
+  "arquivo": "animados/93.glb",
+  "kb": 1044,
+  "triangulos": 132993,
+  "materiais": 1,
+  "ossos": 37,
+  "encaixes": [
+   "handL",
+   "handR",
+   "item",
+   "power"
+  ],
+  "item": "Golden Sabre",
+  "maoDoItem": "L",
+  "animacoes": [
+   {
+    "nome": "lobby_idle",
+    "movimento": "lobby-93",
+    "segundos": 4.6,
+    "golpe": null,
+    "canais": 46
+   },
+   {
+    "nome": "entrada",
+    "movimento": "enter-93",
+    "segundos": 3.6,
+    "golpe": null,
+    "canais": 52
+   },
+   {
+    "nome": "poder",
+    "movimento": "poder-93",
+    "segundos": 2.1,
+    "golpe": 1.2,
+    "canais": 49
+   },
+   {
+    "nome": "travessura",
+    "movimento": "prank-93",
+    "segundos": 2.3,
+    "golpe": null,
+    "canais": 48
+   },
+   {
+    "nome": "vitoria",
+    "movimento": "win-93",
+    "segundos": 3,
+    "golpe": null,
+    "canais": 49
+   },
+   {
+    "nome": "impacto",
+    "movimento": "brake-93",
+    "segundos": 0.53,
+    "golpe": null,
+    "canais": 49
+   },
+   {
+    "nome": "finalizacao",
+    "movimento": "cards",
+    "segundos": 2.3,
+    "golpe": 1.25,
+    "canais": 49
    }
   ]
  }

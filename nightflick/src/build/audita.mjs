@@ -1,5 +1,5 @@
 // uso: node src/build/audita.mjs [ids] [saida.json]
-import {open,base,srv} from './shot.mjs';import fs from 'fs';const ids=process.argv[2]&&process.argv[2]!=='-'?process.argv[2].split(',').map(Number):[...Array(87).keys()],{b}=await open(),fila=[];for(let i=0;i<ids.length;i+=4)fila.push(ids.slice(i,i+4));const o=[];
+import {open,base,srv} from './shot.mjs';import fs from 'fs';const ids=process.argv[2]&&process.argv[2]!=='-'?process.argv[2].split(',').map(Number):[...Array(94).keys()],{b}=await open(),fila=[];for(let i=0;i<ids.length;i+=4)fila.push(ids.slice(i,i+4));const o=[];
 await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.log(String(e.stack||e).slice(0,500));process.exit(1)});while(fila.length){const g=fila.shift();await p.goto(base+'src/web/audita.html?ids='+g);await p.waitForFunction(()=>document.title==='ok',null,{timeout:120000});o.push(...await p.evaluate(()=>window.saida))}}));o.sort((a,b)=>a.id-b.id);if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(o));
 const l=(n,f,g)=>{const x=o.filter(f);console.log(n+' ['+x.length+']: '+x.map(g).join(' | '))};
 l('surge na mão',x=>x.pop.some(p=>/NA_MAO/.test(p)),x=>x.id+' '+x.pop.filter(p=>/NA_MAO/.test(p)).map(p=>p.replace(' NA_MAO','')).join(','));l('solto no corpo >.05',x=>x.solto[0]>.05,x=>x.id+' '+x.solto);

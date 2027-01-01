@@ -1,6 +1,6 @@
-# Matriz das 87 skins
+# Matriz das 94 skins
 
-Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 86 regulares e 1 secreta (ID 86). Animações na ordem: lobby idle, entrada, poder, travessura, vitória, freada, finalização. A secreta tem os dez clipes do contrato dela, em `SENTINELA.md`. Cada skin tem a própria partitura nos sete estados, na corrida e no impacto: `idle-NN`, `enter-NN` e assim por diante pertencem só à skin NN; a finalização de cada skin, com adereços e inimigo, está em `src/web/finais-*.js`. Todas têm encaixes `handL`, `handR` e `power`; `item` existe quando há objeto na mão.
+Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 86 regulares e 8 secretas (IDs 86 a 93). Animações na ordem: lobby idle, entrada, poder, travessura, vitória, freada, finalização. A Sentinela CK tem os dez clipes do contrato dela, em `SENTINELA.md`. Cada skin tem a própria partitura nos sete estados, na corrida e no impacto: `idle-NN`, `enter-NN` e assim por diante pertencem só à skin NN; a finalização de cada skin, com adereços e inimigo, está em `src/web/finais-*.js`. Todas têm encaixes `handL`, `handR` e `power`; `item` existe quando há objeto na mão.
 
 | ID | Skin | Coleção | Poder | Item (mão) | Triângulos | Ossos | KB | Movimentos |
 |---|---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 86 regulares e 
 | 15 | Ronin | Lâminas | Lua de aço | Katana lunar (esquerda) | 107794 | 39 | 998 | lobby-15, enter-15, poder-15, prank-15, win-15, brake-15, corta |
 | 16 | Xogum | Lâminas | Sol partido | Naginata (esquerda) | 90348 | 43 | 935 | lobby-16, enter-16, poder-16, prank-16, win-16, brake-16, esmaga |
 | 17 | Dragão Imperial | Lâminas | Pérola do céu | Pérola do dragão (esquerda) | 86063 | 51 | 1069 | lobby-17, enter-17, poder-17, prank-17, win-17, brake-17, queima |
-| 18 | Kitsune | Lâminas | Fogo de raposa | Sino de raposa (esquerda) | 87354 | 63 | 1188 | lobby-18, enter-18, poder-18, prank-18, win-18, brake-18, queima |
+| 18 | Kitsune | Lâminas | Fogo de raposa | Sino de raposa (esquerda) | 87354 | 63 | 1187 | lobby-18, enter-18, poder-18, prank-18, win-18, brake-18, queima |
 | 19 | Tempestade | Lâminas | Corte de raio | Para-raios (esquerda) | 69230 | 47 | 864 | lobby-19, enter-19, poder-19, prank-19, win-19, brake-19, congela |
 | 20 | Eclipse | Cosmos | Lua negra | mãos livres | 55979 | 36 | 691 | lobby-20, enter-20, poder-20, prank-20, win-20, brake-20, some |
 | 21 | Solaris | Cosmos | Labareda | Disco solar (esquerda) | 77968 | 40 | 868 | lobby-21, enter-21, poder-21, prank-21, win-21, brake-21, queima |
@@ -90,4 +90,11 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 86 regulares e 
 | 83 | Florada | Metamorfoses II | Vendaval de pétalas | mãos livres | 91448 | 36 | 1164 | lobby-83, enter-83, poder-83, prank-83, win-83, brake-83, voa |
 | 84 | Marfim | Metamorfoses II | Avalanche | Martelo de gelo (esquerda) | 76117 | 42 | 873 | lobby-84, enter-84, poder-84, prank-84, win-84, brake-84, congela |
 | 85 | Miragem | Metamorfoses II | Selo dos desejos | Lâmpada (esquerda) | 73658 | 51 | 1042 | lobby-85, enter-85, poder-85, prank-85, win-85, brake-85, engole |
-| 86 | Sentinela CK | Skins Secretas CK | Célula de Fluxo | mãos livres | 111425 | 47 | 1050 | idle-86, enter-86, power-86, run-86, prank-86, win-86, bump-86, fin-86, run-86, brake-86 |
+| 86 | Sentinela CK | Skins Secretas CK | Flux Cell | mãos livres | 123336 | 45 | 1192 | idle-86, enter-86, power-86, run-86, prank-86, win-86, bump-86, fin-86, run-86, brake-86 |
+| 87 | Oracle CK | Skins Secretas CK | Orb of Morrow | Verdant Staff (esquerda) | 101593 | 49 | 914 | lobby-87, enter-87, poder-87, prank-87, win-87, brake-87, cards |
+| 88 | Bong | Skins Secretas CK | High Noon | mãos livres | 98996 | 59 | 975 | lobby-88, enter-88, poder-88, prank-88, win-88, brake-88, cards |
+| 89 | ZolaCK | Skins Secretas CK | Hard Reset | mãos livres | 84294 | 52 | 784 | lobby-89, enter-89, poder-89, prank-89, win-89, brake-89, cards |
+| 90 | Senhor ConneCK | Skins Secretas CK | Eureka Line | mãos livres | 111555 | 46 | 988 | lobby-90, enter-90, poder-90, prank-90, win-90, brake-90, cards |
+| 91 | Kairo | Skins Secretas CK | Alignment | mãos livres | 77770 | 52 | 875 | lobby-91, enter-91, poder-91, prank-91, win-91, brake-91, cards |
+| 92 | italiCK | Skins Secretas CK | Tricolore | mãos livres | 58377 | 53 | 686 | lobby-92, enter-92, poder-92, prank-92, win-92, brake-92, cards |
+| 93 | Baron CK | Skins Secretas CK | Long Live the Light | Golden Sabre (esquerda) | 132993 | 37 | 1044 | lobby-93, enter-93, poder-93, prank-93, win-93, brake-93, cards |

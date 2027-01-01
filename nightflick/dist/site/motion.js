@@ -205,6 +205,8 @@ export class Actor {
     const m = this.info; if (m.spin) for (const n in m.spin) if (b[n]) { const s = m.spin[n]; const k = this.time * (1 + (this.state === 'power' ? .8 : 0)); b[n].quaternion.copy(R[n].lq).multiply(qe(s[0] * k, s[1] * k, s[2] * k, 'XYZ')) }
     if (m.osc) for (const n in m.osc) if (b[n]) { const [ax, am, fr, ph, g] = m.osc[n], a = am * sin(this.time * fr + (ph || 0)) + (g || 0) * x.g[0]; b[n].quaternion.copy(R[n].lq).multiply(qe(ax === 'x' ? a : 0, ax === 'y' ? a : 0, ax === 'z' ? a : 0, 'XYZ')) }
     if (m.pump) for (const n in m.pump) if (b[n]) { const [am, fr, g] = m.pump[n], k = 1 + am * sin(this.time * fr) + (g || 0) * x.g[0]; b[n].scale.set(m.pump[n][3] === 'x' ? k : 1, m.pump[n][3] === 'x' ? 1 : k, 1) }
+    // pé não entra no piso: se a pose pediu mais do que a perna alcança, o corpo inteiro sobe o que falta
+    if (this.leg && b.body) { b.root.updateMatrixWorld(true); let falta = 0; for (const S of ['L', 'R']) { b['foot' + S].getWorldPosition(v1); b.root.worldToLocal(v1); falta = max(falta, R['foot' + S].p.y - .04 - v1.y); } if (falta > 0 && falta < .4) b.body.position.y += falta; }
     this.springs(dt);
   }
   springs(dt) {

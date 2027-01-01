@@ -10,6 +10,8 @@ export default function italick(k){
  k.H(D(ar,at(Ext(hx(-.085),.2,.02),0,0,.24)),BR,{h:.0135});k.H(at(Ext(d2(hx(-.082),hx(-.155)),.03,.014),0,0,.165),AZ,{h:.0105});k.H(at(Ext(hx(-.15),.02,.008),0,0,.13),PN,{h:.012});k.H(at(Ext(d2(o2(hx(0),-.005),hx(-.018)),.012,.005),0,0,-.236),AE,{h:.011});
  // nuca: tampa azul, saídas de ar e parafusos
  k.H(at(Ext(hx(-.13),.035,.022),0,0,-.25),AZ,{h:.0125});k.H(rng(5,i=>at(B(.2-.012*i,.014,.014,.006),0,.16-.075*i,-.285)),CE,{h:.0095});k.H([[-.46,.3],[.46,.3],[-.3,-.33],[.3,-.33]].map(([x,y])=>at(rx(Cyl(.024,.012,.005),PI/2),x,y,-.243)),AC,{h:.0088});
+ // discos laterais, como no modelo 3D oficial do EnriCKo: tampa azul e miolo cromado, rentes à moldura
+ for(const sg of [-1,1]){const q=f=>at(rz(f,-sg*(PI/2-.365)),sg*.617,.19,-.04);k.H(q(Cyl(.118,.03,.012)),AZ,{h:.0105});k.H(q(Tor(.098,.008,0,.032,0)),AE,{h:.0085});k.H(q(at(Cyl(.06,.022,.01),0,.034,0)),AC,{h:.0088})}
  // boné baixo sobre a moldura
  k.H(I(Loft([[.44,.335,.2],[.5,.33,.2],[.545,.28,.17],[.58,.17,.11],[.592,.05,.04]],2.3,.02),reg((x,y,z)=>.455-y)),AZ,{h:.0115});k.H(mk((x,y,z)=>{const q=hypot(x/1.68,z)-.202;return hypot(q,y-.487)-.014},[-.4,.46,-.25,.4,.52,.25]),AE,{h:.0095});
  // lentes: câmera à esquerda de quem vê, obturador de três pás à direita. Cada uma tem osso próprio
@@ -34,7 +36,7 @@ export default function italick(k){
  {const es=(e=0)=>cpoly([[.155-e,1.2+e],[.2,1.21+e],[.245+e,1.2+e],[.245+e,1.14],[.2,1.085-e],[.155-e,1.14]],2),fa=(a,b)=>i2(es(-.002),poly([[a,1.0],[b,1.0],[b,1.3],[a,1.3]]));k.C(Dec(cp,es(.008),.022),OU,{h:.0082});k.C(Dec(cp,fa(.14,.185),.027),VD,{h:.0075});k.C(Dec(cp,fa(.185,.215),.0275),BC,{h:.0075});k.C(Dec(cp,fa(.215,.26),.027),VM,{h:.0075})}
  // grelha, botão, luzes, fenda e placa azul
  const wd=(g,t,m,h=.0088)=>k.W(Dec(cp,g,t),m,{h}),rr=(x0,y0,x1,y1,r)=>o2(poly([[x0+r,y0+r],[x1-r,y0+r],[x1-r,y1-r],[x0+r,y1-r]]),r);wd(rr(-.26,.565,.01,.615,.012),.01,CE);wd(u2(...rng(10,i=>rr(-.247+.0252*i,.573,-.23+.0252*i,.607,.004))),.017,CZ,.008);wd(rr(-.26,.5,.005,.525,.012),.007,CE);k.bone('botao',[.105,.59,surf(cp,.105,.59)],'hips');k.add(at(rx(U(Cyl(.046,.016,.006),Tor(.036,.01,0,.014,0)),PI/2),.105,.59,surf(cp,.105,.59)+.01),CZ,'botao',{world:1,h:.0085});k.add(at(B(.006,.022,.006,.002),.105,.602,surf(cp,.105,.59)+.032),BR,'botao',{world:1,h:.0075});
- k.bone('luzes',[.2,.59,.27],'hips');k.add([.185,.225].map(x=>at(S(.0145),x,.585,surf(cp,x,.585)+.004)),M.glow('#58e07a',1.3),'luzes',{world:1,h:.0075});wd(cpoly([[-.215,.13],[-.21,.2],[-.18,.225],[0,.232],[.18,.225],[.21,.2],[.215,.13]],3),.018,AZ,.0105);
+ k.bone('luzes',[.2,.59,.27],'hips');[['#5cc8f2',.185],['#ff4b3e',.225]].forEach(([c,x])=>k.add(at(S(.0145),x,.585,surf(cp,x,.585)+.004),M.glow(c,1.3),'luzes',{world:1,h:.0075}));wd(cpoly([[-.215,.13],[-.21,.2],[-.18,.225],[0,.232],[.18,.225],[.21,.2],[.215,.13]],3),.018,AZ,.0105);
  // costas: portinhola com alça
  k.C(Dec(cp,pn(0),.012,-1),B2,{h:.0115});k.C(Dec(cp,d2(pn(.014),pn(-.004)),.01,-1),CZ,{h:.0088});k.C(Tube([[-.1,1.08,-.25,.014],[-.09,1.08,-.31,.016],[.09,1.08,-.31,.016],[.1,1.08,-.25,.014]],2),CZ,{h:.0092});k.C(Dec(cp,u2(...rng(4,i=>rr(-.14,.82+.045*i,.14,.84+.045*i,.009))),.017,-1),CE,{h:.0085});
  // casulos das rodas e rodas com sulcos, cada roda gira no próprio osso
