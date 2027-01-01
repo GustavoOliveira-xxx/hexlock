@@ -1,6 +1,6 @@
-// Skins Secretas CK: registro permanente e extensível, separado das 86 regulares.
-// Fora do sorteio da MorphPop, fora da conta 86/86, sem moeda, sem prazo e sem vantagem de jogo.
-// Para somar um mascote aprovado: uma entrada nova em SECRETAS, com ID estável, skin a partir de 86 e enigma provado por src/build/secretas.mjs.
+// Skins Secretas CK: registro permanente e extensível, separado das regulares.
+// Fora do sorteio da MorphPop, fora da conta da coleção regular, sem moeda, sem prazo e sem vantagem de jogo.
+// Para somar um mascote aprovado: uma entrada nova em SECRETAS, com ID estável, skin com número que nenhuma regular use e enigma provado por src/build/secretas.mjs.
 // pista.depoisDe = fase que acende a pista; pista.secretas = quantas outras secretas acendem a pista
 // missao.pedidos: energia (células nas fases) | golpes (derrotas contadas uma vez por fase vencida) | enigmas | campanha | moedas | secretas. A skin sai sozinha quando todos fecham, em qualquer ordem
 /** SecretSkinDefinition: id, skin, mascote, origem, estado (playable | in_development | planned), nome, busca, pista, enigma, missao, premio, vantagem, ficha */

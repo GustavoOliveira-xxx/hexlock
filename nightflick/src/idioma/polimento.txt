@@ -8,43 +8,43 @@
 6|Cabeça nova, visor e mandíbula integrados à carcaça; mãos mecânicas reesculpidas.
 7|Aglomerado de cristal na nuca.
 8|Abas do nemes unidas atrás da cabeça.
-9|Arte lateral do gabinete, respiro, tomada e cabo na parte de trás.
+9|Skin nova no lugar de Arcade: redoma de vidro com balas de verdade dentro, tampa com puxador, manivela no peito e luvas douradas.
 10|Fotóforos e guelras.
-11|Manchas, cristas e nadadeiras.
-12|Cabelo, nó da bandana, trança e costeletas.
-13|Cracas e anêmonas presas no elmo.
+11|Skin nova no lugar de Kraken: escafandro de latão com grade e visor verde, válvulas, mangueira e cinto de chumbo.
+12|Skin nova no lugar de Corsair: máscara branca de bico, chapéu de palha com pluma, casaco bordado e remo de madeira.
+13|Skin nova no lugar de Coral: armadura de concha em leque com madrepérola e pérola no peito, membros com articulação.
 14|Linhas de espuma e gotas correndo pela cabeça.
 15|Máscara e forro do elmo refeitos e ligados à cabeça; mãos reesculpidas.
 16|Laço de cordão e rebites atrás do elmo.
 17|Anéis nos chifres, pelo da bochecha e escamas até a nuca.
 18|Fita, pelagem branca e laranja na nuca e crista.
-19|Rachaduras de raio e nuvens em volta da cabeça.
-20|Parte de trás em cúpula, com lua e estrelas.
-21|Espiral e raios presos ao disco.
+19|Skin nova no lugar de Tempest: corpo de nuvem contínuo, sobrancelhas bravas, punhos azuis, redemoinho no lugar das pernas.
+20|Skin nova no lugar de Eclipse: capuz com chifres e lua crescente, lenços roxos soltos e saia longa. Corrida do Eclipse mantida.
+21|Skin nova no lugar de Solaris: redoma com visor, três órbitas inclinadas com planetas e mecanismo de sol no peito.
 22|Costuras, mangueiras e emblema da missão.
 23|Cabeça e órbitas refeitas como uma peça só; rosto legível no núcleo; mãos reesculpidas.
-24|Respiros e riscos de velocidade no capacete.
+24|Mesma personagem, refeita com acabamento novo: elmo com estrela, painéis, ombreiras e cauda de luz. Mão e estrela afastadas do tronco na freada.
 25|Rachaduras de lava e musgo entre as pedras.
 26|Emendas douradas e pintura floral na porcelana.
-27|Aro da caixa, rebites, engrenagens e janela traseira.
+27|Skin nova no lugar de Clockwork: cavaleiro de latão com elmo de grade, engrenagem no peito, chave de corda nas costas e espada.
 28|Laço e cachos da peruca.
-29|Trança em volta da cabeça, sob a auréola.
-30|Cabelo da nuca, sépalas e orelhas.
-31|Veias e espinhos.
-32|Cogumelos pequenos e esporos na nuca.
+29|Skin nova no lugar de Divinity: torre de xadrez de marfim com ameias, manto azul, flor de lis e cetro.
+30|Skin nova no lugar de Poppy: bule de porcelana com cartola, monóculo, bigode, colete e xícara com vapor.
+31|Skin nova no lugar de Carnivora: capacete de vidro com musgo, samambaia e cogumelo, avental de couro e lupa.
+32|Skin nova no lugar de Mycelium: parca azul com pelo, óculos de neve, cachecol, mochila e picareta.
 33|Orelha, cabelo e cordão com pingente.
 34|Correias, fivela e selo de risco biológico.
 35|Painel traseiro, botões e cabo.
-36|Costeletas e cachos sob a cabeleira espelhada.
+36|Skin nova no lugar de Disco: cabeça de disco com sulcos, rosto fixo na frente, fones e jaqueta vermelha.
 37|Crateras e estrelas gravadas. Nesta rodada: a lua cheia nasce atrás da cabeça e não tampa mais o rosto.
 38|Mechas da nuca, laço e orelhas.
-39|Correia do fole e parafusos.
+39|Skin nova no lugar de Squeezebox: elmo com penacho, saiote de couro, escudo que é gongo e baqueta de feltro.
 40|Cabelo de lã, coração e pontos de costura.
 41|Remendos e palha saindo das emendas.
 42|Floco bordado e barra de pele no capuz.
 43|Trincas de gelo e cristais na nuca.
 44|Remendo e pontos na costura do capuz.
-45|Pingos escorrendo e brilho de tinta fresca.
+45|Skin nova no lugar de Inkborn: porcelana branca com pintura vermelha, coque com pingente, quimono e leque.
 46|Orelha desenhada e rabiscos na nuca.
 47|Alvo, orelhas e faixa de brinquedo.
 48|Crista dobrada em papel, com vinco.
@@ -53,7 +53,7 @@
 51|Anel e gema em disco na nuca.
 52|Cabeça e mandíbula refeitas, chifres saindo do crânio, rachaduras contínuas de magma; mãos reesculpidas.
 53|Rachaduras de lava por dentro da obsidiana.
-54|Emendas do casco e gema.
+54|Skin nova no lugar de Scarab: ídolo de jade maciço com ornamentos dourados e selo de luz no peito.
 55|Cabelo da nuca, broche de paus e orelhas.
 56|Cordão de cortina com pingentes.
 57|Cúpula em espiral nas costas da cabeça.
@@ -64,15 +64,15 @@
 62|Brasas nas trincas, espinhos e musgo.
 63|Cabelo penteado para trás e fita.
 64|Cabelo longo da nuca e orelhas.
-65|Tranças na juba e joia.
+65|Skin nova no lugar de Lionheart: escamas em fileiras sobre as costas e a cauda, faixas nos pulsos e colete de viagem.
 66|Faixa da nuca e gola de pelo.
 67|Trança da juba com anéis e cicatriz.
 68|Quatro camadas de penas na cabeça.
-69|Desenho de óculos da naja e crista.
+69|Skin nova no lugar de Serpent: guelras em plumas com mola, sorriso largo, traje com estrela e véus de água.
 70|Orelhas, fivela e brincos.
 71|Lava escorrendo e pedras presas.
 72|Correia dos óculos, manchas e fios soltos.
-73|Cabelo em faixas de aurora e gema.
+73|Mesma identidade, remodelada: coroa e cabelo de fitas de aurora, rosto novo, traje de noite e saia em camadas de luz.
 74|Porta dos fundos, janelas e hera.
 75|Rosto, máscara e cabelo integrados à cabeça; mãos reesculpidas; voo com partida, planeio e parada.
 76|Cicatriz, manchas e nadadeira ligada ao crânio.
@@ -81,8 +81,8 @@
 79|Vitral continuado por toda a volta da cabeça, com chumbo.
 80|Cabine de escavadeira nova, com grade, faróis e escape.
 81|Cipós e folhas na nuca.
-82|Respiros, adesivos e tachas.
-83|Nós de madeira, musgo e flores.
+82|Skin nova no lugar de Reverb: projetor com dois rolos que giram, lente acesa, gravata e capa de película.
+83|Skin nova no lugar de Blossom: corpo de bolhas translúcidas com iridescência, visor escuro e cinto dourado.
 84|Tranças na pelagem e cristal de gelo.
 85|Nó do turbante e pontas soltas.
 86|Refeito sobre a arte aprovada do pacote Secret CK: roupa civil, matéria viva e placas no mesmo corpo, com a armadura percorrendo o tronco em onda contínua e reversível; rosto humano sempre à vista. Nesta rodada: íris azul.
@@ -93,3 +93,9 @@
 91|Modelo novo a partir da arte aprovada: cúpula com fitas de energia, gola alta, manto em camadas, runas de cobre e três anéis orbitais.
 92|Modelo novo a partir da arte aprovada, sem pernas: chassi com rodas que giram, lentes independentes, bigode e lenço com balanço próprio e pino na mão.
 93|Modelo novo a partir da arte aprovada: máscara com friso dourado, halo de raios em osso próprio, pelagem em mechas, cinturão com CK e sabre com brilho de lâmina. Nesta rodada: corrida de ninja, baixa e veloz.
+94|Skin nova: elmo branco com estrela e penacho azul, espada de luz, escudo com estrela e capa.
+95|Skin nova: baú de madeira com fechos dourados, tampa que abre de verdade, dentes, língua em corrente e olhos acesos.
+96|Skin nova: cápsula com bolas dentro, antena de mola, botão de girar no peito e luvas vermelhas.
+97|Skin nova: armadura laqueada com escamas de carpa, leque no elmo, máscara de raposa, katana e duas carpas de água.
+98|Skin nova: pelo em camadas, crista de cristais de gelo, olhos azuis e mãos pesadas.
+99|Skin nova: capuz claro com bordado, rosto em sombra, cachecol de seda comprido e duas lâminas.

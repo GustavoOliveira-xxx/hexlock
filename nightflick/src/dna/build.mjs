@@ -1,6 +1,6 @@
 // Constrói as skins com DNA próprio. uso: node src/dna/build.mjs [ids]   (SAIDA=pasta, padrão dist/glb)
 import {Dna} from './base.mjs';import {COSTAS} from './costas.mjs';import {ACAB} from './acabamento.mjs';import fs from 'fs';import {fork} from 'child_process';
-export const IDS=[...Array(86).keys()].filter(i=>![0,6,23,52,75,78,80].includes(i));
+export const IDS=[...Array(86).keys()].filter(i=>![0,6,23,52,75,78,80, /* refeitas em src/novas */9,11,12,13,19,20,21,24,27,29,30,31,32,36,39,45,54,65,69,73,82,83].includes(i));
 const u=p=>new URL(p,import.meta.url),cat=JSON.parse(fs.readFileSync(u('../../docs/catalogo-origem.json')));let S={};for(const f of fs.readdirSync(u('../skins')).filter(f=>/^[a-z]\.mjs$/.test(f)))S={...S,...(await import('../skins/'+f)).default};
 const meta=JSON.parse(fs.readFileSync(u('../molde/meta-v1.json')));
 const out=process.env.SAIDA||'dist/glb';fs.mkdirSync(out,{recursive:true});let ids=process.argv.slice(2).flatMap(a=>a.split(',')).flatMap(a=>{const [x,y]=a.split('-').map(Number);return y===undefined?[x]:Array.from({length:y-x+1},(_,i)=>x+i)}).filter(i=>IDS.includes(i));if(process.argv.length<3)ids=[...IDS];

@@ -1,6 +1,6 @@
 // uso: node src/build/varre.mjs [ids]   roda a varredura em 4 páginas e compara as trajetórias medidas entre as skins
-import {open,base,srv} from './shot.mjs';import fs from 'fs';
-const ids=process.argv[2]?process.argv[2].split(',').map(Number):[...Array(94).keys()],{b}=await open(),t0=Date.now();
+import {TODAS} from './catalogo.mjs';import {open,base,srv} from './shot.mjs';import fs from 'fs';
+const ids=process.argv[2]?process.argv[2].split(',').map(Number):TODAS,{b}=await open(),t0=Date.now();
 const J=[0,1,2,3].map(k=>ids.filter((_,i)=>i%4===k)).filter(x=>x.length);
 const o=(await Promise.all(J.map(async g=>{const p=await b.newPage();p.on('pageerror',e=>{console.log('ERRO',g[0],String(e.stack||e).slice(0,500));process.exit(1)});const r=[];for(let i=0;i<g.length;i+=4){await p.goto(base+'src/web/varre.html?ids='+g.slice(i,i+4));await p.waitForFunction(()=>document.title==='ok',null,{timeout:100000});r.push(...await p.evaluate(()=>window.saida))}return r}))).flat().sort((a,b)=>a.id-b.id);
 // distância média entre as mãos, cabeça e peito ao longo de 24 instantes, por estado

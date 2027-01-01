@@ -22,7 +22,7 @@ export class Progresso {
   migrar() { let v; try { v = JSON.parse(this.arm?.getItem('nf-stars') || 'null'); } catch { } if (!v || typeof v !== 'object') return; const DE = ['1-01', '1-02', '1-04'], n = vazio(); DE.forEach((id, i) => { if (v[i]) n.fases[id] = { e: Math.min(3, +v[i] || 1) }; }); if (Object.keys(n.fases).length) try { this.gravar(n); } catch { this.d = n; } }
   // confere o que foi lido: skin de marco que faltou é entregue, repetição some, nada conquistado é tirado
   arrumar() { const d = this.d; d.moedas = [...new Set(d.moedas)]; for (const f in d.fases) if (MARCO[f] !== undefined) d.skins.push(MARCO[f]); for (const a of d.aberturas) d.skins.push(a.skin); d.skins = [...new Set([PADRAO, ...d.skins])]; this.arrumarSecretas(d); if (!this.tem(d.equipada)) d.equipada = PADRAO; }
-  // save de antes das secretas ganha a gaveta vazia; IDs que esta versão não conhece ficam guardados como estão. Secreta nunca fica entre as 86
+  // save de antes das secretas ganha a gaveta vazia; IDs que esta versão não conhece ficam guardados como estão. Secreta nunca fica entre as regulares
   arrumarSecretas(d) { if (!d.secretas || typeof d.secretas !== 'object' || Array.isArray(d.secretas)) d.secretas = {}; d.skins = d.skins.filter(i => !secretaDe(i)); for (const s of SECRETAS) { const q = d.secretas[s.id]; if (!q) continue; const n = { ...progressoVazio(), ...q }; if (!Array.isArray(n.feitos)) n.feitos = []; if (n.skin || n.enigma) n.feitos = [...new Set([...n.feitos, ...idsDe(s)])]; n.enigma = idsDe(s).every(i => n.feitos.includes(i)); if (n.skin || n.feitos.length) n.pista = true; d.secretas[s.id] = n; } d.energia = Array.isArray(d.energia) ? [...new Set(d.energia)] : []; this.liberar(d); }
   // ---------- perguntas
   get saldo() { return this.d.moedas.length - this.d.aberturas.reduce((a, b) => a + b.custo, 0); }
@@ -31,7 +31,7 @@ export class Progresso {
   get equipada() { return this.d.equipada; }
   get pendente() { return this.d.aberturas.findLast?.(a => !a.vista) || null; }
   tem(i) { const s = secretaDe(i); return s ? !!this.d.secretas?.[s.id]?.skin : this.d.skins.includes(i); }
-  // ---------- secretas CK: contador próprio, nunca somado às 86
+  // ---------- secretas CK: contador próprio, nunca somado às regulares
   secreta(id) { return { ...progressoVazio(), ...this.d.secretas?.[id] }; }
   get secretasTotal() { return jogaveis.filter(s => this.secreta(s.id).skin).length; }
   get secretasMeta() { return jogaveis.length; }

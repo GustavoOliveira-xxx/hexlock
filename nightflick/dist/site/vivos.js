@@ -1,4 +1,4 @@
-// Peças vivas das Secret CK: anéis, halos, lentes, rodas, globos, rosto do peito e a armadura em simbiose. Só aparência; a posição na grade continua sendo da engine.
+// Peças vivas das skins trocadas, das seis novas e das Secret CK: anéis, halos, lentes, rodas, globos, rosto do peito e a armadura em simbiose. Só aparência; a posição na grade continua sendo da engine.
 import { T } from './look.js';
 const { sin, cos, exp, max, min, abs, PI, floor } = Math, TAU = 2 * PI, E = new T.Euler(), Q = new T.Quaternion(), A = new T.Vector3(), B = new T.Vector3();
 const ss = u => (u = min(1, max(0, u)), u * u * (3 - 2 * u)), janela = (t, a, b, c, d) => ss((t - a) / (b - a)) * (1 - ss((t - c) / (d - c)));
@@ -17,6 +17,31 @@ const ALVO = {
 const fala = (t, a, b, hz = 9) => janela(t, a, a + .12, b - .12, b) * (.35 + .65 * abs(sin(t * hz) * cos(t * hz * .43 + 1)));
 // cada personagem: o que se mexe além do esqueleto. g(nome) devolve o osso com a pose de descanso restaurada; z é a fase de giro acumulada
 const VIDA = {
+  9(v, a, [ab, va, gi], z) { const w = a.time; v.r('manivela', 0, 0, z * .35 + 2.4 * max(0, gi - 1)); v.r('doces', .05 * sin(w * 1.3) + .25 * va - .12 * a.v.C[0], .1 * sin(w * .7), .05 * sin(w * 1.7) - .2 * a.v.N[5]); v.s('doces', 1 + .02 * sin(w * 5) * gi); },
+  11(v, a, [ab, va, gi], z) { const w = a.time; for (const [n, f] of [['bolhas', 0], ['bolhaC', 1.7]]) { const u = (w * .33 + f) % 1; v.t(n, .03 * sin(w * 2 + f), .22 * u, 0); v.s(n, (.5 + .6 * u) * (1 - ss((u - .8) / .2)) + .02); } },
+  12(v, a, [ab, va, gi], z) { const w = a.time, d = a.state === 'dash' ? .35 : 0; for (const i of [0, 1, 2]) v.r('pluma' + i, -.07 * i * sin(w * 2 - i * .6) - d * .5 + .25 * va, 0, (.05 + .05 * i) * sin(w * 1.5 - i * .7)); v.r('agua', 0, z * .5, 0); v.s('agua', 1 + .06 * sin(w * 2.3) + .25 * max(0, ab)); },
+  13(v, a, [ab, va, gi], z) { const w = a.time; v.s('concha', 1 + .012 * sin(w * 1.6) + .05 * max(0, ab), 1 + .008 * sin(w * 1.6 + 1), 1 + .012 * sin(w * 1.6)); },
+  19(v, a, [ab, va, gi], z) { const w = a.time, p = sin(w * 13) * sin(w * 7.3) > .25 || ab > .5; v.r('ventoA', 0, z * 1.6, 0); v.r('ventoB', 0, -z * 2.1, 0); v.r('ventoC', 0, z * 2.7, 0); for (const [n, k] of [['ventoA', .1], ['ventoB', .14], ['ventoC', .18]]) v.s(n, 1 + k * max(0, ab) + .05 * sin(w * 4 + k * 30), 1, 1 + k * max(0, ab) + .05 * sin(w * 4 + k * 30)); v.r('raios', 0, floor(w * 9) * 1.1, 0); v.s('raios', p ? 1 + .25 * max(0, ab) : .01); v.r('raioP', 0, 0, floor(w * 11) * .8); v.s('raioP', p ? 1 : .6); },
+  20(v, a, [ab, va, gi], z) { const w = a.time; v.r('luaA', 0, 0, .12 * sin(w * .8) + .2 * va); v.s('luaA', 1 + .03 * sin(w * 2) + .25 * max(0, ab)); },
+  21(v, a, [ab, va, gi], z) { const w = a.time, k = max(0, ab); v.r('orbA', 0, z * .55, 0); v.r('orbB', 0, -z * .4, 0); v.r('orbC', 0, z * .28, 0); v.r('sol', 0, 0, z * .3); v.s('sol', 1 + .05 * sin(w * 2.4) + .2 * k); v.r('sisA', 0, z * .9, 0); v.r('sisB', 0, -z * .7, 0); for (const n of ['orbA', 'orbB', 'orbC']) v.s(n, 1 + .06 * k); },
+  27(v, a, [ab, va, gi], z) { const u = z * .8, d = TAU / 8; v.r('chave', 0, 0, floor(u) * d + d * ss((u % 1) * 2.2)); v.r('engrena', 0, 0, -z * .6); v.r('gira', 0, 0, z * .9); },
+  30(v, a, [ab, va, gi], z) { const w = a.time; for (const [n, f] of [['vapor', 0], ['fumo', .5]]) { const u = (w * .45 + f) % 1; v.t(n, .03 * sin(w * 3 + f * 9), .1 * u, 0); v.s(n, .7 + .5 * u + .5 * max(0, ab), 1 + .3 * u, .7 + .5 * u); } v.r('mono', 0, .06 * sin(w * 2), .05 * sin(w * 1.4) + .15 * va); },
+  31(v, a, [ab, va, gi], z) { const w = a.time; for (const i of [0, 1, 2]) v.r('ramo' + i, .06 * sin(w * 1.2 + i * 2) - .2 * a.v.N[3] * .3, 0, .07 * sin(w * .9 + i * 1.7) + .15 * va); const s = 1 + .1 * max(0, ab); v.s('broto', s + .03 * sin(w * 2)); v.s('broto2', s + .03 * sin(w * 2 + 2)); v.r('broto', 0, 0, .1 * sin(w * 1.6)); v.r('broto2', 0, 0, -.1 * sin(w * 1.3)); v.r('bolsa', .05 * sin(w * 2) + .2 * va, 0, 0); },
+  32(v, a, [ab, va, gi], z) { const w = a.time; v.r('floco', 0, 0, z * .4); v.s('floco', 1 + .06 * sin(w * 2) + .3 * max(0, ab)); },
+  36(v, a, [ab, va, gi], z) { const w = a.time, b = abs(sin(w * 4.5)); v.s('som', 1 + .1 * b + .3 * max(0, ab)); v.r('som', 0, 0, z * .5); },
+  39(v, a, [ab, va, gi], z) { const w = a.time, t = a.t, g = a.clip.hit || a.clip.pico || 1, s = a.state === 'fin' || a.state === 'power' ? max(0, t - g) : a.state === 'bump' ? t : 9, q = s < 1.4 ? exp(-s * 2.4) * (a.state === 'idle' ? 0 : 1) : 0; v.r('gongo', .16 * q * sin(s * 34), 0, .05 * q * sin(s * 27)); v.s('gongo', 1 + .04 * q * sin(s * 50)); v.s('ondaG', .9 + .12 * sin(w * 2.2) + .6 * q); v.r('ondaG', 0, 0, z * .3); },
+  45(v, a, [ab, va, gi], z) { const w = a.time; v.r('petalas', 0, z * .45, .06 * sin(w * .9)); v.t('petalas', 0, .04 * sin(w * 1.1), 0); },
+  54(v, a, [ab, va, gi], z) { const w = a.time; v.r('aroJ', 0, 0, z * .22); v.s('aroJ', 1 + .03 * sin(w * 1.6) + .2 * max(0, ab)); v.s('glifo', 1 + .04 * sin(w * 1.6 + .5) + .12 * max(0, ab)); },
+  65(v, a, [ab, va, gi], z) { const w = a.time, d = a.state === 'dash' || a.state === 'brake' ? 1 : .01; v.s('poeira', d * (1 + .15 * sin(w * 12))); v.r('poeira', 0, z, 0); v.r('bolsa', .06 * sin(w * 2.4) + .25 * va, 0, 0); },
+  69(v, a, [ab, va, gi], z) { const w = a.time; v.r('gotas', 0, z * .6, 0); v.t('gotas', 0, .05 * sin(w * 1.9), 0); const u = (w * .4) % 1; v.t('bolhaA', .03 * sin(w * 2.2), .2 * u, 0); v.s('bolhaA', (.6 + .6 * u) * (1 - ss((u - .82) / .18)) + .02); },
+  73(v, a, [ab, va, gi], z) { const w = a.time; v.r('estrelas', .06 * sin(w * .5), z * .35, 0); v.s('estrelas', 1 + .05 * sin(w * 1.7) + .15 * max(0, ab)); },
+  82(v, a, [ab, va, gi], z) { const s = a.state === 'power' || a.state === 'fin' ? -1 : 1; v.k.g = (v.k.g || 0) + .034 * s * (1.2 + 2.6 * max(0, gi - 1)); v.r('roloA', v.k.g * 1.1, 0, 0); v.r('roloB', v.k.g, 0, 0); v.s('tira', 1, 1 + .03 * sin(a.time * 9), 1); },
+  83(v, a, [ab, va, gi], z) { const w = a.time; v.r('bolhinhas', .2 * sin(w * .4), z * .3, 0); v.t('bolhinhas', 0, .05 * sin(w * 1.2), 0); const u = (w * .3) % 1; v.t('bolhaB', .05 * sin(w * 1.8), .25 * u, 0); v.s('bolhaB', (.5 + .7 * u) * (1 - ss((u - .85) / .15)) + .02); },
+  94(v, a, [ab, va, gi], z) { const w = a.time; v.r('orbitaE', 0, z * .5, 0); v.s('orbitaE', 1 + .04 * sin(w * 2) + .2 * max(0, ab)); v.s('escudo', 1 + .02 * max(0, ab)); },
+  95(v, a, [ab, va, gi], z) { const w = a.time, g = a.v.g ? a.v.g[0] : .5; v.r('moedas', 0, z * .4, 0); v.t('moedas', 0, .03 * sin(w * 2), 0); for (const i of [0, 1, 2, 3]) v.m('lingua' + i, (.1 + .12 * max(0, ab)) * sin(w * 2.4 - i * .9) + .25 * (g - .5), 0, .09 * sin(w * 1.5 - i * .8) + .12 * va); },
+  96(v, a, [ab, va, gi], z) { const w = a.time, u = z * .35; v.r('manivela', 0, 0, floor(u) * PI / 2 + PI / 2 * ss((u % 1) * 3)); v.r('conf', 0, z * .3, 0); v.r('antena0', .12 * sin(w * 5.2) + .5 * va - .2 * a.v.N[3], 0, .14 * sin(w * 4.1) - .3 * a.v.N[5]); v.r('antena1', .2 * sin(w * 5.2 - .8) + .6 * va, 0, .22 * sin(w * 4.1 - .8)); },
+  97(v, a, [ab, va, gi], z) { const w = a.time; v.r('agua', 0, z * .55, 0); v.t('agua', 0, .05 * sin(w * 1.5), 0); v.s('onda', 1 + .05 * sin(w * 2.1) + .3 * max(0, ab), 1, 1 + .05 * sin(w * 2.1) + .3 * max(0, ab)); v.r('onda', 0, -z * .35, 0); v.r('saya', .04 * sin(w * 2) + .2 * va, 0, .03 * sin(w * 1.4)); },
+  98(v, a, [ab, va, gi], z) { const w = a.time; v.r('neve', .05 * sin(w * .6), z * .45, 0); v.t('neve', 0, -.06 * ((w * .5) % 1), 0); v.s('neve', 1 + .2 * max(0, ab)); },
   86(v, a, [ab, va, gi, lu], z) { v.r('gotas', .3 * sin(z), z * 1.3, 0); v.r('anelV', .5 + .3 * sin(z * .7), z * .6, 0); const s = 1 + .06 * sin(a.time * 4.3); v.s('gotas', s, 2 - s, s); simbiose(v, a); },
   87(v, a, [ab, va, gi, lu], z) { v.r('orbA', .2 * sin(z * .5), z * .9, 0); v.r('orbB', z * .7, .25 * sin(z * .4), .3 * cos(z * .4)); v.s('orbA', 1 + ab * .3); v.s('orbB', 1 + ab * .22); v.r('fita', 0, -z * 1.4, 0); const f = 1 + .1 * sin(a.time * 2.6) + ab * .25; v.s('fita', f, 1 + .05 * sin(a.time * 1.9 + 1), f); },
   88(v, a, [ab, va, gi, lu], z) { v.r('selo', 0, 0, z * .35); v.r('medalhas', 0, 0, -z * .6); v.s('selo', 1 + ab * .28); v.s('medalhas', 1 + .1 * sin(a.time * 1.6) + ab * .4); const c = a.v.N; v.r('broto', -c[3] * .05 + .05 * sin(a.time * 2.3), 0, -c[5] * .05 + .06 * sin(a.time * 1.7)); },
@@ -49,6 +74,7 @@ function simbiose(v, a) {
 }
 export function onda(cena, f, vida = 1) { cena.traverse(o => { const u = o.isMesh && o.material.userData.uOnda; if (!u) return; u.value = f; o.material.userData.uVida.value = vida; const c = o.material.name; o.visible = c === 'civil' ? f < 1.25 : f > -.1; }); }
 
+export const temVida = id => id in VIDA;
 export class Propulsao {
   constructor(a, cena) {
     this.a = a; this.cena = cena; this.x = [.1, 0, 1, 1]; this.v = [0, 0, 0, 0]; this.z = (a.info.id * 1.7) % 6; this.k = {}; this.r0 = {}; this.h = 0; this.vida = VIDA[a.info.id]; this.luz = [];

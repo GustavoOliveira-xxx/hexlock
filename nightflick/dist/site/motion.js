@@ -6,7 +6,7 @@ import { CLIPS, STANCE } from './clips.js';
 import { ATOS, POSES } from './atos.js';
 import { SAQUES, planejar, situar } from './saque.js';
 import { correr } from './corridas.js';
-import { Propulsao } from './vivos.js'; import { Rosto } from './rosto.js';
+import { Propulsao, temVida } from './vivos.js'; import { Rosto } from './rosto.js';
 import { BATIDAS } from './batidas.js';
 const { sin, cos, PI, max, min, abs, hypot, exp, sqrt } = Math, TAU = 2 * PI;
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Qn = () => new T.Quaternion();
@@ -60,7 +60,7 @@ export class Actor {
     this.grip = { L: (this.temItem ? V(0, .15, .085) : V(0, .13, .03)).multiplyScalar(md.hs || 1.12), R: V(0, .13, .03).multiplyScalar(md.hs || 1.12) };
     this.ch = (md.chains || []).map(c => { const seg = c.n.map((n, i) => { const o = b[n]; const nx = c.n[i + 1] ? this.R[c.n[i + 1]].p : V(...c.tip); const r = this.R[n]; const d = nx.clone().sub(r.p), l = d.length(); return { o, r, l, axis: d.normalize(), cur: null } }); return { ...c, seg } });
     this.t = 0; this.time = 0; this.speed = md.tempo || 1; this.clip = null; this.blinkT = 2; this.blink = 0; this.root = b.root; this.flap = 1; this.evt = null; this.seed = (md.id || 0) * 1.37; this.pega = 1; this.ar = this.fly ? 1 : 0;
-    this.rosto = new Rosto(this); if (md.secreta) this.prop = new Propulsao(this, s.scene); this.guina = 0; this.arranque = 0; this.play('idle', true);
+    this.rosto = new Rosto(this); if (md.secreta || temVida(md.id)) this.prop = new Propulsao(this, s.scene); this.guina = 0; this.arranque = 0; this.play('idle', true);
   }
   def(c) { const s = this.st[c], n = CH[c][0], o = Array.from({ length: n }, (_, i) => (c === 'e' || c === 'q' || ((c === 'P' || c === 'I') && i === 3)) ? 1 : 0); if (s) for (let i = 0; i < n; i++) if (s[i] !== undefined && s[i] !== null) o[i] = s[i]; return o }
   names() { const m = this.info, i = String(m.id).padStart(2, '0'); if (this.atos) return Object.fromEntries(['idle', 'enter', 'power', 'prank', 'win', 'brake', 'fin', 'dash', 'bump', 'turn'].map(e => [e, e === 'fin' ? (this.atos.fin?.tipo || m.fin) : e + '-' + i])); return { idle: m.idle, prank: m.prank, dash: 'dash' } }
