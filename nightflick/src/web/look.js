@@ -51,6 +51,7 @@ export function dress(mesh) {
   M.vertexColors = true; M.envMapIntensity = 1; M.side = T.FrontSide;
   if (M.transparent) { M.depthWrite = false; mesh.castShadow = false; mesh.renderOrder = 2; M.envMapIntensity = 1.6; }
   const inv = mesh.skeleton ? mesh.skeleton.boneInverses[0].clone() : new T.Matrix4();
+  const bo = mesh.userData.boca;
   M.onBeforeCompile = s => {
     Object.assign(s.uniforms, shared, { uInv: { value: inv } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uInv;varying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest=(uInv*vec4(position,1.)).xyz;');
@@ -65,6 +66,9 @@ export function dress(mesh) {
        float sh=(dk==7||dk==6||dk==1)?pow(fr,1.8)*.32:0.;outgoingLight+=(uRim*uRimK*pow(fr,3.2)*up+sh)*(diffuseColor.rgb*1.5+.06)*(1.-metalnessFactor*.5);
        #include <opaque_fragment>`);
   };
+  if (bo) { const antes = M.onBeforeCompile; M.onBeforeCompile = s => { antes(s); Object.assign(s.uniforms, bo);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uBoI,uBoA,uBoD,uBoQ[6];uniform vec3 uBoC;uniform vec4 uBoE;uniform mat4 uBoF;float boS(vec2 p){return uBoQ[0]+uBoQ[1]*p.x+uBoQ[2]*p.y+uBoQ[3]*p.x*p.x+uBoQ[4]*p.x*p.y+uBoQ[5]*p.y*p.y;}')
+      .replace('vRest=(uInv*vec4(position,1.)).xyz;', `vRest=(uInv*vec4(position,1.)).xyz;if(dot(skinWeight,vec4(equal(skinIndex,vec4(uBoI))))>.5){vec3 q=vRest-uBoC;vec2 p=vec2(q.x*uBoE.x,uBoA+(q.y-uBoA)*uBoE.y);float cr=cos(uBoE.z),sr=sin(uBoE.z);p=vec2(cr*p.x-sr*p.y+uBoE.w,sr*p.x+cr*p.y+uBoD);q.z+=boS(p)-boS(q.xy);q.xy=p;transformed=(uBoF*vec4(q+uBoC,1.)).xyz;}`); }; }
   // armadura viva (Sentinela CK): a distância ao núcleo mora em uv.y e a onda decide o que é roupa, substância ou placa
   const cam = { civil: 1, gosma: 2, placa: 3 }[M.name] || 0;
   if (cam) { const u = M.userData.uOnda = { value: 1.9 }, w = M.userData.uVida = { value: 1 }, antes = M.onBeforeCompile; mesh.visible = cam > 1;
@@ -79,7 +83,7 @@ export function dress(mesh) {
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (cam === 1 ? 'totalEmissiveRadiance+=vec3(0.,.25,.5)*smoothstep(-.07,.02,fk);' : cam === 2 ? 'totalEmissiveRadiance+=vec3(.0,.35,.75)*exp(-pow(fk/.018,2.))+vec3(.01,.06,.16)*(1.-smoothstep(.05,.45,fk))*(.5+.5*sin(vRest.y*30.+vRest.x*17.-uTime*6.));' : 'float ps=fract(uTime*.19)*1.7-.2;totalEmissiveRadiance*=smoothstep(.1,.3,fk);totalEmissiveRadiance+=vec3(.0,.5,.9)*exp(-pow((fk-.03)/.03,2.))+uVida*vec3(0.,.05,.09)*exp(-pow((vOnda-ps)/.06,2.));'));
     };
   }
-  M.customProgramCacheKey = () => 'nf' + (M.transparent ? 1 : 0) + cam; M.needsUpdate = true; return mesh;
+  M.customProgramCacheKey = () => 'nf' + (M.transparent ? 1 : 0) + cam + (bo ? 'b' : ''); M.needsUpdate = true; return mesh;
 }
 export function studio(renderer) {
   renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -105,7 +109,26 @@ export function estatico(s, n) {
     const m = new T.InstancedMesh(geo, o.material.clone(), n); dress(m); g.add(m);
   }); return g;
 }
-export function prepare(g) { const bones = {}; let info = {}; g.scene.traverse(o => { if (o.isMesh) dress(o); if (o.isBone || o.name) bones[o.name] = o; }); info = g.scene.userData?.nightflick || g.parser?.json?.extras?.nightflick || g.userData?.nightflick || {}; return { scene: g.scene, bones, info, gltf: g }; }
+// Boca colada no rosto: em vez de esticar o osso em linha reta (e descolar de um rosto redondo), cada vértice desliza sobre a superfície medida da cabeça e para antes do queixo
+function bocaNoRosto(meshes, osso) {
+  const c = new T.Vector3(), M = new T.Matrix4(), v = new T.Vector3(), n = new T.Vector3(), B = [], H = [], Z = [], us = []; let box = [9, -9, 9, -9], base = null;
+  for (const m of meshes) { const sk = m.skeleton; if (!sk) continue; const ib = sk.bones.indexOf(osso), ih = sk.bones.indexOf(osso.parent); if (ib < 0) continue; const inv = sk.boneInverses[0], nm = new T.Matrix3().getNormalMatrix(inv), g = m.geometry.attributes, P = g.position, N = g.normal, I = g.skinIndex, W = g.skinWeight;
+    if (!base) { M.copy(sk.boneInverses[ib]).invert(); c.setFromMatrixPosition(M).applyMatrix4(inv); base = 1; }
+    let tem = 0; for (let i = 0; i < P.count; i++) { let b = -1, w = 0; for (let j = 0; j < 4; j++) { const q = W.getComponent(i, j); if (q > w) { w = q; b = I.getComponent(i, j); } } if (b !== ib && b !== ih) continue; v.fromBufferAttribute(P, i).applyMatrix4(inv).sub(c); if (b === ib) { tem = 1; B.push(v.x, v.y, v.z); box = [min(box[0], v.x), max(box[1], v.x), min(box[2], v.y), max(box[3], v.y)]; } else if (abs(v.x) < .5 && v.y > -.6 && v.y < .3) { n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); if (n.z > .12) { H.push(v.x, v.y, v.z); Z.push(n.z); } } }
+    if (tem) us.push([m, ib, inv]); }
+  if (!B.length) return null; const [x0, x1, y0, y1] = box, alt = y1 - y0, lar = x1 - x0, f = (q, x, y) => q[0] + q[1] * x + q[2] * y + q[3] * x * x + q[4] * x * y + q[5] * y * y;
+  // ajuste por mínimos quadrados, em voltas: primeiro a própria boca, depois a pele ao redor que concorda com ela
+  const ajusta = (pts, q0) => { const A = Array.from({ length: 6 }, (_, i) => { const r = Array(7).fill(0); r[i] = [1e-6, .02, .05, .02, .05, .02][i] * pts.length / 3 * .02; r[6] = q0 ? r[i] * q0[i] : 0; return r; }); for (let k = 0; k < pts.length; k += 3) { const x = pts[k], y = pts[k + 1], b = [1, x, y, x * x, x * y, y * y], w = pts.w?.[k / 3] ?? 1; for (let i = 0; i < 6; i++) { for (let j = 0; j < 6; j++) A[i][j] += w * b[i] * b[j]; A[i][6] += w * b[i] * pts[k + 2]; } } for (let i = 0; i < 6; i++) { let p = i; for (let r = i + 1; r < 6; r++) if (abs(A[r][i]) > abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]]; for (let r = 0; r < 6; r++) if (r !== i) { const k = A[r][i] / A[i][i]; for (let j = i; j < 7; j++) A[r][j] -= k * A[i][j]; } } return A.map((r, i) => r[6] / r[i]); };
+  const folga = .024 + .06 * alt; let q = ajusta(B), baixo = y0 - .02, lado = max(-x0, x1) + .02; const m0 = .05 + alt * .15, passo = max(1, floor(B.length / 3 / 600));
+  for (const tol of [.045, .035, .03]) { const pts = [], w = []; for (let k = 0; k < B.length; k += 3 * passo) { pts.push(B[k], B[k + 1], B[k + 2]); w.push(1); } const nb = w.length; let nh = 0; for (let k = 0; k < H.length; k += 3) { const x = H[k], y = H[k + 1]; if (x < x0 - .08 || x > x1 + .08 || y < y0 - .3 || y > y1 + .05 || abs(H[k + 2] - f(q, x, y)) > tol) continue; pts.push(x, y, H[k + 2]); w.push(1); nh++; } for (let i = nb; i < w.length; i++) w[i] = nb / max(1, nh); pts.w = w; q = ajusta(pts, q); }
+  // até onde existe rosto de verdade para baixo e para os lados
+  { let perto = []; for (let k = 0; k < H.length; k += 3) { const x = H[k], y = H[k + 1]; if (abs(H[k + 2] - f(q, x, y)) < .04) { if (Z[k / 3] > .42 && abs(x - (x0 + x1) / 2) < lar * .22) perto.push(y); if (y > y0 - .02 && y < y1 + .02) lado = max(lado, abs(x)); } } perto.sort((a, b) => b - a); let y = y0; for (const z of perto) { if (z > y) continue; if (y - z > .17) break; y = z; } baixo = min(baixo, y); const xm = (x0 + x1) / 2; if (baixo > y0 - .03 && perto.length < 30) baixo = y0 - .05 - folga; for (let z = y0; z > baixo; z -= .01) if (abs(q[2] + q[4] * xm + 2 * q[5] * z) > 1.25) { baixo = z; break; } }
+  const eixo = y1 - alt * .25, cy = max(1.06, min((eixo - baixo - folga) / max(.004, eixo - y0), (alt + (alt > .18 ? .045 : .15)) / max(.004, alt))), cx = max(1.02, min(1.45, (lado - .015) / max(.01, x1, -x0))), e = { value: new T.Vector4(1, 1, 0, 0) }, d = { value: 0 };
+  for (const [m, ib, inv] of us) m.userData.boca = { uBoI: { value: ib }, uBoC: { value: c }, uBoE: e, uBoD: d, uBoQ: { value: q }, uBoA: { value: eixo }, uBoF: { value: inv.clone().invert() } };
+  return { e: e.value, d, cy, cx };
+}
+const { min, max, abs, floor } = Math;
+export function prepare(g) { const bones = {}; let info = {}; const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); if (o.isBone || o.name) bones[o.name] = o; }); if (bones.mouth?.isBone) bones.mouth.userData.boca = bocaNoRosto(ms, bones.mouth); ms.forEach(dress); info = g.scene.userData?.nightflick || g.parser?.json?.extras?.nightflick || g.userData?.nightflick || {}; return { scene: g.scene, bones, info, gltf: g }; }
 
 // a galeria é transparente sobre o fundo da página: luz somada não pode deixar o fundo opaco, senão vira um quadrado preto
 export function luzSemCaixa(r) { const g = r.getContext(), s = g.blendFuncSeparate.bind(g), f = g.blendFunc.bind(g); g.blendFuncSeparate = (a, b, c, d) => b === g.ONE && d === g.ONE ? s(a, b, g.ZERO, g.ONE) : s(a, b, c, d); g.blendFunc = (a, b) => b === g.ONE ? s(a, b, g.ZERO, g.ONE) : f(a, b); }

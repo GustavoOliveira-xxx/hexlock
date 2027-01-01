@@ -40,7 +40,7 @@ function vestirCorpo(m, u, cacos) {
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,uMat.x,mT*uMat.z);roughnessFactor=mix(roughnessFactor,uMat.y,mT*uMat.z);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance*=uBrilho*(1.-mT*uMat.z);totalEmissiveRadiance+=uLuz;if(uSome>0.)totalEmissiveRadiance+=uBorda*2.2*smoothstep(.07,.0,bS);if(!gl_FrontFacing&&uCorte.w<90.)totalEmissiveRadiance+=uMiolo*.5;');
   };
-  M.customProgramCacheKey = () => 'nfcorpo' + (M.transparent ? 1 : 0) + (cacos ? 'c' : ''); M.needsUpdate = true;
+  M.customProgramCacheKey = () => 'nfcorpo' + (M.transparent ? 1 : 0) + (cacos ? 'c' : '') + (m.userData.boca ? 'b' : ''); M.needsUpdate = true;
 }
 export class Corpo {
   constructor(s) {

@@ -40,7 +40,7 @@ export function dentro(F, p, folga, out) {
   if (!F) return 0; const u = (p.y - F.y0) / F.h; if (u < 0 || u > F.n) return 0; const a = clamp(Math.floor(u - .5), 0, F.n - 1), b = min(F.n - 1, a + 1), w = clamp(u - .5 - a, 0, 1), A = F.S[a], B = F.S[b], cx = A[0] + (B[0] - A[0]) * w, rx = A[1] + (B[1] - A[1]) * w + folga, cz = A[2] + (B[2] - A[2]) * w, rz = A[3] + (B[3] - A[3]) * w + folga; const x = (p.x - cx) / rx, z = (p.z - cz) / rz, r = hypot(x, z); if (r >= 1) return 0; const borda = min(1, min(u, F.n - u) * 1.6); const d = (1 - r) * min(rx, rz) * borda; out.set(x / rx, 0, z / rz + .5 / rz); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); out.normalize(); return d;
 }
 
-const MACIO = ['B', 'q', 'N', 'C', 'L', 'R', 'I'];
+const ESP = new T.Matrix4().makeScale(-1, 1, 1), MACIO = ['B', 'q', 'N', 'C', 'L', 'R', 'I'];
 export class Actor {
   constructor(s) {
     this.b = s.bones; this.info = s.info; this.scene = s.scene; const b = this.b, md = this.info; this.R = {}; s.scene.updateMatrixWorld(true);
@@ -210,17 +210,21 @@ export class Actor {
     this.springs(dt);
   }
   springs(dt) {
-    if (!this.ch.length) return; const par = this.root.parent; (par || this.root).updateMatrixWorld(true); const bodyInv = this.b.body.matrixWorld.clone().invert(), sc = this.b.root.getWorldScale(V()).x;
+    if (!this.ch.length) return; const par = this.root.parent; (par || this.root).updateMatrixWorld(true); // personagem espelhado: a mola é simulada no mundo refletido, onde os ossos voltam a ter orientação normal
+    const esp = this.b.body.matrixWorld.determinant() < 0, X = ESP, mundo = o => esp ? X.clone().multiply(o.matrixWorld) : o.matrixWorld.clone(), bodyM = mundo(this.b.body), bodyInv = bodyM.clone().invert(), sc = abs(this.b.root.getWorldScale(V()).x);
     for (const c of this.ch) {
       if (c.kind === 'wing') { const sg = c.n[0].includes('R') ? -1 : 1; c.seg.forEach((s, i) => { const a = (sin(this.time * c.sp * 5 * this.flap - i * .7) * c.amp * (1 + .8 * i) + c.g * this.x.g[0]) * sg; s.o.quaternion.copy(s.r.lq).multiply(c.ax === 'y' ? Qn().setFromAxisAngle(V(0, 1, 0), -a) : Qn().setFromAxisAngle(V(0, 0, 1), a)); }); this.wingHook && this.wingHook(c); continue }
+      const pano = !this.fly && /^(cape|tail)/.test(c.n[0]), corpoZ = pano && c.n[0][0] === 'c' && this.leg ? [['hips', .24], ['shinL', .29], ['shinR', .29], ['footL', .3], ['footR', .3]].map(([n, r]) => [V().setFromMatrixPosition(mundo(this.b[n])).applyMatrix4(bodyInv), r]) : null;
       c.seg.forEach((s, i) => {
-        const o = s.o, pm = o.parent.matrixWorld, pq = o.parent.getWorldQuaternion(Qn()); const pos = V().copy(s.r.lp).applyMatrix4(pm); const w = c.amp * sin(this.time * c.sp * 2.4 - i * .85 + c.ph); const ax = s.axis.clone(); const lax = ax.applyQuaternion(Qn().setFromAxisAngle(c.ax === 'x' ? V(1, 0, 0) : c.ax === 'y' ? V(0, 1, 0) : V(0, 0, 1), w));
+        const o = s.o, pm = mundo(o.parent), pq = Qn(); pm.decompose(v1, pq, v2); const pos = V().copy(s.r.lp).applyMatrix4(pm); const w = c.amp * sin(this.time * c.sp * 2.4 - i * .85 + c.ph); const ax = s.axis.clone(); const lax = ax.applyQuaternion(Qn().setFromAxisAngle(c.ax === 'x' ? V(1, 0, 0) : c.ax === 'y' ? V(0, 1, 0) : V(0, 0, 1), w));
         // eixo em repouso no espaço do pai
         const prq = this.parentRest(o), la = lax.clone().applyQuaternion(prq.clone().invert()); const dir = la.applyQuaternion(pq), rest = pos.clone().addScaledVector(dir, s.l * sc);
         if (!s.cur || s.cur.distanceToSquared(rest) > 9 * sc * sc) { s.cur = rest.clone(); s.vel = V() }
         const n = max(1, Math.round(dt * 60)), h = min(dt / n, 1 / 30); for (let k = 0; k < n && dt > 0; k++) { s.vel.addScaledVector(rest.clone().sub(s.cur), c.k * h).addScaledVector(s.vel, -min(.9, c.c * h)); s.vel.y -= c.g * h * sc; s.cur.addScaledVector(s.vel, h) }
-        const d = s.cur.clone().sub(pos); if (d.lengthSq() < 1e-9) d.copy(dir); d.normalize(); const dot = clamp(d.dot(dir), -1, 1), ang = Math.acos(dot), lim = c.lim || .75; if (ang > lim) d.lerpVectors(dir, d, lim / ang).normalize(); s.cur.copy(pos).addScaledVector(d, s.l * sc);
-        if (/^(cape|tail)/.test(c.n[0]) && !this.fly) { const lp = s.cur.clone().applyMatrix4(bodyInv), rz = c.seg[i + 1] ? c.seg[i + 1].r.p.z : c.tip[2]; const zm = rz + .1; if (lp.z > zm || lp.y < .05) { lp.z = min(lp.z, zm); lp.y = max(lp.y, .05); s.cur.copy(lp.applyMatrix4(this.b.body.matrixWorld)); d.copy(s.cur).sub(pos).normalize() } }
+        const d = s.cur.clone().sub(pos); if (d.lengthSq() < 1e-9) d.copy(dir); d.normalize(); const dot = clamp(d.dot(dir), -1, 1), ang = Math.acos(dot), lim = c.lim || .75; if (ang > lim) d.lerpVectors(dir, d, lim / ang).normalize();
+        // pano tem peso: por mais rápido que seja o arranco, a capa ondula e cai, nunca vira uma tábua na horizontal
+        if (pano && dir.y < -.5) { const sobe = -.52 + .1 * i + .13 * sin(this.time * 10 - i * 1.25 + this.seed), solta = .22; if (d.y > sobe - solta) { const e = d.y - (sobe - solta), y = sobe - solta * exp(-e / solta), hz = hypot(d.x, d.z) || 1e-4, k = sqrt(max(0, 1 - y * y)) / hz; d.set(d.x * k, y, d.z * k) } } s.cur.copy(pos).addScaledVector(d, s.l * sc);
+        if (/^(cape|tail)/.test(c.n[0]) && !this.fly) { const lp = s.cur.clone().applyMatrix4(bodyInv), rz = c.seg[i + 1] ? c.seg[i + 1].r.p.z : c.tip[2]; let zm = rz + .1; if (corpoZ) for (const [q, raio] of corpoZ) { const w = 1 - abs(q.y - lp.y) / .34; if (w > 0) zm = min(zm, q.z - raio + (1 - w) * .2) } if (lp.z > zm || lp.y < .05) { if (lp.y < .05) lp.z -= (.05 - lp.y) * 1.1; lp.z = min(lp.z, zm); lp.y = max(lp.y, .05); s.cur.copy(lp.applyMatrix4(bodyM)); d.copy(s.cur).sub(pos).normalize() } }
         const base = pq.clone().multiply(s.r.lq), restDir = s.axis.clone().applyQuaternion(s.r.q.clone().invert()).applyQuaternion(base); const q = Qn().setFromUnitVectors(restDir.normalize(), d); o.quaternion.copy(pq.clone().invert().multiply(q).multiply(base)); o.updateMatrixWorld(true)
       })
     }

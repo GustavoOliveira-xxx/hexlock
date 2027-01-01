@@ -106,7 +106,7 @@ export class Char{
  // capa: superfície com pregas e corrente dinâmica
  cape(m,lin,o={}){const w0=o.w0??.33,w1=o.w1??.62,y0=o.y0??1.42,y1=o.y1??.2,z0=o.z0??-.2,z1=o.z1??-.46,n=o.pleats??5,cv=o.curve??.16,sc=o.scallop??0;const pts=[0,1,2,3,4].map(i=>[0,lerp(y0,y1,i/4),lerp(z0,z1,(i/4)**.8)]);const c=this.chain('cape',pts,'chest',{k:o.k??60,c:7,g:1.2});
   const fn=(e=0)=>(u,v)=>{const s=(u-.5)*2,w=lerp(w0,w1,v**.85),y=lerp(y0,y1,v)+(sc?abs(sin(u*PI*sc))*.09*v**6-.04*v**6:0)+(o.tail?-(1-abs(s))*.18*v**3+.06*v**3:0),z=lerp(z0,z1,v**.8)+abs(s)**2.2*cv*(1-.35*v)+cos(s*PI*n/2)*(.012+.045*v)+e;return [s*w,y,z]};
-  this.add(sheet(fn(),44,22,.02),m,'cape0',{world:1,w:c,soft:.2});if(lin)this.add(sheet((u,v)=>fn(.013)(lerp(.012,.988,u),lerp(.01,.992,v)),44,22,.01),lin,'cape0',{world:1,w:c,soft:.2});
+  this.add(sheet(fn(),44,22,.02,lin?1:0),m,'cape0',{world:1,w:c,soft:.2});if(lin)this.add(sheet(fn(.013),44,22,.01,-1),lin,'cape0',{world:1,w:c,soft:.2});
   if(o.trim)this.add(Tube(Array.from({length:33},(_,i)=>[...fn()(i/32,.985),.016]),1),o.trim,'cape0',{world:1,w:c,soft:.2,h:.012});return fn()}
  // abas de casaca
  tails(m,lin,o={}){const y0=o.y0??.84,y1=o.y1??.3,w=o.w??.2,x0=o.x??.13,out=o.out??.1,z0=o.z0??-.17,z1=o.z1??-.34;for(const s of ['L','R']){const sg=s==='L'?1:-1,pts=[0,1,2,3].map(i=>{const t=i/3;return [sg*(x0+out*t),lerp(y0,y1,t),lerp(z0,z1,t)]});const c=this.chain('tail'+s,pts,'hips',{k:70,c:8,g:.8});
