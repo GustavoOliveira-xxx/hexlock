@@ -1,6 +1,6 @@
 # Secret CK: as oito skins secretas
 
-Categoria permanente, separada das 86 regulares. Ao todo são 94 skins, IDs 0 a 93. Prancha: `fichas/secretas/colecao.jpg`, com a arte aprovada em cima e o modelo embaixo. Cada uma tem a sua, de frente, de lado, de costas e de rosto: `fichas/secretas/86.jpg` a `93.jpg`.
+Categoria permanente, separada das 92 regulares. Ao todo são 100 skins: as secretas ficam nos IDs 86 a 93 e as regulares em 0 a 85 e 94 a 99. Prancha: `fichas/secretas/colecao.jpg`, com a arte aprovada em cima e o modelo embaixo. Cada uma tem a sua, de frente, de lado, de costas e de rosto: `fichas/secretas/86.jpg` a `93.jpg`.
 
 ## Desbloqueio implementado
 
@@ -21,7 +21,7 @@ Categoria permanente, separada das 86 regulares. Ao todo são 94 skins, IDs 0 a 
 
 ## Regras
 
-- Fora da MorphPop, fora das skins fixas e fora da conta 86 de 86. Sorteio, moedas e custos não mudaram.
+- Fora da MorphPop, fora das skins fixas e fora da conta 92 de 92. Sorteio, moedas e custos não mudaram.
 - Sem compra, sorte, prazo ou repetição. Sem vantagem: é só aparência.
 - A skin sai sozinha quando o último pedido fecha, em qualquer ordem, com aviso e revelação. Entrega uma vez só. Repetir o enigma não dá nada de novo.
 - Cada vilão conta uma vez por fase vencida. Refazer a fase não soma.

@@ -8,13 +8,13 @@ O que o jogo usa de verdade está em `src/web/colecao.js` (origens, custo e quan
 
 | Tema | Regra |
 |---|---|
-| Skins regulares | 86: 1 padrão (Emerald), 20 da campanha, 65 do gacha gratuito. Tabela em `MATRIZ-ORIGEM.md` |
-| Skins secretas | 1, fora das 86, do sorteio e das moedas. Vem de um enigma. Regras em `SKINS-SECRETAS.md` |
+| Skins regulares | 92: 1 padrão (Emerald), 20 da campanha, 71 do gacha gratuito. Tabela em `MATRIZ-ORIGEM.md`; as 20 trocas e as 6 inclusões em `TROCA-26.md` |
+| Skins secretas | 8, fora das 92, do sorteio e das moedas. Vêm de missões e enigmas. Regras em `SKINS-SECRETAS.md` |
 | Campanha principal | 10 mundos de 12 fases. Fases 6 e 12 entregam uma skin fixa na primeira vitória |
 | Campanha avançada | 10 mundos de 8 fases, permanente, aberta ao vencer o mundo 10 |
 | Moeda | Uma por fase, com ID próprio, 200 no total. Só vale se a fase for vencida com ela na mão |
 | Abertura | 2 moedas. Uma skin do gacha que ainda falta, mesma chance para todas |
-| Sobra | 70 moedas, guardadas sem prazo para extras por escolha direta |
+| Sobra | 58 moedas, guardadas sem prazo para extras por escolha direta |
 | Estrelas | Não existem. O jogo não dá nota por número de jogadas |
 | Token | Broche redondo com a cabeça do personagem. Pegar o token é liberar o personagem |
 | Golpe | O herói para na casa anterior à do inimigo derrotado, em todas as fases |
@@ -33,7 +33,7 @@ Não existe farm, tarefa diária, compra, anúncio, passe, fragmento, repetida n
 
 ## Ritmo
 
-Conferido com o código do jogo em `simulacao-economia.md`: 9 de 86 ao fim do mundo 1, 41 ao fim do mundo 5, 81 ao fim da campanha, 86 após mais dez fases avançadas. Pressupõe pegar todas as moedas e abrir a cada par.
+Conferido com o código do jogo em `simulacao-economia.md`: 9 de 92 ao fim do mundo 1, 41 ao fim do mundo 5, 81 ao fim da campanha, 92 após mais 22 fases avançadas. Pressupõe pegar todas as moedas e abrir a cada par.
 
 **Se as quantidades mudarem:** custo vezes número de skins do gacha tem de ser menor ou igual ao total de moedas, com folga de fases inéditas depois da última skin.
 
@@ -47,7 +47,7 @@ Conferido com o código do jogo em `simulacao-economia.md`: 9 de 86 ao fim do mu
 | 4. Mundos 5 a 7 | 36 fases | O mesmo |
 | 5. Mundos 8 a 10 | 36 fases e os chefes finais | O mesmo, e campanha inteira jogada do começo ao fim |
 | 6. Campanha avançada | 79 fases restantes, em lotes de dois ou três mundos | O mesmo, e nenhuma fase igual à original com mais paredes |
-| 7. Extras | Poses, vitórias e pôsteres pelas 70 moedas que sobram | Só depois das 200 fases. Preços a decidir |
+| 7. Extras | Poses, vitórias e pôsteres pelas 58 moedas que sobram | Só depois das 200 fases. Preços a decidir |
 
 ## Critérios de aceitação
 

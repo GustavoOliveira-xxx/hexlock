@@ -1,6 +1,6 @@
 # Resumo do polimento, 94 skins
 
-Gerado por `node src/build/resumo94.mjs`. Rodada de 01/01/2027, pedida no prompt de polimento da Secret CK e das animações.
+Documento histórico, de antes da troca de 26 skins (`TROCA-26.md`): os nomes trocados aparecem aqui como eram. Rodada de 01/01/2027, pedida no prompt de polimento da Secret CK e das animações.
 
 ## Testado em todas as 94
 

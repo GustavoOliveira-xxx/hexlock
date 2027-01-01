@@ -2,6 +2,8 @@
 
 Ambiente: Chromium sem placa de vídeo, em contêiner Linux. **Nada foi testado em iPhone nem em GPU real**, então não há medida de FPS, calor ou memória em celular.
 
+Última rodada: a da troca para 100 skins, com comandos e resultados em `TROCA-26.md`. O que segue é a rodada anterior.
+
 Rodada de 01/01/2027, depois do polimento da Secret CK e das animações: 94 skins. Os testes abaixo foram repetidos nela, menos a leitura no Blender e as vistas de tela marcadas como de rodadas anteriores. O que estava errado e o que mudou em cada skin está em `RESUMO-POLIMENTO-94.md`; as medidas, em `AUDITORIA-94.md`.
 
 ## Passou

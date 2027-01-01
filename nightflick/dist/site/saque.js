@@ -14,7 +14,7 @@ export const SAQUES = {
   87: ['broto', { puxa: .5, fx: 'gem', g: [-.02, .1, .02] }], 93: ['crava', { fx: 'star', g: [-.04, .05, .04], tombo: .16 }],
   12: ['planta', { g: [0, .02, .04], fx: 'drop' }], 24: ['queda', { sp: 2, fx: 'star' }], 27: ['crava', { fx: 'gear', lamina: 1 }], 29: ['planta', { g: [0, 0, .06], fx: 'runa' }],
   30: ['flutua', { sp: .3, fx: 'drop' }], 31: ['pendulo', { g: [.1, .06, .1] }], 32: ['crava', { fx: 'snow' }], 39: ['rola', { fx: 'ring' }],
-  45: ['deriva', { fx: 'petal' }], 94: ['queda', { sp: 1, fx: 'star', lamina: 1 }], 97: ['quadril', { fx: 'gota2', lamina: 1 }], 99: ['costas', { fx: 'smoke', lamina: 1 }],
+  45: ['deriva', { fx: 'petal' }], 94: ['queda', { sp: 1, fx: 'star', lamina: 1 }], 97: ['quadril', { fx: 'gota2', lamina: 1 }], 99: ['salta', { sp: 2, fx: 'smoke', lamina: 1, g: [.05, 0, 0] }],
 };
 const G0 = { planta: [.86, 0, .38], crava: [.88, 0, .4], broto: [.84, 0, .44], piao: [.86, 0, .42], queda: [.8, 1.72, .38], chute: [.84, 1.3, .6], quica: [.88, 1.2, .52], rola: [.86, 1.12, .55], flutua: [.8, 1.45, .55], deriva: [.95, 1.5, .4], pendulo: [.84, 1.5, .5], bolha: [.84, 1.35, .58], bumerangue: [1.0, 1.5, .28], dardo: [1.03, 1.42, .34], ima: [.95, 1.32, .52], salta: [.84, 1.4, .58], costas: [.66, 1.4, -.42], quadril: [.74, .92, .2] };
 const NOCHAO = /^(planta|crava|broto|piao)$/;

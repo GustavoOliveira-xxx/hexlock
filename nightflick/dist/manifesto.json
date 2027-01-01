@@ -1839,8 +1839,8 @@
   "id": 27,
   "nome": "Brass Knight",
   "arquivo": "animados/27.glb",
-  "kb": 704,
-  "triangulos": 69136,
+  "kb": 710,
+  "triangulos": 70064,
   "materiais": 1,
   "ossos": 38,
   "encaixes": [
@@ -6416,8 +6416,8 @@
   "id": 94,
   "nome": "Star Paladin",
   "arquivo": "animados/94.glb",
-  "kb": 986,
-  "triangulos": 79039,
+  "kb": 989,
+  "triangulos": 79581,
   "materiais": 1,
   "ossos": 53,
   "encaixes": [
@@ -6756,7 +6756,7 @@
   "id": 99,
   "nome": "Silk Shadow",
   "arquivo": "animados/99.glb",
-  "kb": 1024,
+  "kb": 1025,
   "triangulos": 78703,
   "materiais": 2,
   "ossos": 54,
@@ -6781,7 +6781,7 @@
     "movimento": "enter-99",
     "segundos": 4.8,
     "golpe": null,
-    "canais": 64
+    "canais": 65
    },
    {
     "nome": "poder",
