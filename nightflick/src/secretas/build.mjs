@@ -1,3 +1,4 @@
-// Constrói as Skins Secretas CK. uso: node src/secretas/build.mjs   (SAIDA=pasta, padrão dist/glb; OSSO=regex constrói só essas partes, para conferir rápido). O id começa em 86, depois das 86 skins regulares.
-import {Dna} from '../dna/base.mjs';import sentinela from './sentinela.mjs';import fs from 'fs';
-const out=process.env.SAIDA||'dist/glb';fs.mkdirSync(out,{recursive:true});for(const [id,nome,faz] of [[86,'Sentinela CK',sentinela]]){const k=new Dna(id,nome);faz(k);if(process.env.OSSO){const r=RegExp(process.env.OSSO);k.parts=k.parts.filter(p=>r.test(p.b))}k.build(1);await k.glb(`${out}/${id}.glb`)}
+// Constrói as Skins Secretas CK. uso: node src/secretas/build.mjs [ids] (SAIDA=pasta, padrão dist/glb; OSSO=regex constrói só essas partes, para conferir rápido).
+import {Dna} from '../dna/base.mjs';import fs from 'fs';
+const L=[[86,'Sentinela CK','sentinela'],[87,'Oracle CK','oracle'],[88,'Bong','bong'],[89,'ZolaCK','zola'],[90,'Senhor ConneCK','conneck'],[91,'Kairo','kairo'],[92,'italiCK','italick'],[93,'Baron CK','baron']],ids=process.argv[2]?process.argv[2].split(',').map(Number):L.map(l=>l[0]);
+const out=process.env.SAIDA||'dist/glb';fs.mkdirSync(out,{recursive:true});for(const [id,nome,arq] of L.filter(l=>ids.includes(l[0]))){const faz=(await import(`./${arq}.mjs`)).default,k=new Dna(id,nome);faz(k);if(process.env.OSSO){const r=RegExp(process.env.OSSO);k.parts=k.parts.filter(p=>r.test(p.b))}k.build(1);await k.glb(`${out}/${id}.glb`)}

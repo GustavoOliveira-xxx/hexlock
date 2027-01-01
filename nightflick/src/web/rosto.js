@@ -57,6 +57,8 @@ export const ROSTOS = {
   81: R([1, .05, 1, 1.03, 0], 'ri pulsa espia', 1.1, 1.7, 'ri'), 82: R([1, .02, 1, 1, .04], 'fala sorri pulsa pisca', 1.2, 1.4, 'fala'), 83: R([.94, -.05, 1, 1, 0], 'sorri sono ceu', .95, 2.5, 'sorri'),
   84: R([.88, 0, 1, 1, 0], 'suspira olha sono', .85, 3.3, 'suspira'), 85: R([.9, .02, 1, 1, .06], 'desdem pisca pulsa sorri', 1, 2.3, 'desdem'),
   86: R([.98, -.05, 1, 1, .06], 'pisca olha sorri desdem ceu', 1.05, 2, 'aperta'),
+  87: R([.86, .1, 1, 1, 0], 'varre aperta pulsa', .7, 3.2, 'aperta', { ri: 1 }), 88: R([1, -.03, 1, 1, 0], 'sorri desdem rosna olha', .85, 2.4, 'rosna', { ri: 1 }), 89: R([1, 0, 1, 1, 0], 'varre dupla pulsa falha', .6, 2.2, 'varre', { pl: 1 }),
+  90: R([1, -.05, 1.02, 1.02, 0], 'sorri fala pisca ri ceu olha', 1.1, 1.7, 'ri'), 91: R([1, 0, 1, 1, 0], 'ceu pulsa', .5, 3.6, 'pulsa', { pl: 1 }), 92: R([1, 0, 1, 1, 0], 'olha susto fala dupla', .8, 1.9, 'susto', { pl: 1 }), 93: R([.9, .1, 1, 1, 0], 'desdem aperta varre', .7, 3, 'aperta', { ri: 1 }),
 };
 G.foco = G.aperta;
 const ZERO = () => ({ ol: 0, lw: 0, gx: 0, gy: 0, ti: 0, as: 0, by: 0, bt: 0, mo: 0, mw: 0, mr: 0, mx: 0, gd: 0, hx: 0, hy: 0, hz: 0 }), CANAIS = Object.keys(ZERO());

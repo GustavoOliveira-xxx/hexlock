@@ -1,0 +1,3 @@
+#!/bin/sh
+# constrói e compara com a arte, em paralelo: ARTE=pasta sh src/secretas/ver.sh saida id id ...
+S=$1; shift; for i in "$@"; do (timeout 100 node src/secretas/build.mjs $i 2>&1 | grep -v prune | cut -c1-400 | grep -v "^ *$" | head -12; [ -f dist/glb/$i.glb ] && timeout 60 node src/build/prancha.mjs $i $S/p$i.jpg $Q) & done; wait

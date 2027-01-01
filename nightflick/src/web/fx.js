@@ -15,6 +15,12 @@ Object.assign(FORMAS, {
   coin: () => new T.CylinderGeometry(.08, .08, .022, 20).rotateX(PI / 2), moon: () => forma([[.03, .13], [-.06, .1], [-.11, 0], [-.06, -.1], [.03, -.13], [-.02, -.06], [-.035, 0], [-.02, .06]], .025), feather: () => forma([[0, -.17], [.03, -.08], [.055, .03], [.02, .16], [-.03, .1], [-.045, 0], [-.025, -.09]], .008), clover: () => forma(Array.from({ length: 36 }, (_, i) => { const a = i / 36 * 2 * PI, q = .055 + .06 * Math.abs(cos(a * 1.5 - PI * .75)); return [q * cos(a), q * sin(a)]; }), .025), film: () => { const s = new T.Shape(); s.moveTo(-.085, -.11); s.lineTo(.085, -.11); s.lineTo(.085, .11); s.lineTo(-.085, .11); for (const x of [-.065, .065]) for (let i = -2; i < 3; i++) { const h = new T.Path(); h.absarc(x, i * .042, .011, 0, 2 * PI, true); s.holes.push(h); } const h = new T.Path(); h.moveTo(-.042, -.075); h.lineTo(-.042, .075); h.lineTo(.042, .075); h.lineTo(.042, -.075); s.holes.push(h); const g = new T.ExtrudeGeometry(s, { depth: .008, bevelEnabled: false, curveSegments: 5 }); g.center(); return g; },
   eye: () => forma([[-.13, 0], [-.05, .06], [.05, .06], [.13, 0], [.05, -.06], [-.05, -.06]], .02), smoke: () => new T.IcosahedronGeometry(.12, 1), cross: () => forma([[-.03, .11], [.03, .11], [.03, .03], [.11, .03], [.11, -.03], [.03, -.03], [.03, -.11], [-.03, -.11], [-.03, -.03], [-.11, -.03], [-.11, .03], [-.03, .03]], .025, false),
 });
+// partículas das Secret CK: finas e pequenas, para o personagem continuar legível
+Object.assign(FORMAS, {
+  brilho: () => forma(estrela(4, .1, .014), .008, false), raio: () => new T.OctahedronGeometry(.05).scale(.28, 2.1, .28), runa: () => { const a = new T.TorusGeometry(.05, .009, 4, 6), b = new T.BoxGeometry(.012, .1, .012); return junta([a, b]); },
+  bit: () => new T.BoxGeometry(.055, .055, .055), no: () => junta([new T.SphereGeometry(.026, 8, 6), new T.TorusGeometry(.055, .007, 4, 14)]), fitinha: () => new T.BoxGeometry(.035, .1, .006), gota2: () => new T.SphereGeometry(.045, 8, 6).scale(.7, 1.35, .7),
+});
+function junta(l) { const P = [], N = [], I = []; for (let g of l) { if (g.index) g = g.toNonIndexed(); P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(N), 3)); return g; }
 FORMAS.block = FORMAS.pixel; FORMAS.pip = FORMAS.pixel;
 const N = 150, zero = new T.Matrix4().makeScale(0, 0, 0);
 export class Efeitos {

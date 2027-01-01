@@ -65,7 +65,21 @@ export function dress(mesh) {
        float sh=(dk==7||dk==6||dk==1)?pow(fr,1.8)*.32:0.;outgoingLight+=(uRim*uRimK*pow(fr,3.2)*up+sh)*(diffuseColor.rgb*1.5+.06)*(1.-metalnessFactor*.5);
        #include <opaque_fragment>`);
   };
-  M.customProgramCacheKey = () => 'nf' + (M.transparent ? 1 : 0); M.needsUpdate = true; return mesh;
+  // armadura viva (Sentinela CK): a distância ao núcleo mora em uv.y e a onda decide o que é roupa, substância ou placa
+  const cam = { civil: 1, gosma: 2, placa: 3 }[M.name] || 0;
+  if (cam) { const u = M.userData.uOnda = { value: 1.9 }, w = M.userData.uVida = { value: 1 }, antes = M.onBeforeCompile; mesh.visible = cam > 1;
+    M.onBeforeCompile = s => { antes(s); s.uniforms.uOnda = u; s.uniforms.uVida = w;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uOnda,uVida,uTime;varying float vOnda;' + GLSL_NOISE.split('float det')[0])
+        .replace('vRest=(uInv*vec4(position,1.)).xyz;', `vRest=(uInv*vec4(position,1.)).xyz;{float esc=1./length(uInv[0].xyz);vOnda=uv.y;float n=nz(vRest*9.+vec3(0.,-uTime*.9,0.)),o=uv.y+(n-.5)*.16;vec3 nn=normalize(objectNormal);float d=0.;
+        ${cam === 2 ? 'float k=(uOnda-o);d=.034*exp(-pow((k-.07)/.09,2.))*(.4+n)+.012*exp(-pow((k-.25)/.16,2.))*sin(vRest.y*38.+uTime*9.);d-=.03*smoothstep(.06,0.,k);d+=uVida*.0028*sin(vRest.y*21.-uTime*2.6+n*4.);' : cam === 3 ? 'float k=(uOnda-.42-o);d=-.055*(1.-smoothstep(0.,.17,k))+.014*exp(-pow((k-.17)/.05,2.));float p=fract(uTime*.19)*1.7-.2;d+=uVida*.0045*exp(-pow((uv.y-p)/.07,2.));' : 'd=-.006*smoothstep(.1,0.,o-uOnda);'}
+        transformed+=nn*d*esc;}`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uOnda,uVida,uTime;varying float vOnda;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        float on=vOnda+(nz(vRest*9.+vec3(0.,-uTime*.9,0.))-.5)*.16,fk=uOnda-on;${cam === 1 ? 'if(fk>.02)discard;' : cam === 2 ? 'if(fk<0.)discard;' : 'fk-=.42;if(fk<0.)discard;'}`)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (cam === 1 ? '' : cam === 2 ? 'float mo=1.-smoothstep(.1,.5,fk);roughnessFactor=mix(roughnessFactor,.07,mo);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.02,.05),mo);' : 'float mo=1.-smoothstep(.02,.2,fk);roughnessFactor=mix(roughnessFactor,.08,mo);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02,.05,.12),mo);'))
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (cam === 1 ? 'totalEmissiveRadiance+=vec3(0.,.25,.5)*smoothstep(-.07,.02,fk);' : cam === 2 ? 'totalEmissiveRadiance+=vec3(.0,.35,.75)*exp(-pow(fk/.018,2.))+vec3(.01,.06,.16)*(1.-smoothstep(.05,.45,fk))*(.5+.5*sin(vRest.y*30.+vRest.x*17.-uTime*6.));' : 'float ps=fract(uTime*.19)*1.7-.2;totalEmissiveRadiance*=smoothstep(.1,.3,fk);totalEmissiveRadiance+=vec3(.0,.5,.9)*exp(-pow((fk-.03)/.03,2.))+uVida*vec3(0.,.05,.09)*exp(-pow((vOnda-ps)/.06,2.));'));
+    };
+  }
+  M.customProgramCacheKey = () => 'nf' + (M.transparent ? 1 : 0) + cam; M.needsUpdate = true; return mesh;
 }
 export function studio(renderer) {
   renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;

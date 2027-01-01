@@ -1,0 +1,2 @@
+// Tira de atuação. uso: tira.mjs saida.jpg "rows=86:enter,86:idle&n=8" [W]
+import {open,base,srv} from './shot.mjs';import fs from 'fs';const [out,q]=process.argv.slice(2);const {b,p}=await open(300,300);await p.goto(base+'src/web/strip.html?'+q);await p.waitForFunction(()=>document.title==='ok',null,{timeout:110000});const d=await p.evaluate(()=>document.getElementById('c').toDataURL('image/jpeg',.9));fs.writeFileSync(out,Buffer.from(d.split(',')[1],'base64'));await b.close();srv.close();process.exit(0);
