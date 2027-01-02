@@ -1,12 +1,12 @@
 # id|title|bio|loves|hates  fichas de personagem mostradas no jogo
 0|The First Trick|Walked on stage one night to pull a card and never left. Every show starts and ends with the hat.|A front row that gasps|People who say "I know how you did it"
-1|The Velvet Goodbye|Sends roses before every visit. Nobody has ever dared to send them back.|Handwritten letters|Plastic flowers
-2|Keeper of the Sky Map|Reads tomorrow in the stars and still arrives late today.|Cloudless nights|Streetlights
+1|The Second Before|Nobody remembers seeing him arrive. He prefers it that way, and so does the clock.|Exact timing|Repeating himself
+2|Plan Y, As In Why|Plans A to X had meetings. He just floats in, and the meeting is over.|Quiet nights|Backup plans
 3|The Last Silent Star|Stepped out of a reel from 1922. Has not said a word since, and has never needed one.|Live piano|Talking in the theater
 4|Nobody's Puppet|Cut the strings years ago and kept them as a souvenir.|Improvising|Being told where to stand
 5|King of the Last Lap|Smells like rubber and trouble. Brakes are a personal insult.|Hairpin turns|Speed bumps
 6|The Overheated Genius|Runs four times faster than recommended and explains it eight times faster.|A cold fan at 3 a.m.|"Have you tried turning it off?"
-7|The Low-Count Legend|Every edge is on purpose. Smooth surfaces are for people with nothing to say.|Perfect symmetry|Rounding errors
+7|Load Bearing|Built for demolition, hired for demolition, very gentle with pigeons.|Solid floors|Doorbells
 8|Ruler of the Neon Nile|Slept four thousand years and woke up with better reception than anyone.|Gold cables|Pop-up curses
 9|One Flavor Too Many|Left the candy shop on his own two feet. Every step shakes the jar, and he likes the sound.|Pocket change|Sugar free anything
 10|The Quiet Below|Lives where light gives up. Comes up only when the surface gets too loud.|Total darkness|Snorkels
@@ -16,8 +16,8 @@
 14|The Wave That Waited|Pulls back politely first. That is the part to worry about.|A full moon|Sandcastles with flags
 15|The One-Cut Wanderer|Draws once, sits down and pours the tea.|Rain on a tin roof|Long speeches
 16|The Mountain in Armor|Never raised a voice. Never had to.|Polished steel|Crooked banners
-17|The Emperor's Storm|Guards one pearl and remembers everyone who looked at it twice.|High clouds|Paper dragons
-18|Nine Tails of Mischief|Rings a bell, takes your shape and pays the bill with leaves.|Fried tofu|Dogs that know better
+17|Big Is The Short Version|He salutes, he stomps, he apologizes to the pavement. In that order.|Wide doorways|Folding chairs
+18|Just Visiting|Came for one weekend. Still looking for somebody who can be called a leader.|Crop circles|Sleeves
 19|Small Cloud, Big Opinion|Barely taller than a puddle and always about to rain on someone. He is working on it. Slowly.|Flat ground and tall metal poles|Umbrellas
 20|The Hour Before Night|Arrives when the light gives up. Nobody has seen the face under the hood, and nobody has asked twice.|The last minute of sunset|Motion sensor lights
 21|Everything in Its Orbit|Built to predict the sky. Got bored, left the observatory and took the planets along.|Perfect timing|Leap years
@@ -41,7 +41,7 @@
 39|Heard Before He Is Seen|The royal guard who doubles as the alarm. His shield has never stopped ringing.|Large empty halls|Whispering
 40|The Careful Hand|Everything can be mended. Some things should not be.|Good thread|Scissors left open
 41|Scarecrow on Strike|Quit scaring crows. They run the farm together now.|October dirt|Lit matches
-42|The First Snow|Draws lace on every window and signs in the corner.|Hot chocolate, from a distance|April
+42|Slow Burn|The bark is old, the fire is older. They take turns being patient.|Damp soil|Marshmallow jokes
 43|Minus Everything|Stopped moving once, out of curiosity. The room stopped too.|Total stillness|Warm handshakes
 44|Back by No Demand|Left something unfinished and forgot what it was.|Candles that relight|Shovels
 45|Handle With Grace|A music hall dancer fired at twelve hundred degrees. Every gesture is practiced a hundred times.|A slow song|Hard floors
@@ -50,7 +50,7 @@
 48|A Thousand Folds|Was a love letter, then a crane, then a problem.|Sharp creases|Rain
 49|The Glitch in Row Nine|Sixteen colors and no patience. Falls in place exactly when needed.|Clean lines|Anti-aliasing
 50|The Law at Noon|Has arrested three trains and a sunset.|Creaky doors|Saddle sores
-51|The Honest Scale|Weighs one heart a night and never comments on the result.|A light conscience|Fingers on the scale
+51|Three Hearts, No Brakes|Made to walk where nothing grows. Every step is measured, every landing is heard.|Loose gravel|Carpets
 52|The Bad News From Above|Met the dinosaurs. Once.|Dramatic entrances|Telescopes
 53|Two Legs, One Puddle|It is a suit, a friend and a mess, in that order. It always puts itself back together.|Warm pipes|Mops
 54|Older Than the Temple|They built the steps around him. He let them. He is awake now and in no hurry.|Patient visitors|Flash photography
@@ -65,11 +65,11 @@
 63|The Wall That Walks|He does not hide in the dark. The dark is standing behind him, to be safe.|Well made doors|Small talk
 64|The Light on the Cliff|Has guided a thousand ships home and never left the stairs.|Fog, honestly|Moths
 65|The Road Is Round|Travels light, sleeps anywhere, arrives rolling. Apologizes to doors afterwards.|Long downhill roads|Being used as a football
-66|Drawn to the Lamp|Knows it is a bad idea. Goes anyway, beautifully.|Porch lights|Wool prices
+66|Front Row|He does not turn it up. He just stops holding it down.|Empty halls|Elevator music
 67|Charge First|Sees red, sees blue, sees any color. Charges.|Open gates|China shops
 68|Here We Go Again|Has died eleven times and complained about ten.|A warm nest|Fire drills
 69|Permanently Delighted|Cannot stop smiling and sees no reason to. Grows back anything, including his good mood.|Puddles|Towels
-70|The Engine's Heart|Keeps the ghost train running with one hammer and no sleep.|Orange steel|Cold coffee
+70|Wound And Ready|Somebody turned the key once, long ago. He has been polite and on time ever since.|Fresh oil|Snooze buttons
 71|Short Temper, Long Memory|Quiet for ninety years. That was the warning.|Tectonic gossip|Being poked
 72|The Golden Mistake|Turned lead into gold by accident and lunch into gold on purpose.|Unlabeled bottles|Stainless steel
 73|Ribbon of the North|Woven on the longest night of the year, dances so the sky has something to copy.|The longest night|City lights

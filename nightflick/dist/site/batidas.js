@@ -24,13 +24,13 @@ const JEITOS = {
 const D = { pasta: 1.4, palmas: 1.15, mola: 1.15, muro: 1.2, lata: 1.15, ar: 1.35, classe: 1.4, roda: 1.4, testa: 1.3 };
 // jeito, força, som
 const Q = `0 classe 1 AHEM
-1 classe 1.1 TSK
-2 roda .9 TWIRL
+1 classe 1.1 TSSK
+2 ar 1 WHOOM
 3 lata 1 CLICK
 4 pasta 1.3 CLACK
 5 palmas 1.1 SKID
 6 lata 1.2 BZZT
-7 mola 1 TINK
+7 muro 1.2 KRAKK
 8 lata .8 CLANG
 9 mola 1.3 BOINK
 10 ar .8 BLUB
@@ -40,8 +40,8 @@ const Q = `0 classe 1 AHEM
 14 ar 1.1 SPLOSH
 15 palmas .8 HMM
 16 muro 1 CLANK
-17 muro 1.1 GRRR
-18 mola 1.1 YIP
+17 muro 1.1 THUD
+18 mola 1.2 BOING
 19 ar 1.2 GRUMBLE
 20 ar .9 HUSH
 21 lata .9 DING
@@ -65,7 +65,7 @@ const Q = `0 classe 1 AHEM
 39 muro 1.3 BWOING
 40 pasta 1 FLOP
 41 roda .8 RUSTLE
-42 palmas .8 BRRR
+42 palmas .9 CREAK
 43 ar .8 CLINK
 44 pasta .9 UGH
 45 classe .8 TINK
@@ -74,7 +74,7 @@ const Q = `0 classe 1 AHEM
 48 mola .8 FOLD
 49 lata 1.3 BEEP
 50 testa 1 DANG
-51 classe .8 HALT
+51 palmas 1 CLANG
 52 muro 1.3 KRAK
 53 mola 1 SPLUT
 54 muro 1.5 DOOM
@@ -89,11 +89,11 @@ const Q = `0 classe 1 AHEM
 63 muro 1.1 KLANG
 64 testa .9 OOF
 65 mola 1 CLACK
-66 ar 1.1 FLIT
+66 roda .9 WUB
 67 muro 1.1 BUTT
 68 ar 1 FWOOM
 69 pasta 1.3 SQUISH
-70 muro .9 CLANG
+70 lata 1.1 CLONK
 71 muro 1.2 BUBBLE
 72 pasta 1.2 EUREKA
 73 ar .8 SHIMMER

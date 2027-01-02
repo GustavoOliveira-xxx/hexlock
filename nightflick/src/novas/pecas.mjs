@@ -51,3 +51,12 @@ export const disco=(R,h,r=.01)=>rx(Cyl(R,h,r),PI/2),aro=(R,r)=>rx(Tor(R,r),PI/2)
 export const selo=(k,add,p,R,m,o={})=>{const q=f=>P.olha(rx(f,-PI/2),p,o.n||[0,0,1]);add(q(SU(.008,disco(R*.95,o.e??.03,.01),at(aro(R,R*.14),0,0,.02))),m.aro,{h:.0098});add(q(at(disco(R*.86,.012,.004),0,0,(o.e??.03)+.006)),m.fundo,{h:.0098});add(q(at(Ext(CK(R*(o.t??1.0),-R*.07*(o.fl??1),0,o.fl??1,.1),.012,.004),0,0,(o.e??.03)+.02)),m.letra,{h:.0066,err:.0007})};
 // ponto a caminho de dois pontos
 export const meio=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
+// losango 3D, cone de espinho, ponto onde um raio toca a superfície, trama de faixas cruzadas e emissor de luz redondo
+export const oct=(a,b,c)=>mk((x,y,z)=>(abs(x)/a+abs(y)/b+abs(z)/c-1)/Math.hypot(1/a,1/b,1/c),[-a,-b,-c,a,b,c]);
+export const cone=(p,d,L,R,c=1)=>{const l=Math.hypot(...d),q=u=>p.map((v,i)=>v+d[i]/l*u);return Tube([[...q(-.03),R*1.02],[...q(L*.5*c),R*.55],[...q(L),.004]],3)};
+export const toca=(f,o,d,r=.7)=>{const l=Math.hypot(...d),u=d.map(v=>v/l);while(r>.01&&f(...o.map((v,i)=>v+u[i]*r))>0)r-=.002;return o.map((v,i)=>v+u[i]*r)};
+export const trama=(x,y,p,w)=>{const f=u=>abs(((u/p+.5)%1+1)%1-.5)*p;return min(f((x+y)*.7071),f((x-y)*.7071))-w};
+export const tramaM=(a,b,sg,r,n,w)=>P.local(a,b,sg,(x,t,f,l)=>trama(Math.atan2(x,f)*r,t*l,2*PI*r/n*.7071,w));
+export const falante=(k,add,p,n,R,m,o={})=>{const q=f=>P.olha(rx(f,-PI/2),p,n),s=o.sy??1,v=f=>s===1?f:Q.sc3(f,1,s,1);add(q(v(SU(.008,disco(R*.98,o.e??.035,.01),at(aro(R,R*.13),0,0,.02)))),m.aro,{h:.0102});add(q(v(at(disco(R*.86,.012,.004),0,0,(o.e??.035)+.004))),m.luz,{h:.0102});for(const u of o.an??[.62,.36])add(q(v(at(aro(R*u,.0085),0,0,(o.e??.035)+.016))),m.claro,{h:.0085})};
+// pontos espalhados na superfície: estrelas de poucos triângulos
+export const pontos=(f,n,o={})=>{const g=[],b=o.caixa;for(let i=0,j=0;i<n&&j<n*20;j++){const h=q=>Q.hash(j*7.13+q*31.7+(o.sd||0)),a=h(1)*2*PI,y=lerp(b[0],b[1],h(2)),c=o.c||[0,0],p=toca(f,[c[0],y,c[1]],[sin(a),(h(3)-.5)*.3,cos(a)],o.r??.8);if(Math.hypot(p[0]-c[0],p[2]-c[1])<.03||o.nao?.(...p))continue;const s=(h(4)>.84?.025:.0095)*(.8+.5*h(5)),e=new T.OctahedronGeometry(1,0);const G=(sx,sy,sz)=>{const k=e.clone();k.scale(sx,sy,sz);k.translate(...p);const A=new Float32Array(k.attributes.position.array),n=A.length/3;return {pos:A,nor:new Float32Array(k.attributes.normal.array),idx:Uint32Array.from({length:n},(_,i)=>i)}};if(s>.012)g.push(G(s*1.5,s*.22,s*.4),G(s*.22,s*1.5,s*.4),G(s*.45,s*.45,s*.45));else g.push(G(s,s,s));i++}return g};

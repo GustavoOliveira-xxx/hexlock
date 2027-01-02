@@ -17,6 +17,8 @@ const ALVO = {
 const fala = (t, a, b, hz = 9) => janela(t, a, a + .12, b - .12, b) * (.35 + .65 * abs(sin(t * hz) * cos(t * hz * .43 + 1)));
 // cada personagem: o que se mexe além do esqueleto. g(nome) devolve o osso com a pose de descanso restaurada; z é a fase de giro acumulada
 const VIDA = {
+  77(v, a) { const e = a.state === 'dash' ? ss((a.t - .1) / .2) : 0; v.k.e = (v.k.e ?? 0) + (e - (v.k.e ?? 0)) * (e ? 1 : .3); const q = 1 - .5 * v.k.e; for (const n of ['armL', 'armR']) v.s(n, q); },
+  70(v, a, [ab, va, gi], z) { const w = a.time, t = a.t, g = a.clip.hit || a.clip.pico || 1; if (a.state === 'bump') { v.r('chave', 0, -.9 * exp(-t * 3.2) * sin(t * 26), .16 * exp(-t * 4) * sin(t * 31)); return; } const u = z * .9, d = TAU / 12, tic = floor(u) * d + d * ss(((u % 1) - .35) * 3) - .14 * d * janela(u % 1, .1, .25, .3, .4); const c = a.state === 'power' || a.state === 'fin' ? janela(t, .1, g * .75, g - .08, g + .02) : 0; v.r('chave', 0, tic - .5 * c, .02 * sin(w * 2.1) + .05 * va); v.t('chave', 0, .012 * sin(w * 3) + .03 * max(0, ab), 0); },
   63(v, a, [ab, va, gi], z) { v.r('aroM', 0, 0, z * .6); v.s('aroM', 1 + .05 * sin(a.time * 3) + .2 * max(0, ab)); },
   9(v, a, [ab, va, gi], z) { const w = a.time; v.r('manivela', 0, 0, z * .35 + 2.4 * max(0, gi - 1)); v.r('doces', .05 * sin(w * 1.3) + .25 * va - .12 * a.v.C[0], .1 * sin(w * .7), .05 * sin(w * 1.7) - .2 * a.v.N[5]); v.s('doces', 1 + .02 * sin(w * 5) * gi); },
   11(v, a, [ab, va, gi], z) { const w = a.time; for (const [n, f] of [['bolhas', 0], ['bolhaC', 1.7]]) { const u = (w * .33 + f) % 1; v.t(n, .03 * sin(w * 2 + f), .22 * u, 0); v.s(n, (.5 + .6 * u) * (1 - ss((u - .8) / .2)) + .02); } },

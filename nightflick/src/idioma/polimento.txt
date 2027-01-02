@@ -1,12 +1,12 @@
 # id|o que mudou em malha e material no polimento WarloCK
 0|Cabeça única, com máscara, sorriso e queixo ligados ao pescoço; nuca fechada; luvas reesculpidas. Nesta rodada: boca presa à superfície do rosto, sem descolar ao abrir.
-1|Nuca com camadas de cabelo e laço, orelhas e brincos.
-2|Constelações e lua gravadas no chapéu e na nuca.
+1|Troca da Crimson. Faixas cruzadas que fecham no alto do capuz, placas de prata no abdome e avanço de passo exato.
+2|Troca da Astral. Estrelas discretas, contorno de luz e levitação inclinada com os punhos atrasando o corpo.
 3|Costeletas, orelhas e cabelo penteado sob o chapéu.
 4|Cabelo pintado, linha da mandíbula, dobradiça e orelha de madeira.
 5|Aerofólio, respiros, faixa e número no capacete.
 6|Cabeça nova, visor e mandíbula integrados à carcaça; mãos mecânicas reesculpidas.
-7|Aglomerado de cristal na nuca.
+7|Troca da Polygon. Galope apoiado nos punhos, facetas vivas e manoplas que batem no chão.
 8|Abas do nemes unidas atrás da cabeça.
 9|Skin nova no lugar de Arcade: redoma de vidro com balas de verdade dentro, tampa com puxador, manivela no peito e luvas douradas.
 10|Fotóforos e guelras.
@@ -16,8 +16,8 @@
 14|Linhas de espuma e gotas correndo pela cabeça.
 15|Máscara e forro do elmo refeitos e ligados à cabeça; mãos reesculpidas.
 16|Laço de cordão e rebites atrás do elmo.
-17|Anéis nos chifres, pelo da bochecha e escamas até a nuca.
-18|Fita, pelagem branca e laranja na nuca e crista.
+17|Troca do Imperial Dragon. Cauda em corrente própria, faixa com CK legível e trote que joga o quadril.
+18|Troca do Kitsune. Cabeça comprida que chega atrasada e pernas de borracha.
 19|Skin nova no lugar de Tempest: corpo de nuvem contínuo, sobrancelhas bravas, punhos azuis, redemoinho no lugar das pernas.
 20|Skin nova no lugar de Eclipse: capuz com chifres e lua crescente, lenços roxos soltos e saia longa. Corrida do Eclipse mantida.
 21|Skin nova no lugar de Solaris: redoma com visor, três órbitas inclinadas com planetas e mecanismo de sol no peito.
@@ -41,7 +41,7 @@
 39|Skin nova no lugar de Squeezebox: elmo com penacho, saiote de couro, escudo que é gongo e baqueta de feltro.
 40|Cabelo de lã, coração e pontos de costura.
 41|Remendos e palha saindo das emendas.
-42|Floco bordado e barra de pele no capuz.
+42|Troca da Frost. Casca com fibra, rosto na janela de energia e passo de raiz.
 43|Trincas de gelo e cristais na nuca.
 44|Remendo e pontos na costura do capuz.
 45|Skin nova no lugar de Inkborn: porcelana branca com pintura vermelha, coque com pingente, quimono e leque.
@@ -50,11 +50,11 @@
 48|Crista dobrada em papel, com vinco.
 49|Franja de cabelo em cubos.
 50|Costeletas, orelha e trança.
-51|Anel e gema em disco na nuca.
+51|Troca do Anubis. Três núcleos acesos, amortecedor a cada passo e reator empurrando.
 52|Cabeça e mandíbula refeitas, chifres saindo do crânio, rachaduras contínuas de magma; mãos reesculpidas.
-53|Rachaduras de lava por dentro da obsidiana.
+53|Troca da Obsidian. Duas pernas sólidas e simétricas em toda pose estável; a poça existe só no poder e nos golpes.
 54|Skin nova no lugar de Scarab: ídolo de jade maciço com ornamentos dourados e selo de luz no peito.
-55|Cabelo da nuca, broche de paus e orelhas.
+55|Troca do Ace of Clubs. Herda a corrida em estrela do Ace sem mudar o movimento; rastro trocado por bolhas.
 56|Cordão de cortina com pingentes.
 57|Cúpula em espiral nas costas da cabeça.
 58|Losangos, franja e laço.
@@ -62,21 +62,21 @@
 60|Capuz costurado e corrente.
 61|Correias, fivelas e costura do couro.
 62|Brasas nas trincas, espinhos e musgo.
-63|Cabelo penteado para trás e fita.
+63|Troca do The Count. Capa presa nos ombros, marreta com empunhadura fixa e ombreiras com espinhos.
 64|Cabelo longo da nuca e orelhas.
 65|Skin nova no lugar de Lionheart: escamas em fileiras sobre as costas e a cauda, faixas nos pulsos e colete de viagem.
-66|Faixa da nuca e gola de pelo.
+66|Troca da Moth. Tudo no compasso: patins, emissores e poses batem no mesmo tempo.
 67|Trança da juba com anéis e cicatriz.
 68|Quatro camadas de penas na cabeça.
 69|Skin nova no lugar de Serpent: guelras em plumas com mola, sorriso largo, traje com estrela e véus de água.
-70|Orelhas, fivela e brincos.
+70|Troca do Blacksmith. Chave de corda com osso próprio, gira em degraus, toma impulso antes do poder e balança na trombada.
 71|Lava escorrendo e pedras presas.
 72|Correia dos óculos, manchas e fios soltos.
 73|Mesma identidade, remodelada: coroa e cabelo de fitas de aurora, rosto novo, traje de noite e saia em camadas de luz.
 74|Porta dos fundos, janelas e hera.
 75|Rosto, máscara e cabelo integrados à cabeça; mãos reesculpidas; voo com partida, planeio e parada.
 76|Cicatriz, manchas e nadadeira ligada ao crânio.
-77|Laço de fita e confeitos.
+77|Troca da Frosting. Enrola, roda como bola inteira e volta à base na parada.
 78|Cabeça de escorpião nova, em uma peça só, com quelíceras e placas.
 79|Vitral continuado por toda a volta da cabeça, com chumbo.
 80|Cabine de escavadeira nova, com grade, faróis e escape.
