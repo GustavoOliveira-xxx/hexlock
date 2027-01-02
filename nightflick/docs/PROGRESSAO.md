@@ -9,7 +9,7 @@ O que o jogo usa de verdade está em `src/web/colecao.js` (origens, custo e quan
 | Tema | Regra |
 |---|---|
 | Skins regulares | 92: 1 padrão (Emerald), 20 da campanha, 71 do gacha gratuito. Tabela em `MATRIZ-ORIGEM.md`; as 20 trocas e as 6 inclusões em `TROCA-26.md` |
-| Skins secretas | 8, fora das 92, do sorteio e das moedas. Vêm de missões e enigmas. Regras em `SKINS-SECRETAS.md` |
+| Skins secretas | 9, fora das 92, do sorteio e das moedas. Vêm de missões e enigmas. Regras em `SKINS-SECRETAS.md` |
 | Campanha principal | 10 mundos de 12 fases. Fases 6 e 12 entregam uma skin fixa na primeira vitória |
 | Campanha avançada | 10 mundos de 8 fases, permanente, aberta ao vencer o mundo 10 |
 | Moeda | Uma por fase, com ID próprio, 200 no total. Só vale se a fase for vencida com ela na mão |

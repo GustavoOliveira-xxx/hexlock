@@ -3,18 +3,18 @@
 import * as T from './vendor/three.module.min.js';
 const { sin, cos, PI, max, min, abs, exp, hypot, atan2, sign } = Math, ss = u => { u = min(1, max(0, u)); return u * u * (3 - 2 * u) }, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Q = (ax, a) => new T.Quaternion().setFromAxisAngle(ax, a), X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 export const SAQUES = {
-  0: ['queda', { sp: 2, g: [0, .05, 0] }], 3: ['rola', {}], 4: ['pendulo', { g: [.24, .04, .12] }], 5: ['chute', { sp: 1 }], 8: ['planta', { g: [0, 0, .04] }], 
+  0: ['queda', { sp: 2, g: [0, .05, 0] }], 3: ['rola', {}], 4: ['pendulo', { g: [.24, .04, .12] }], 5: ['chute', { sp: 1 }], 
   15: ['quadril', { lamina: 1, g: [-.02, .04, .05], rapido: 1 }], 16: ['planta', { g: [.04, .05, -.06], gira: 1 }], 
-  22: ['deriva', { sp: .5 }], 25: ['costas', {}], 26: ['queda', { sp: .5, lento: 1, g: [.02, -.35, .2] }], 28: ['planta', { g: [-.02, .02, .1], solene: 1 }], 
-  33: ['planta', { g: [.06, 0, -.04], puxa: 1 }], 34: ['salta', { sp: 0, fx: 'goo' }], 35: ['ima', { treme: 2 }], 38: ['queda', { sp: 3, g: [.14, -.2, .16] }], 
+  22: ['deriva', { sp: .5 }], 28: ['planta', { g: [-.02, .02, .1], solene: 1 }], 
+  34: ['salta', { sp: 0, fx: 'goo' }], 
   40: ['dardo', { d: [1, .1, .35], sp: 0 }], 41: ['bumerangue', { sp: 3, dir: 1, g: [0, -.15, .1] }], 44: ['salta', { sp: -1, fx: 'soul', g: [0, .1, 0] }], 46: ['costas', { g: [-.03, .1, .04] }], 47: ['costas', { g: [-.12, -.1, 0], puxa: .6 }], 48: ['flutua', { folha: 1, sp: 0 }], 49: ['salta', { sp: 2, fx: 'pixel' }],
   50: ['quadril', { g: [.03, -.05, .02], rapido: 1 }], 56: ['costas', { g: [.08, -.1, -.1], eixo: -.2 }], 57: ['ima', { treme: .4, g: [0, .1, 0] }], 58: ['quica', { sp: -2, g: [0, .15, 0] }],
   61: ['quadril', { g: [.02, 0, .1] }], 62: ['crava', { fx: 'smoke', g: [.02, .1, -.05] }], 64: ['pendulo', { g: [.05, -.1, .1] }], 67: ['salta', { sp: 1, fx: 'smoke', pisa: 1 }], 71: ['salta', { sp: 1, fx: 'ember', g: [.05, 0, 0] }], 72: ['bolha', {}], 
   74: ['dardo', { d: [.5, .2, 1], sp: 1 }], 76: ['queda', { sp: 0, g: [.12, -.3, .1], pesa: 1 }], 81: ['broto', { fx: 'leaf', puxa: 1.2, g: [.06, 0, .05] }], 84: ['planta', { g: [.1, .1, .1], puxa: 1.4 }], 85: ['bolha', { sp: .5 }],
   87: ['broto', { puxa: .5, fx: 'gem', g: [-.02, .1, .02] }], 93: ['crava', { fx: 'star', g: [-.04, .05, .04], tombo: .16 }],
   63: ['planta', { g: [.04, .02, .06], fx: 'smoke', puxa: 1.5 }],
-  12: ['planta', { g: [0, .02, .04], fx: 'drop' }], 24: ['queda', { sp: 2, fx: 'star' }], 27: ['crava', { fx: 'gear', lamina: 1 }], 29: ['planta', { g: [0, 0, .06], fx: 'runa' }],
-  30: ['flutua', { sp: .3, fx: 'drop' }], 31: ['pendulo', { g: [.1, .06, .1] }], 32: ['crava', { fx: 'snow' }], 39: ['rola', { fx: 'ring' }],
+  12: ['planta', { g: [0, .02, .04], fx: 'drop' }], 27: ['crava', { fx: 'gear', lamina: 1 }], 29: ['planta', { g: [0, 0, .06], fx: 'runa' }],
+  31: ['pendulo', { g: [.1, .06, .1] }], 32: ['crava', { fx: 'snow' }], 39: ['rola', { fx: 'ring' }],
   45: ['deriva', { fx: 'petal' }], 94: ['queda', { sp: 1, fx: 'star', lamina: 1 }], 97: ['quadril', { fx: 'gota2', lamina: 1 }], 99: ['salta', { sp: 2, fx: 'smoke', lamina: 1, g: [.05, 0, 0] }],
 };
 const G0 = { planta: [.86, 0, .38], crava: [.88, 0, .4], broto: [.84, 0, .44], piao: [.86, 0, .42], queda: [.8, 1.72, .38], chute: [.84, 1.3, .6], quica: [.88, 1.2, .52], rola: [.86, 1.12, .55], flutua: [.8, 1.45, .55], deriva: [.95, 1.5, .4], pendulo: [.84, 1.5, .5], bolha: [.84, 1.35, .58], bumerangue: [1.0, 1.5, .28], dardo: [1.03, 1.42, .34], ima: [.95, 1.32, .52], salta: [.84, 1.4, .58], costas: [.66, 1.4, -.42], quadril: [.74, .92, .2] };

@@ -139,7 +139,7 @@ export class Actor {
   }
   // pés plantados: só saem do chão dando um passo; no ar, seguem o corpo
   passos(h) {
-    if (!this.leg) return; const x = this.x, B = x.B, dash = this.state === 'dash', livre = this.fly || dash || B[1] > .045 || abs(this.v.B[4]) > 6.5; this.ar += ((livre ? 1 : 0) - this.ar) * (1 - exp(-h * (livre ? 40 : 22)));
+    if (!this.leg) return; const x = this.x, B = x.B, dash = this.state === 'dash', livre = this.fly || this.info.id === 100 || dash || B[1] > .045 || abs(this.v.B[4]) > 6.5; this.ar += ((livre ? 1 : 0) - this.ar) * (1 - exp(-h * (livre ? 40 : 22)));
     for (const S of ['L', 'R']) {
       const lg = this.leg[S], f0 = this.R['foot' + S].p, c = x[S === 'L' ? 'l' : 'r'], cy = cos(B[4]), sy = sin(B[4]), lx = f0.x + c[0], lz = f0.z + c[2], dx = B[0] + lx * cy + lz * sy, dz = B[2] - lx * sy + lz * cy, dy = B[4]; const o = this.leg[S === 'L' ? 'R' : 'L'].pe; let p = lg.pe; if (!p) p = lg.pe = { x: dx, z: dz, a: dy, u: 1, y: 0, dx, dz };
       const vx = (dx - p.dx) / h, vz = (dz - p.dz) / h; p.dx = dx; p.dz = dz; const alca = c[1] > .025;

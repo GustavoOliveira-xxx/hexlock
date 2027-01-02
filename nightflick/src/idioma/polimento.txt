@@ -7,13 +7,13 @@
 5|Aerofólio, respiros, faixa e número no capacete.
 6|Cabeça nova, visor e mandíbula integrados à carcaça; mãos mecânicas reesculpidas.
 7|Troca da Polygon. Pedra talhada de face chapada e aresta viva, cara em placas, faixas azuis no braço e galope apoiado nos punhos.
-8|Abas do nemes unidas atrás da cabeça.
+8|Lote 2, no lugar de Cyber Pharaoh: carapaça azul escura em placas, extensões serrilhadas vivas, olhos vermelhos recortados e símbolo no peito. Voo baixo de inseto.
 9|Skin nova no lugar de Arcade: redoma de vidro com balas de verdade dentro, tampa com puxador, manivela no peito e luvas douradas.
-10|Fotóforos e guelras.
+10|Lote 2, no lugar de Abyssal: musculatura vermelha, armadura roxa de espinhos, asas em garra com dois ossos por lado e gola com CK. Paira e fecha as garras no golpe.
 11|Skin nova no lugar de Kraken: escafandro de latão com grade e visor verde, válvulas, mangueira e cinto de chumbo.
 12|Skin nova no lugar de Corsair: máscara branca de bico, chapéu de palha com pluma, casaco bordado e remo de madeira.
-13|Skin nova no lugar de Coral: armadura de concha em leque com madrepérola e pérola no peito, membros com articulação.
-14|Linhas de espuma e gotas correndo pela cabeça.
+13|Lote 2, no lugar de Pearl: véu em faixas dobradas, um único olho violeta, pingente CK e cauda de névoa em seis ossos. Esconde o olho no idle e flutua.
+14|Lote 2, no lugar de Tsunami: corpo de musgo em mechas, cipós laranja em volta do tronco e dos membros, ombros de folhas. Passada de brejo.
 15|Máscara e forro do elmo refeitos e ligados à cabeça; mãos reesculpidas.
 16|Laço de cordão e rebites atrás do elmo.
 17|Troca do Imperial Dragon. Cabeça de dinossauro com olhar e mandíbula legíveis, mãos em proporção, faixa com CK e cauda em corrente própria.
@@ -22,22 +22,22 @@
 20|Skin nova no lugar de Eclipse: capuz com chifres e lua crescente, lenços roxos soltos e saia longa. Corrida do Eclipse mantida.
 21|Skin nova no lugar de Solaris: redoma com visor, três órbitas inclinadas com planetas e mecanismo de sol no peito.
 22|Costuras, mangueiras e emblema da missão.
-23|Cabeça e órbitas refeitas como uma peça só; rosto legível no núcleo; mãos reesculpidas.
-24|Mesma personagem, refeita com acabamento novo: elmo com estrela, painéis, ombreiras e cauda de luz. Mão e estrela afastadas do tronco na freada.
-25|Rachaduras de lava e musgo entre as pedras.
-26|Emendas douradas e pintura floral na porcelana.
+23|Lote 2, no lugar de Singularity: detalhes da arte aprovada, mãos em líquido vivo e levitação elegante. Colapso cósmico próprio, diferente de Plan Y e Space Entity.
+24|Lote 2, no lugar de Comet: armadura pesada com a forma de fogo guardada na gola, que sai, age e volta sem troca de modelo. Marcha mecânica.
+25|Lote 2, no lugar de Basalt: rocha laranja em placas com fendas suaves, testa brava e punhos grandes. Soco e onda sísmica.
+26|Lote 2, no lugar de Cobalt: sentinela azul e magenta, rosto dourado e palmas âmbar que acendem. Pulso de palma e varredura.
 27|Skin nova no lugar de Clockwork: cavaleiro de latão com elmo de grade, engrenagem no peito, chave de corda nas costas e espada.
 28|Laço e cachos da peruca.
 29|Skin nova no lugar de Divinity: torre de xadrez de marfim com ameias, manto azul, flor de lis e cetro.
-30|Skin nova no lugar de Poppy: bule de porcelana com cartola, monóculo, bigode, colete e xícara com vapor.
+30|Lote 2, no lugar de Teatime: torre verde em volta da cabeça careca, reator no peito, braçadeiras e mãos roxas. Feixe do peito e braços cruzados.
 31|Skin nova no lugar de Carnivora: capacete de vidro com musgo, samambaia e cogumelo, avental de couro e lupa.
 32|Skin nova no lugar de Mycelium: parca azul com pelo, óculos de neve, cachecol, mochila e picareta.
-33|Orelha, cabelo e cordão com pingente.
+33|Lote 2, no lugar de Drought: máscara branca, tubos verdes, cinto com CK e veias acesas. Soco e sobrecarga tóxica.
 34|Correias, fivela e selo de risco biológico.
-35|Painel traseiro, botões e cabo.
+35|Lote 2, no lugar de Tuner: corpo preto com faixa verde, duas antenas de cabo e cauda com plugues, terminais de latão. Descarga pelos terminais.
 36|Skin nova no lugar de Disco: cabeça de disco com sulcos, rosto fixo na frente, fones e jaqueta vermelha.
 37|Crateras e estrelas gravadas. Nesta rodada: a lua cheia nasce atrás da cabeça e não tampa mais o rosto.
-38|Mechas da nuca, laço e orelhas.
+38|Lote 2, no lugar de Maestro: capacete em domo e placas rubi com abdome articulado. Carga de ombro e soco final.
 39|Skin nova no lugar de Squeezebox: elmo com penacho, saiote de couro, escudo que é gongo e baqueta de feltro.
 40|Cabelo de lã, coração e pontos de costura.
 41|Remendos e palha saindo das emendas.
@@ -99,3 +99,4 @@
 97|Skin nova: armadura laqueada com escamas de carpa, leque no elmo, máscara de raposa, katana e duas carpas de água.
 98|Skin nova: pelo em camadas, crista de cristais de gelo, olhos azuis e mãos pesadas.
 99|Skin nova: capuz claro com bordado, rosto em sombra, cachecol de seda comprido e duas lâminas.
+100|Lote 2, secreta nova: blindagem de oficina lilás e grafite, cabeça de televisor com rosto vivo na tela, motor âmbar no peito, tampas e rebites, mãos mecânicas e botas de esteira que giram na corrida.

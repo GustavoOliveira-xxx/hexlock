@@ -5,8 +5,8 @@ const { PI, sin, cos, min, max } = Math, V = (x, y, z) => new T.Vector3(x, y, z)
 const ESTILO = {
   sol: { cor: '#ffc247', lados: 32, fala: ['DING', 'DANG', 'DONG', 'DIIING'], quebra: 'WRONG NOTE' }, tela: { cor: '#c05cff', lados: 4, fala: ['BOOT 1', 'BOOT 2', 'BOOT 3', 'BOOT 4'], quebra: 'REBOOT' },
   rede: { cor: '#39c4ff', lados: 6, fala: ['LINKED', 'LINKED', 'LINKED', 'LINKED', 'LINKED'], quebra: '?' }, sinal: { cor: '#49e0a4', lados: 32, fala: ['IN SYNC', 'IN SYNC', 'IN SYNC'], quebra: '?' },
-  placa: { cor: '#ffd76a', lados: 32, fala: [], quebra: '?' }, feitos: { cor: '#49e0a4', lados: 32, fala: [], quebra: '' },
-}, PLACA = { SINISTRA: ['#2fa84a', '#ffffff', '\u2190'], DESTRA: ['#f6f4ee', '#26303a', '\u2192'], DRITTO: ['#e03b34', '#ffffff', '\u2191'] }, FEITO = { carro: 'CAR', susto: 'SCARE', cristal: 'CRYSTAL', disco: 'TURNTABLE' };
+  oficina: { cor: '#ffb81c', lados: 6, fala: [], quebra: '' }, placa: { cor: '#ffd76a', lados: 32, fala: [], quebra: '?' }, feitos: { cor: '#49e0a4', lados: 32, fala: [], quebra: '' },
+}, PLACA = { SINISTRA: ['#2fa84a', '#ffffff', '\u2190'], DESTRA: ['#f6f4ee', '#26303a', '\u2192'], DRITTO: ['#e03b34', '#ffffff', '\u2191'] }, FEITO = { carro: 'CAR', susto: 'SCARE', cristal: 'CRYSTAL', disco: 'TURNTABLE', trem: 'TRAIN', armario: 'LOCKER' };
 const luz = (cor, op = 1) => new T.MeshBasicMaterial({ color: cor, transparent: op < 1, opacity: op, depthWrite: op >= 1, toneMapped: false }), solido = cor => new T.MeshStandardMaterial({ color: cor, roughness: .55, metalness: .15 });
 function letreiro(t, [fundo, tinta, seta]) { const c = document.createElement('canvas'); c.width = 384; c.height = 128; const g = c.getContext('2d'); g.fillStyle = fundo; g.beginPath(); g.roundRect(4, 4, 376, 120, 26); g.fill(); g.lineWidth = 8; g.strokeStyle = tinta; g.stroke(); g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 56px system-ui,sans-serif'; g.fillText(`${seta} ${t}`, 192, 68, 340); const x = new T.CanvasTexture(c); x.colorSpace = T.SRGBColorSpace; x.anisotropy = 4; return new T.MeshBasicMaterial({ map: x, transparent: true, toneMapped: false }); }
 export class Missao {

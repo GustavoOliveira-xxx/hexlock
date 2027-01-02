@@ -31,13 +31,13 @@ const Q = `0 classe 1 AHEM
 5 palmas 1.1 SKID
 6 lata 1.2 BZZT
 7 muro 1.2 KRAKK
-8 lata .8 CLANG
+8 ar 1 KRRK
 9 mola 1.3 BOINK
-10 ar .8 BLUB
+10 ar 1.1 WHUMP
 11 muro .8 CLONK
 12 testa .9 SCUSI
-13 classe .9 CLINK
-14 ar 1.1 SPLOSH
+13 ar .7 OOPS
+14 muro 1.1 SQUISH
 15 palmas .8 HMM
 16 muro 1 CLANK
 17 muro 1.1 THUD
@@ -46,22 +46,22 @@ const Q = `0 classe 1 AHEM
 20 ar .9 HUSH
 21 lata .9 DING
 22 ar 1.1 THUNK
-23 ar .9 WARP
-24 mola 1.3 ZIP
-25 muro 1.4 THUD
-26 classe 1 PFFT
+23 classe .8 VOIP
+24 lata 1.3 BONG
+25 testa 1.3 KRAK
+26 lata 1 CLANG
 27 lata 1.3 CLANK
 28 classe 1 HMPH
 29 muro 1.1 THUNK
-30 pasta .8 CLINK
+30 lata 1.1 CLONK
 31 testa 1 BONK
 32 palmas 1.1 SKID
-33 testa 1 CREAK
+33 testa 1.2 THUD
 34 pasta 1.4 SPLAT
-35 palmas 1.2 SKRRT
+35 mola 1.2 BZZT
 36 roda 1.2 SCRATCH
 37 ar .9 SHH
-38 testa 1 AGAIN
+38 muro 1.4 THOOM
 39 muro 1.3 BWOING
 40 pasta 1 FLOP
 41 roda .8 RUSTLE
@@ -129,6 +129,7 @@ Object.assign(BATIDAS, {
   90: lerAto('.95 !OOF |0 C.1|.08! B0,0,.12 q.88 C.2 L.5,1.44,.62,-1.2 R-.5,1.44,.62,-1.2 N0,0,.02,-.2 c.2,.2 *k:f:.6 *j:f:7:no *q:.04|.3 B0,0,-.1,-.2 L1.0,1.5,-.1,-.3,.9 R-1.0,1.5,-.1,-.3,-.9 l0,0,.3,-.2 N0,0,.04,.2|.55 B0,0,-.02,.04 L.76,1.24,.4 R-.76,1.24,.4 N0,0,.02,-.1,.2,.1|.78 N0,0,.02,-.12,-.1'),
   91: lerAto('1 !TINK |0 C.06|.09! B0,.04,.1,.1 N0,.02,.05,.1,0,.0 R-.5,1.3,.6,-1 L.6,1.2,.5,-.8 q.95 *k:h:.6 *j:h:8:brilho *q:.03|.32 B0,.12,-.14,-.25 N0,.1,-.03,-.2,0,.5 R-.9,1.2,.1 L.9,1.2,.1|.62 B0,.06,-.06,.05 N0,.04,0,.05,0,-.3|.85 B0,.01,0 N0,.01,0,0,0,.05'),
   92: lerAto('1 !MAMMA |0|.08! B0,0,.12,.2 N0,0,.05,.2 q.9 L.9,1.5,.5 R-.6,1.3,.6,-1 *k:f:.5 *j:f:8:fitinha *q:.05|.24 B0,.03,-.16,-.34 N0,.02,-.02,-.2,0,.3 L.84,1.6,.2|.46 B0,0,-.04,.18,.0,.06 N0,0,.03,.14,0,-.3 L.8,1.24,.46|.68 B0,0,0,-.08 N0,0,0,-.04,.3,.1|.85 B0 R-.74,1.4,.3,-1.5 N0,0,0,0,-.2'),
+  100: lerAto('1 !KA-CLUNK |0 C.1|.08! B0,0,.12,.1 C.2 N0,0,.05,.12 q.94 L.8,1.35,.5,-1 R-.8,1.35,.5,-1 c0,0 *k:f:.7 *e:f:12 *j:f:4:gear *q:.06|.26 B0,0,-.14,-.1 C-.14 N0,.03,-.02,-.12 L1.0,1.1,.1 R-1.0,1.1,.1|.44! N0,0,0,.05,.22|.58! N0,0,0,.05,-.22|.74! N0,0,0,.02,0 C.02'),
   93: lerAto('.85 !TCH |0 C.08|.08! B0,0,.08,.05 C.16,.2 L.46,1.2,.72,1.4,-1,0 R-.7,1.3,.4,-.4 N0,0,.02,.1 q.96 *k:f:.6 *s:I:.5 *j:f:6:raio *q:.04|.28 B0,0,-.05,-.08 C-.1,.1 N0,.02,0,-.12,-.3 R-.84,.95,.2,1,0,-1.9|.56 N0,0,0,.06,.35 L.72,.96,.34,1.7,-.62,0|.72 N0,0,0,.08,.06'),
 });
-Object.assign(JEITO, { 86: 'ar', 87: 'lata', 88: 'muro', 89: 'lata', 90: 'palmas', 91: 'ar', 92: 'roda', 93: 'classe' });
+Object.assign(JEITO, { 86: 'ar', 87: 'lata', 88: 'muro', 89: 'lata', 90: 'palmas', 91: 'ar', 92: 'roda', 93: 'classe', 100: 'lata' });

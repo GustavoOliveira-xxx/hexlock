@@ -1,0 +1,237 @@
+{
+ "testes": [
+  [
+   "Integridade dos modelos (`check`)",
+   "101 de 101"
+  ],
+  [
+   "Autoria de pose e movimento (`clipcheck`)",
+   "808 partituras, nenhuma repetida"
+  ],
+  [
+   "Mãos, punhos, cotovelos e itens (`audita`), 101 skins",
+   "nenhuma das 13 em lista de alerta"
+  ],
+  [
+   "Golpes com inimigos variados (`finais`)",
+   "101 sem falha"
+  ],
+  [
+   "Final Cut do começo ao fim (`cenas`)",
+   "101 sem problema"
+  ],
+  [
+   "Mesmo tabuleiro final com qualquer skin (`elenco`)",
+   "101 de 101 iguais"
+  ],
+  [
+   "Fases jogadas na página (`joga`)",
+   "67 sem falha, mais derrotas e desfazer"
+  ],
+  [
+   "Troca de skins em duas voltas (`trocas`)",
+   "memória estável, nenhum 404"
+  ],
+  [
+   "Fichas em celular e tela grande (`fichas`)",
+   "sem problema"
+  ],
+  [
+   "Registro, 13 enigmas, JJ, Baron e migração (`secretas`)",
+   "sem falhas"
+  ],
+  [
+   "Economia, MorphPop esgotada sem repetição (`progresso`)",
+   "22 sem falhas"
+  ],
+  [
+   "Saves do código antigo no novo (`saves`), duas versões",
+   "76 sem falhas"
+  ],
+  [
+   "Caminhos na tela (`fluxo` a até e)",
+   "sem falhas"
+  ],
+  [
+   "Caminhos das secretas (`fluxosec` a até h)",
+   "sem falhas; h joga a missão da JJ inteira"
+  ]
+ ],
+ "medidas": [
+  [
+   "Site inteiro, MB",
+   "94,0",
+   "93,7"
+  ],
+  [
+   "Arquivos no site",
+   "499",
+   "490"
+  ],
+  [
+   "Arquivo offline, MB",
+   "102,0",
+   "101,8"
+  ],
+  [
+   "Pedidos até jogar a primeira fase",
+   "62",
+   "62"
+  ],
+  [
+   "Primeira fase pronta, s (mediana de 5, três medidas)",
+   "6,7 a 6,9",
+   "6,8 a 7,0"
+  ],
+  [
+   "Memória JS depois de abrir a fase, MB",
+   "30 a 40",
+   "32"
+  ]
+ ],
+ "skins": [
+  [
+   8,
+   "104222",
+   "103568",
+   "23",
+   "23",
+   "0.29",
+   "0.24",
+   "223",
+   "178"
+  ],
+  [
+   10,
+   "104656",
+   "105250",
+   "24",
+   "23",
+   "0.27",
+   "0.23",
+   "206",
+   "191"
+  ],
+  [
+   13,
+   "103574",
+   "104209",
+   "23",
+   "24",
+   "0.22",
+   "0.22",
+   "227",
+   "180"
+  ],
+  [
+   14,
+   "104306",
+   "104728",
+   "23",
+   "23",
+   "0.21",
+   "0.22",
+   "209",
+   "185"
+  ],
+  [
+   23,
+   "104671",
+   "104212",
+   "23",
+   "24",
+   "0.23",
+   "0.18",
+   "172",
+   "200"
+  ],
+  [
+   24,
+   "104153",
+   "103614",
+   "23",
+   "24",
+   "0.28",
+   "0.18",
+   "187",
+   "179"
+  ],
+  [
+   25,
+   "98675",
+   "103762",
+   "20",
+   "23",
+   "0.24",
+   "0.16",
+   "328",
+   "183"
+  ],
+  [
+   26,
+   "104599",
+   "103620",
+   "22",
+   "23",
+   "0.21",
+   "0.26",
+   "172",
+   "173"
+  ],
+  [
+   30,
+   "104086",
+   "103602",
+   "24",
+   "23",
+   "0.21",
+   "0.28",
+   "192",
+   "176"
+  ],
+  [
+   33,
+   "103546",
+   "104623",
+   "20",
+   "24",
+   "0.21",
+   "0.16",
+   "202",
+   "186"
+  ],
+  [
+   35,
+   "103548",
+   "103848",
+   "22",
+   "23",
+   "0.2",
+   "0.23",
+   "171",
+   "174"
+  ],
+  [
+   38,
+   "103956",
+   "103571",
+   "22",
+   "23",
+   "0.21",
+   "0.15",
+   "192",
+   "179"
+  ],
+  [
+   100,
+   "nova",
+   "104806",
+   "nova",
+   "23",
+   "nova",
+   "0.17",
+   "nova",
+   "177"
+  ]
+ ]
+}

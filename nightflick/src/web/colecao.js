@@ -20,10 +20,10 @@ export const CAMPANHA = [
   [7, 12, 79, 'Corpo inteiro de vidro colorido, o oposto do espelho.'],
   [8, 6, 27, 'Cavaleiro de bronze movido a corda, guarda do relógio da torre.'],
   [8, 12, 62, 'A estátua que vigiava a torre acorda com asas de pedra.'],
-  [9, 6, 38, 'Rege a orquestra da ópera.'],
+  [9, 6, 38, 'O último portão da ópera só abre para quem entra de ombro.'],
   [9, 12, 56, 'A ópera em pessoa: cortina, máscara e palco no corpo.'],
   [10, 6, 20, 'A sombra elegante que é dona do último mundo.'],
-  [10, 12, 23, 'O que sobra quando a Vesper apaga a última luz. A maior mudança de presença do elenco, e ainda há 80 fases para usar.'],
+  [10, 12, 23, 'O plano final, guardado para o último portão da campanha. Levita, dobra o espaço e ainda há 80 fases para usar.'],
 ];
 const dois = n => String(n).padStart(2, '0');
 export const idFase = (mundo, fase, virada) => (virada ? 'T' : '') + mundo + '-' + dois(fase);
@@ -33,6 +33,8 @@ const daCampanha = new Map(CAMPANHA.map(([m, f, s, t]) => [s, { origem: 'CAMPAIG
 export const REGULARES = [[0, 85], [94, 99]].flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i));
 export const CATALOGO = REGULARES.map(id => id === PADRAO ? { id, origem: 'DEFAULT' } : { id, ...(daCampanha.get(id) || { origem: 'GACHA' }) });
 const porId = new Map(CATALOGO.map(c => [c.id, c]));
+// folhas de retratos e tokens: dez por linha, na posição do ID. Com a JJ no 100 são onze linhas (o CSS usa o mesmo 1100%)
+export const LINHAS = 11;
 // busca por ID: devolve undefined para secreta ou ID desconhecido
 export const skinRegular = id => porId.get(id);
 export const TOTAL = CATALOGO.length;

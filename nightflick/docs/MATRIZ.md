@@ -1,6 +1,6 @@
-# Matriz das 100 skins
+# Matriz das 101 skins
 
-Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 8 secretas (IDs 86, 87, 88, 89, 90, 91, 92, 93). Animações na ordem: lobby idle, entrada, poder, travessura, vitória, freada, finalização. A Sentinela CK tem os dez clipes do contrato dela, em `SENTINELA.md`. Cada skin tem a própria partitura nos sete estados, na corrida e no impacto: `idle-NN`, `enter-NN` e assim por diante pertencem só à skin NN; a finalização de cada skin, com adereços e inimigo, está em `src/web/finais-*.js`. Todas têm encaixes `handL`, `handR` e `power`; `item` existe quando há objeto na mão.
+Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 9 secretas (IDs 86, 87, 88, 89, 90, 91, 92, 100, 93). Animações na ordem: lobby idle, entrada, poder, travessura, vitória, freada, finalização. A Sentinela CK tem os dez clipes do contrato dela, em `SENTINELA.md`. Cada skin tem a própria partitura nos sete estados, na corrida e no impacto: `idle-NN`, `enter-NN` e assim por diante pertencem só à skin NN; a finalização de cada skin, com adereços e inimigo, está em `src/web/finais-*.js`. Todas têm encaixes `handL`, `handR` e `power`; `item` existe quando há objeto na mão.
 
 | ID | Skin | Coleção | Poder | Item (mão) | Triângulos | Ossos | KB | Movimentos |
 |---|---|---|---|---|---|---|---|---|
@@ -12,13 +12,13 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 5 | Asfalto | Circuit | Burning Tire | Chave de pista (esquerda) | 77232 | 38 | 767 | lobby-05, enter-05, poder-05, prank-05, win-05, brake-05, voa |
 | 6 | Overclock | Circuit | Ion Cannon | mãos livres | 48746 | 35 | 585 | lobby-06, enter-06, poder-06, prank-06, win-06, brake-06, voa |
 | 7 | Block Man Hard | Circuit | Rubble Drop | mãos livres | 28153 | 23 | 682 | lobby-07, enter-07, poder-07, prank-07, win-07, brake-07, esmaga |
-| 8 | Faraó Digital | Circuit | Neon Eye | Cajado do Nilo (esquerda) | 93530 | 43 | 978 | lobby-08, enter-08, poder-08, prank-08, win-08, brake-08, congela |
+| 8 | Dark Bug | Circuit | Shell Shock | mãos livres | 53019 | 35 | 601 | lobby-08, enter-08, poder-08, prank-08, win-08, brake-08, some |
 | 9 | Gumball | Circuit | Sugar Rush | mãos livres | 73406 | 33 | 726 | lobby-09, enter-09, poder-09, prank-09, win-09, brake-09, voa |
-| 10 | Abissal | Deep Sea | Zero Pressure | mãos livres | 76337 | 59 | 1200 | lobby-10, enter-10, poder-10, prank-10, win-10, brake-10, some |
+| 10 | Fears Dream | Deep Sea | Night Terror | mãos livres | 74608 | 53 | 960 | lobby-10, enter-10, poder-10, prank-10, win-10, brake-10, some |
 | 11 | Abyss Diver | Deep Sea | Crush Depth | mãos livres | 79510 | 35 | 749 | lobby-11, enter-11, poder-11, prank-11, win-11, brake-11, engole |
 | 12 | Gondolier | Deep Sea | High Tide | Long Oar (esquerda) | 84104 | 51 | 938 | lobby-12, enter-12, poder-12, prank-12, win-12, brake-12, voa |
-| 13 | Pearl | Deep Sea | Full Luster | mãos livres | 85765 | 53 | 1031 | lobby-13, enter-13, poder-13, prank-13, win-13, brake-13, congela |
-| 14 | Tsunami | Deep Sea | Giant Wave | mãos livres | 70461 | 35 | 810 | lobby-14, enter-14, poder-14, prank-14, win-14, brake-14, voa |
+| 13 | Shy Ghost | Deep Sea | Peekaboo | mãos livres | 35570 | 41 | 666 | lobby-13, enter-13, poder-13, prank-13, win-13, brake-13, some |
+| 14 | Lake Wizard | Deep Sea | Deep Bloom | mãos livres | 68472 | 41 | 765 | lobby-14, enter-14, poder-14, prank-14, win-14, brake-14, engole |
 | 15 | Ronin | Blades | Steel Moon | Katana lunar (esquerda) | 107794 | 39 | 993 | lobby-15, enter-15, poder-15, prank-15, win-15, brake-15, corta |
 | 16 | Xogum | Blades | Split Sun | Naginata (esquerda) | 89428 | 43 | 918 | lobby-16, enter-16, poder-16, prank-16, win-16, brake-16, esmaga |
 | 17 | Bigdino | Blades | Big Footprint | mãos livres | 79154 | 42 | 861 | lobby-17, enter-17, poder-17, prank-17, win-17, brake-17, esmaga |
@@ -27,22 +27,22 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 20 | Vesper | Cosmos | Totality | mãos livres | 61048 | 51 | 840 | lobby-20, enter-20, poder-20, prank-20, win-20, brake-20, some |
 | 21 | Orrery | Cosmos | Grand Alignment | mãos livres | 62558 | 46 | 734 | lobby-21, enter-21, poder-21, prank-21, win-21, brake-21, some |
 | 22 | Astronauta | Cosmos | Low Orbit | Antena orbital (esquerda) | 75243 | 39 | 790 | lobby-22, enter-22, poder-22, prank-22, win-22, brake-22, voa |
-| 23 | Singularidade | Cosmos | Space Fold | mãos livres | 52052 | 75 | 1147 | lobby-23, enter-23, poder-23, prank-23, win-23, brake-23, some |
-| 24 | Cometa | Cosmos | Light Shower | Estrela cadente (esquerda) | 70129 | 80 | 1226 | lobby-24, enter-24, poder-24, prank-24, win-24, brake-24, voa |
-| 25 | Basalto | Relics | Fault Line | Machado de basalto (esquerda) | 19129 | 39 | 620 | lobby-25, enter-25, poder-25, prank-25, win-25, brake-25, esmaga |
-| 26 | Cobalto | Relics | Fine China | Porcelana azul (esquerda) | 76784 | 41 | 788 | lobby-26, enter-26, poder-26, prank-26, win-26, brake-26, esmaga |
+| 23 | Master Plan Z | Cosmos | Collapse | mãos livres | 105314 | 42 | 1000 | lobby-23, enter-23, poder-23, prank-23, win-23, brake-23, some |
+| 24 | Energy Keeper | Cosmos | Open Vent | mãos livres | 94424 | 41 | 875 | lobby-24, enter-24, poder-24, prank-24, win-24, brake-24, esmaga |
+| 25 | Rock Bro | Relics | Rockslide | mãos livres | 77008 | 34 | 747 | lobby-25, enter-25, poder-25, prank-25, win-25, brake-25, esmaga |
+| 26 | Droid Watcher | Relics | Full Scan | mãos livres | 61765 | 40 | 713 | lobby-26, enter-26, poder-26, prank-26, win-26, brake-26, some |
 | 27 | Brass Knight | Relics | Full Wind | Broadsword (esquerda) | 70064 | 38 | 710 | lobby-27, enter-27, poder-27, prank-27, win-27, brake-27, esmaga |
 | 28 | Monarca | Relics | Royal Decree | Cetro real (esquerda) | 87516 | 45 | 912 | lobby-28, enter-28, poder-28, prank-28, win-28, brake-28, esmaga |
 | 29 | Rook | Relics | Castling | Tower Scepter (esquerda) | 65811 | 40 | 723 | lobby-29, enter-29, poder-29, prank-29, win-29, brake-29, esmaga |
-| 30 | Teatime | Greenhouse | Boiling Point | Good China (esquerda) | 66686 | 43 | 777 | lobby-30, enter-30, poder-30, prank-30, win-30, brake-30, engole |
+| 30 | Genius in a Robot | Greenhouse | Superior Beam | mãos livres | 87874 | 41 | 879 | lobby-30, enter-30, poder-30, prank-30, win-30, brake-30, some |
 | 31 | Terrarium | Greenhouse | Overgrowth | Magnifying Glass (esquerda) | 79624 | 48 | 905 | lobby-31, enter-31, poder-31, prank-31, win-31, brake-31, laco |
 | 32 | Glacier | Greenhouse | Cold Front | Ice Pick (esquerda) | 78992 | 38 | 800 | lobby-32, enter-32, poder-32, prank-32, win-32, brake-32, congela |
-| 33 | Estiagem | Greenhouse | High Sun | Mandacaru (esquerda) | 81412 | 41 | 839 | lobby-33, enter-33, poder-33, prank-33, win-33, brake-33, queima |
+| 33 | Toxic Beast | Greenhouse | Overpressure | mãos livres | 66623 | 34 | 678 | lobby-33, enter-33, poder-33, prank-33, win-33, brake-33, esmaga |
 | 34 | Toxic | Greenhouse | Chemical Leak | Reator químico (esquerda) | 72476 | 38 | 726 | lobby-34, enter-34, poder-34, prank-34, win-34, brake-34, engole |
-| 35 | Sintonia | Frequency | Max Bass | Diapasão (esquerda) | 60638 | 41 | 662 | lobby-35, enter-35, poder-35, prank-35, win-35, brake-35, voa |
+| 35 | Shock Impact | Frequency | Live Wire | mãos livres | 40875 | 49 | 810 | lobby-35, enter-35, poder-35, prank-35, win-35, brake-35, some |
 | 36 | Vinyl | Frequency | Side A | mãos livres | 84881 | 42 | 854 | lobby-36, enter-36, poder-36, prank-36, win-36, brake-36, voa |
 | 37 | Lua nova | Frequency | Moon Sound | mãos livres | 41315 | 40 | 688 | lobby-37, enter-37, poder-37, prank-37, win-37, brake-37, some |
-| 38 | Maestro | Frequency | Final Chord | Batuta (esquerda) | 67985 | 47 | 822 | lobby-38, enter-38, poder-38, prank-38, win-38, brake-38, voa |
+| 38 | Ruby Gladiator | Frequency | Unstoppable | mãos livres | 74316 | 34 | 722 | lobby-38, enter-38, poder-38, prank-38, win-38, brake-38, esmaga |
 | 39 | Gong Knight | Frequency | Shockwave | Mallet (esquerda) | 79689 | 45 | 903 | lobby-39, enter-39, poder-39, prank-39, win-39, brake-39, esmaga |
 | 40 | Ponto X | Patchwork | Last Stitch | Agulha e linha (esquerda) | 77801 | 39 | 818 | lobby-40, enter-40, poder-40, prank-40, win-40, brake-40, laco |
 | 41 | Colheita | Patchwork | Will-o'-Wisp | Foice de trigo (esquerda) | 71392 | 39 | 733 | lobby-41, enter-41, poder-41, prank-41, win-41, brake-41, corta |
@@ -104,3 +104,4 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 97 | Koi Samurai | Blades | Upstream | River Katana (esquerda) | 119211 | 59 | 1234 | lobby-97, enter-97, poder-97, prank-97, win-97, brake-97, corta |
 | 98 | Frostbite | Elements | Whiteout | mãos livres | 82239 | 35 | 1035 | lobby-98, enter-98, poder-98, prank-98, win-98, brake-98, congela |
 | 99 | Silk Shadow | Blades | Hundred Cuts | Twin Blades (esquerda) | 78703 | 54 | 1025 | lobby-99, enter-99, poder-99, prank-99, win-99, brake-99, corta |
+| 100 | JJ | CK Secret Skins | Scrap Service | mãos livres | 76431 | 63 | 901 | lobby-100, enter-100, poder-100, prank-100, win-100, brake-100, esmaga |

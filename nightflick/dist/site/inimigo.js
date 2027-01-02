@@ -16,7 +16,7 @@ const PECAS = {
 };
 export class Inimigo {
   constructor(s, esc = .62, nome) {
-    this.s = s; this.nome = nome || s.info.nome || 'sombra'; this.a = new Actor(s); this.a.info.tempo = 1; this.g = new T.Group(); this.in = new T.Group(); this.in.add(s.scene); this.g.add(this.in); this.esc = esc; this.g.scale.setScalar(esc); this.corpo = new Corpo(s); this.repouso = {}; for (const n in s.bones) this.repouso[n] = s.bones[n].position.clone(); this.m = { dt: 0 }; this.vida = 0; this.voltar();
+    this.s = s; this.nome = nome || s.info.nome || 'sombra'; if (s.info.id >= 100 && s.info.id < 200) s.info = { ...s.info, id: s.info.id + 100 }; /* partituras dos inimigos: 200 em diante */ this.a = new Actor(s); this.a.info.tempo = 1; this.g = new T.Group(); this.in = new T.Group(); this.in.add(s.scene); this.g.add(this.in); this.esc = esc; this.g.scale.setScalar(esc); this.corpo = new Corpo(s); this.repouso = {}; for (const n in s.bones) this.repouso[n] = s.bones[n].position.clone(); this.m = { dt: 0 }; this.vida = 0; this.voltar();
   }
   voltar() { this.fim?.largar(); this.fim = null; this.fora = false; this.g.visible = true; this.in.matrixAutoUpdate = true; this.in.position.set(0, 0, 0); this.in.rotation.set(0, 0, 0); this.in.scale.set(1, 1, 1); this.corpo.limpar(); this.susto = 0; this.m = { dt: 0, cheio: this.m.cheio && this.nome === 'baiacu' }; this.vida = 0; this.s.scene.scale.setScalar(1); if (this.s.bones.casca) { this.s.bones.casca.position.copy(this.repouso.casca); } this.a.time = 0; this.a.play('idle', true); }
   atuar(estado, loop) { this.a.play(estado, loop); this.susto = estado === 'brake' ? 1 : 0; }

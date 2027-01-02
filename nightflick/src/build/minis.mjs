@@ -5,8 +5,8 @@ import fs from 'fs';const [m,...a]=process.argv.slice(2);
 if(m==='junta'){const {execFileSync}=await import('child_process');execFileSync('python3',['-c',`
 import sys,os
 from PIL import Image
-d,o,w,h=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);a=Image.new('RGBA',(w*10,h*10))
-for i in range(100):
+d,o,w,h=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);a=Image.new('RGBA',(w*10,h*11))
+for i in range(101):
     f=f'{d}/{i:02d}.png'
     if os.path.exists(f):a.paste(Image.open(f).convert('RGBA').resize((w,h),Image.LANCZOS),(i%10*w,i//10*h))
 a.save(o,quality=84,method=6);print(o,os.path.getsize(o)//1024,'KB')`,...a],{stdio:'inherit'});process.exit(0)}

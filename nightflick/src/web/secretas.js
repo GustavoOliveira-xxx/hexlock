@@ -2,7 +2,7 @@
 // Fora do sorteio da MorphPop, fora da conta da coleção regular, sem moeda, sem prazo e sem vantagem de jogo.
 // Para somar um mascote aprovado: uma entrada nova em SECRETAS, com ID estável, skin com número que nenhuma regular use e enigma provado por src/build/secretas.mjs.
 // pista.depoisDe = fase que acende a pista; pista.secretas = quantas outras secretas acendem a pista
-// missao.pedidos: energia (células nas fases) | golpes (derrotas contadas uma vez por fase vencida) | enigmas | campanha | moedas | secretas. A skin sai sozinha quando todos fecham, em qualquer ordem
+// missao.pedidos: energia (células nas fases) | meios (mecanismos diferentes que já derrubaram alguém) | tipos (tipos de vilão já vencidos) | golpes (derrotas contadas uma vez por fase vencida) | enigmas | campanha | moedas | secretas. A skin sai sozinha quando todos fecham, em qualquer ordem
 /** SecretSkinDefinition: id, skin, mascote, origem, estado (playable | in_development | planned), nome, busca, pista, enigma, missao, premio, vantagem, ficha */
 const S = (n, skin, nome, o) => ({ id: `ck-secret-${n}-001`, skin, mascote: `ck-mascot-${n}`, origem: 'SECRET_CK', estado: 'playable', nome, busca: o.busca || '', pista: { id: `ck-clue-${n}-001`, permanente: true, ...o.pista }, enigma: { id: `ck-enigma-${n}-001`, modo: 'SECRET_PUZZLE', moedas: 0, fases: [o.fase], ...o.enigma, fase: o.enigma.fases?.[0] ?? o.fase }, missao: { nome: o.missao, pedidos: [...(o.pedidos || []), { t: 'enigmas' }] }, premio: { tipo: 'SKIN', skin, unico: true, equipaNaHora: true }, vantagem: false, ficha: o.ficha });
 export const SECRETAS = [
@@ -34,10 +34,14 @@ export const SECRETAS = [
     pista: { depoisDe: '2-04', mundo: 2, onde: 'World 2 on the level map. Platform nine smells of basil.' },
     enigma: { nome: 'La Via Segreta', regra: 'Three pins, three exits. Each pin tells you something about the way. Then pick one sign and mean it.', verso: ['Non a destra. Non sempre dritto.', 'Nem à direita, nem em frente. A casa fica onde a placa diz SINISTRA.'] },
     ficha: { titulo: 'Recalculating, With Feeling', bio: 'A delivery robot who took one wrong turn in a small town and came back with a moustache, an accent and opinions about dough. Has never once been lost, only early.', ama: 'The long way round', odeia: 'Pineapple detours', item: 'Pin of the Day', poder: 'Tricolore' } }),
+  S('jj', 100, 'JJ', { missao: 'Practice Makes Master', fase: 12, busca: 'mestre da pratica practice master robot robo workshop oficina tracks esteira industrial screen tela forklift',
+    pista: { depoisDe: '4-10', mundo: 4, onde: 'World 4 on the level map. Behind the rides there is a workshop, and its conveyor is still running.' }, pedidos: [{ t: 'meios', n: 5 }, { t: 'tipos', n: 3 }],
+    enigma: { nome: 'The Right Tool', regra: 'Four villains, four machines: train, locker, bumper car and crystal. Each machine takes one, so keep your hands off the rest.', verso: ['The belt takes whoever is standing on it every third move.', 'The locker only falls for someone with a running start, and the car goes where you go.'] },
+    ficha: { titulo: 'Nine Thousand Hours and One Spare Bolt', bio: 'Built to hold the door of a repair shop, stayed to learn the trade. He has done every job in the building at least five times and keeps score on his own screen. His smile is a setting. He found it himself.', ama: 'The second try', odeia: 'Instructions with a page missing', item: 'Workshop Tracks', poder: 'Scrap Service' } }),
   S('baron', 93, 'Baron CK', { missao: 'Ascension of the CK', busca: 'barao conscious knowledge baron sabre saber crown final',
-    pista: { secretas: 7, mundo: 10, onde: 'The last world on the level map. He kept a light on for you, too.' },
-    enigma: { nome: 'The Five Boards', fases: [7, 8, 9, 10, 11], regra: 'Five boards, one for every door he closed. Play them in any order.', verso: ['Everything the seven taught you is in here.', 'Seals in order, signals in sync, signs you can trust once.'] }, pedidos: [{ t: 'secretas', n: 7 }, { t: 'campanha' }, { t: 'moedas' }, { t: 'energia', n: 8 }],
-    ficha: { titulo: 'The Light Was Always Waiting for Him', bio: 'Seven found the door. He built it. He does not raise his voice, his sabre or his eyebrows more than once, and the sun has learned to stand behind him.', ama: 'A finished thing', odeia: 'Almost', item: 'Golden Sabre', poder: 'Long Live the Light' } }),
+    pista: { secretas: 8, mundo: 10, onde: 'The last world on the level map. He kept a light on for you, too.' },
+    enigma: { nome: 'The Five Boards', fases: [7, 8, 9, 10, 11], regra: 'Five boards, one for every door he closed. Play them in any order.', verso: ['Everything the eight taught you is in here.', 'Seals in order, signals in sync, signs you can trust once.'] }, pedidos: [{ t: 'secretas', n: 8 }, { t: 'campanha' }, { t: 'moedas' }, { t: 'energia', n: 8 }],
+    ficha: { titulo: 'The Light Was Always Waiting for Him', bio: 'Eight found the door. He built it. He does not raise his voice, his sabre or his eyebrows more than once, and the sun has learned to stand behind him.', ama: 'A finished thing', odeia: 'Almost', item: 'Golden Sabre', poder: 'Long Live the Light' } }),
 ];
 export const PRIMEIRA_SECRETA = 86, COLECAO_SECRETA = 'CK Secret Skins';
 export const secretaDe = i => SECRETAS.find(s => s.skin === i), secretaId = id => SECRETAS.find(s => s.id === id), jogaveis = SECRETAS.filter(s => s.estado === 'playable');
@@ -60,5 +64,8 @@ export const ENIGMAS = [
   E('10', 7, 'baron', 'The Last Timetable', 'Board three of five', 'sinal', { "mi":{"casas":[2,4,26],"para":1,"ritmo":3,"saida":15},"v":[["sombra",0],["sombra",5],["sombra",28]],"mapa":[".3....","..#...",".3..##","TTTTTT","...#..","##@..#"], min: 17 }),
   E('11', 8, 'baron', 'The Watched Garden', 'Board four of five', 'placa', { "mi":{"casas":[6,20,22,4],"saida":14,"falsas":[18],"diz":["EYES OPEN","NOT DESTRA","ALMOST","SINISTRA!"],"placas":["SINISTRA","DESTRA"]},"v":[["sombra",28],["vigia",33,3],["vigia",15,3]],"mapa":["...c.#",".#..R.","#.....",".....#","N@...c","#.#..."], min: 17 }),
   E('12', 9, 'baron', 'The Golden Line', 'Board five of five', 'rede', { "roda":[31,10],"mi":{"casas":[1,11,26,33,8],"ordem":1,"saida":34},"v":[["sombra",35],["casca",29],["sombra",17],["sombra",15]],"mapa":["...#.#","#.....","###.#.","TTTTTT",".@.R..","......"], min: 19 }),
+  E('13', 3, 'jj', 'The Right Tool', 'One villain for each machine', 'oficina', { "mi":{"feitos":["trem","armario","carro","cristal"]},"v":[["sombra",21],["casca",2],["cuco",6,3],["casca",4]],"mapa":[".T.A.u",".T....","@T.#..","RTA.R.","#T....",".T#..."], min: 11 }),
 ];
+// Mestre da Prática: fases em que nenhuma vitória existe sem aquele mecanismo, provado por busca completa em src/build/secretas.mjs. Quem já venceu uma delas já praticou, e o save antigo entra com isso contado
+export const PRATICA_CERTA = { '1-04': 'cristal', '1-07': 'cristal', '2-10': 'trem', '3-08': 'planta', '3-12': 'cristal' };
 export const BASE_ENIGMA = 1000;

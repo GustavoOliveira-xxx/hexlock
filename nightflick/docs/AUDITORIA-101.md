@@ -1,4 +1,4 @@
-# Auditoria das 100 skins
+# Auditoria das 101 skins
 
 Gerada por `node src/build/auditoria.mjs` a partir das medições. IDs 0 a 99, sem repetição de ID nem de endereço.
 
@@ -20,13 +20,13 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 5 | Asphalt | Circuit | 449 / 175 KB | sim | 0 | 0 | 0 | 89° | Sem observação. |
 | 6 | Overclock | Circuit | 289 / 172 KB | sim | 0 | 0 | 0.06 | 85° | Sem observação. |
 | 7 | Block Man Hard | Circuit | 426 / 430 KB | sim | 0 | 0 | 0 | 77° | Sem observação. |
-| 8 | Cyber Pharaoh | Circuit | 587 / 224 KB | sim | 0 | 0 | 0.001 | 85° | Sem observação. |
+| 8 | Dark Bug | Circuit | 327 / 178 KB | sim | 0 | 0 | 0 | 114° | Sem observação. |
 | 9 | Gumball | Circuit | 432 / 179 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
-| 10 | Abyssal | Deep Sea | 465 / 206 KB | sim | 0 | 0 | 0 | 82° | Na entrada, encolhida, os braços cruzam a cabeça por um instante. |
+| 10 | Fears Dream | Deep Sea | 464 / 191 KB | sim | 0 | 0 | 0 | 83° | Na entrada, encolhida, os braços cruzam a cabeça por um instante. |
 | 11 | Abyss Diver | Deep Sea | 467 / 181 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
 | 12 | Gondolier | Deep Sea | 533 / 213 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
-| 13 | Pearl | Deep Sea | 564 / 228 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
-| 14 | Tsunami | Deep Sea | 448 / 210 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
+| 13 | Shy Ghost | Deep Sea | 231 / 181 KB | sim | 0 | 0 | 0 | 75° | Sem observação. |
+| 14 | Lake Wizard | Deep Sea | 426 / 186 KB | sim | 0 | -0.023 | 0 | 90° | Sem observação. |
 | 15 | Ronin | Blades | 662 / 215 KB | sim | 0 | 0 | 0 | 170° | Sem observação. |
 | 16 | Shogun | Blades | 568 / 220 KB | sim | 0 | 0 | 0.018 | 87° | Sem observação. |
 | 17 | Bigdino | Blades | 478 / 184 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
@@ -35,22 +35,22 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 20 | Vesper | Cosmos | 386 / 202 KB | sim | 0 | -0.001 | 0 | 82° | Sem observação. |
 | 21 | Orrery | Cosmos | 378 / 181 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
 | 22 | Astronaut | Cosmos | 454 / 188 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
-| 23 | Singularity | Cosmos | 309 / 173 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
-| 24 | Comet | Cosmos | 419 / 188 KB | sim | 0 | -0.003 | 0.029 | 86° | Sem observação. |
-| 25 | Basalt | Relics | 310 / 329 KB | sim | 0 | 0 | 0.038 | 93° | Sem observação. |
-| 26 | Cobalt | Relics | 449 / 172 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
+| 23 | Master Plan Z | Cosmos | 608 / 200 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
+| 24 | Energy Keeper | Cosmos | 546 / 180 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
+| 25 | Rock Bro | Relics | 472 / 183 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
+| 26 | Droid Watcher | Relics | 366 / 173 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
 | 27 | Brass Knight | Relics | 416 / 177 KB | sim | 0 | 0 | 0 | 86° | Sem observação. |
 | 28 | Monarch | Relics | 535 / 201 KB | sim | 0 | 0 | 0 | 67° | Sem observação. |
 | 29 | Rook | Relics | 416 / 199 KB | sim | 0 | 0 | 0 | 83° | Sem observação. |
-| 30 | Teatime | Greenhouse | 413 / 192 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
+| 30 | Genius in a Robot | Greenhouse | 513 / 177 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
 | 31 | Terrarium | Greenhouse | 528 / 238 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
 | 32 | Glacier | Greenhouse | 465 / 183 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
-| 33 | Drought | Greenhouse | 499 / 203 KB | sim | 0 | 0 | 0 | 86° | Sem observação. |
+| 33 | Toxic Beast | Greenhouse | 411 / 186 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
 | 34 | Toxic | Greenhouse | 426 / 178 KB | sim | 0 | -0.04 | 0 | 107° | Sem observação. |
-| 35 | Tuner | Frequency | 349 / 171 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
+| 35 | Shock Impact | Frequency | 252 / 174 KB | sim | 0 | -0.001 | 0 | 85° | Sem observação. |
 | 36 | Vinyl | Frequency | 491 / 181 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
 | 37 | New Moon | Frequency | 274 / 194 KB | sim | 0 | 0 | 0 | 84° | Sem observação. |
-| 38 | Maestro | Frequency | 415 / 193 KB | sim | 0 | 0 | 0 | 82° | Sem observação. |
+| 38 | Ruby Gladiator | Frequency | 443 / 179 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
 | 39 | Gong Knight | Frequency | 489 / 190 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |
 | 40 | Cross-Stitch | Patchwork | 485 / 205 KB | sim | 0 | 0 | 0 | 92° | Sem observação. |
 | 41 | Harvest | Patchwork | 425 / 182 KB | sim | 0 | 0 | 0.043 | 83° | Sem observação. |
@@ -112,3 +112,4 @@ Além dos números, todas foram vistas em cinco vistas (`fichas/detalhes-*.jpg`)
 | 97 | Koi Samurai | Blades | 752 / 236 KB | sim | 0 | 0 | 0.003 | 88° | Sem observação. |
 | 98 | Frostbite | Elements | 718 / 462 KB | sim | 0 | -0.008 | 0 | 85° | Sem observação. |
 | 99 | Silk Shadow | Blades | 485 / 202 KB | sim | 0 | -0.04 | 0.003 | 83° | Sem observação. |
+| 100 | JJ | CK Secret Skins | 452 / 178 KB | sim | 0 | 0 | 0 | 85° | Sem observação. |

@@ -1,6 +1,6 @@
-# Secret CK: as oito skins secretas
+# Secret CK: as nove skins secretas
 
-Categoria permanente, separada das 92 regulares. Ao todo são 100 skins: as secretas ficam nos IDs 86 a 93 e as regulares em 0 a 85 e 94 a 99. Prancha: `fichas/secretas/colecao.jpg`, com a arte aprovada em cima e o modelo embaixo. Cada uma tem a sua, de frente, de lado, de costas e de rosto: `fichas/secretas/86.jpg` a `93.jpg`.
+Categoria permanente, separada das 92 regulares. Ao todo são 101 skins: as secretas ficam nos IDs 86 a 93 e 100 e as regulares em 0 a 85 e 94 a 99. A JJ (ID 100) entrou no lote 2, com detalhes em `TROCA-LOTE2.md`. Prancha: `fichas/secretas/colecao.jpg`, com a arte aprovada em cima e o modelo embaixo. Cada uma tem a sua, de frente, de lado, de costas e de rosto: `fichas/secretas/86.jpg` a `93.jpg`.
 
 ## Desbloqueio implementado
 
@@ -13,7 +13,8 @@ Categoria permanente, separada das 92 regulares. Ao todo são 100 skins: as secr
 | 90 | Senhor ConneCK | Knowledge Link | 4-04 | Três conexões, cada uma liga a próxima, e a saída | CK-05 Knowledge Link | 12 | 4-04 |
 | 91 | Kairo | Perfect Sync | 4-08 | Três sinais no mesmo turno do trem | CK-06 Perfect Sync | 12 | 4-08 |
 | 92 | italiCK | La Via Segreta | 2-04 | Três pistas de rota e a placa certa | CK-07 La Via Segreta | 9 | 2-04 |
-| 93 | Baron CK | Ascension of the CK | as outras sete | 200 fases, 200 moedas, 8 células, as 7 secretas e 5 tabuleiros lendários | CK-08 a CK-12 | 16, 16, 17, 17, 19 | fim de tudo |
+| 100 | JJ | Practice Makes Master | 4-10 | Cinco mecanismos diferentes usados para derrotar vilões e três tipos de vilão | CK-13 The Right Tool | 11 | 4-10 |
+| 93 | Baron CK | Ascension of the CK | as outras oito | 200 fases, 200 moedas, 8 células, as 8 secretas e 5 tabuleiros lendários | CK-08 a CK-12 | 16, 16, 17, 17, 19 | fim de tudo |
 
 "Sai em" é a primeira fase da campanha depois da qual a skin pode sair, medida jogando a campanha em ordem. O mínimo de jogadas é provado por busca. Não há limite de jogadas.
 
@@ -25,7 +26,7 @@ Categoria permanente, separada das 92 regulares. Ao todo são 100 skins: as secr
 - Sem compra, sorte, prazo ou repetição. Sem vantagem: é só aparência.
 - A skin sai sozinha quando o último pedido fecha, em qualquer ordem, com aviso e revelação. Entrega uma vez só. Repetir o enigma não dá nada de novo.
 - Cada vilão conta uma vez por fase vencida. Refazer a fase não soma.
-- Antes da pista, a coleção mostra silhueta e a busca não entrega o nome. Depois, a busca aceita nome, marca e apelido (DynamiCK, AutoniCK, CodeCK, ConneCK, SynCK, EnriCKo, WarloCK, Barão), sem diferença de acento ou maiúscula.
+- Antes da pista, a coleção mostra silhueta e a busca não entrega o nome. Depois, a busca aceita nome, marca e apelido (DynamiCK, AutoniCK, CodeCK, ConneCK, SynCK, EnriCKo, WarloCK, Barão, JJ), sem diferença de acento ou maiúscula.
 - A revelação do Baron é própria, pode ser pulada e revista na coleção, no botão Entrance.
 
 ## Decisões registradas
@@ -33,7 +34,8 @@ Categoria permanente, separada das 92 regulares. Ao todo são 100 skins: as secr
 1. **First Light.** Já existia como enigma único da Sentinela. Passou a ser o tabuleiro de cristais da Operação Sentinela, com as oito células. Quem já tinha a Sentinela continua com ela, sem precisar das células. Quem resolver o enigma antes das células tem o resultado guardado.
 2. **50 vilões do Bong.** O número do pacote foi mantido: na campanha em ordem ele fecha antes da 2-08.
 3. **Baron hoje.** Só 49 das 200 fases estão prontas, então ninguém chega a ele jogando ainda. O caminho todo foi testado com um save completo.
-4. **italiCK.** A pista mistura italiano e português, como o pacote pede. O resto do jogo continua em inglês.
+4. **JJ e o Baron.** O Baron passou a pedir oito secretas. Quem já o tinha continua com ele.
+5. **italiCK.** A pista mistura italiano e português, como o pacote pede. O resto do jogo continua em inglês.
 
 <details><summary>Soluções (estragam a surpresa)</summary>
 

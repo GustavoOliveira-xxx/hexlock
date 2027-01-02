@@ -92,7 +92,7 @@ export function mover(F, st, d0) {
 // Missão dos Enigmas CK, por cima das regras comuns. F.mi = { casas, ordem, erra, para, ritmo, feitos, saida, falsas }
 // casas: selos, terminais, conexões ou sinais. ordem: só valem em sequência. erra: fora de ordem apaga todos. para: é preciso parar em cima. ritmo: só acende na jogada em que o trem passa
 // feitos: o que precisa acontecer no tabuleiro (carro, susto, cristal, disco). saida: casa que vence com tudo aceso e ninguém de pé. falsas: saídas erradas
-export const todos = M => (1 << (M.casas?.length || 0)) - 1, FEITOS = { carro: e => e.t === 'carro' && e.k !== undefined, susto: e => e.t === 'foge' && e.passou, cristal: e => e.t === 'cai' && e.como === 'luz', disco: e => e.t === 'levaV' };
+export const todos = M => (1 << (M.casas?.length || 0)) - 1, FEITOS = { carro: e => e.t === 'carro' && e.k !== undefined, susto: e => e.t === 'foge' && e.passou, cristal: e => e.t === 'cai' && e.como === 'luz', disco: e => e.t === 'levaV', armario: e => e.t === 'cai' && e.como === 'armario', trem: e => e.t === 'cai' && e.como === 'trem' };
 function missao(F, s) {
   const M = F.mi, C = M.casas || [], tot = todos(M), ev = []; let fim = 0; const fica = (() => { let q = -1; for (const e of s.ev) { if (e.t === 'mundo') break; if (e.t === 'anda') q = e.i; else if (e.t === 'portal' || e.t === 'mola') q = e.para; } return q; })();
   const limpo = () => !s.v.some(e => e.h > 0 && !e.u && e.t !== 'gato') && !s.v.some(e => e.u && e.h > 0), feitos = () => (M.feitos || []).every((_, k) => s.fe >> k & 1);
@@ -107,6 +107,11 @@ function missao(F, s) {
   s.ev = ev; return s;
 }
 const chave = s => s.mi + '/' + s.fe + '/' + s.p + '|' + s.m + '|' + s.n % 6 + s.alt + s.gi + s.noite + s.eco + s.ecoN + s.po + s.arg + '.' + s.cr + '|' + s.v.map(e => e.h > 0 ? e.p + ',' + e.h + ',' + e.d + ',' + e.i + ',' + e.ca + e.an : '').join(';');
+// Mestre da Prática (JJ): com que mecanismo cada vilão caiu e de que tipo ele era. Só lê os acontecimentos já decididos pelas regras
+export const MEIOS = ['cristal', 'trem', 'armario', 'planta', 'carro', 'buraco'], COMO = { luz: 'cristal', trem: 'trem', armario: 'armario', buraco: 'buraco' };
+const meio = e => e.t === 'cai' ? COMO[e.como] : e.k === undefined ? undefined : e.t === 'carro' ? 'carro' : e.t === 'nhac' ? 'planta' : undefined;
+// estados = a partida inteira, jogada por jogada, como o jogo guarda para o Undo: o que foi desfeito não está na lista e não conta
+export function pratica(estados) { const meios = new Set(), tipos = new Set(); for (const s of estados) for (const e of s.ev || []) { const m = meio(e); if (m) meios.add(m); if (m || e.t === 'golpe') { const q = s.v.find(x => x.k === e.k); if (q && q.t !== 'gato') tipos.add(q.t); } } return { meios: [...meios], tipos: [...tipos] }; }
 // Busca em largura: devolve a menor sequência de direções, [] se já venceu, null se não há saída
 // moeda = true exige terminar com a moeda na mão; moeda = 'en', com a célula de energia
 export function resolver(F, e, lim = 60000, moeda = false) {

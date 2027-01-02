@@ -4,7 +4,9 @@ import { ICO } from './identidade.js';
 // o sinal: um V de luz com dois traços que saem para os lados
 export const SIMBOLO = '<svg class="sinal" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="halo" d="M18 10L32 36 46 10M4 10h14M46 10h14"/><path class="traco" pathLength="100" d="M4 10h14L32 36 46 10h14"/></g><circle cx="32" cy="36" r="4.200" class="no"/></svg>';
 // nome de cada pedido da missão, com a conta
-const CONTA = { energia: p => `Energy cells from Worlds 1 and 2: ${p.tem} of ${p.de}`, golpes: p => `Kill Count: ${p.tem} of ${p.de}`, enigmas: (p, S) => p.de > 1 ? `${S.enigma.nome}: ${p.tem} of ${p.de}` : `${S.enigma.nome}: ${p.tem ? 'solved' : 'not solved yet'}`, secretas: p => `CK secrets found: ${p.tem} of ${p.de}`, campanha: p => `Levels cleared: ${p.tem} of ${p.de}`, moedas: p => `Coins found: ${p.tem} of ${p.de}` };
+const NUMERO = { 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
+export const MEIO = { cristal: 'crystal', trem: 'train', armario: 'locker', planta: 'snapping plant', carro: 'bumper car', buraco: 'pit' };
+const CONTA = { meios: p => `Different machines used to beat a villain: ${p.tem} of ${p.de}${p.quais?.length ? ` (${p.quais.map(m => MEIO[m]).filter(Boolean).join(', ')})` : ''}`, tipos: p => `Different kinds of villain beaten: ${p.tem} of ${p.de}`, energia: p => `Energy cells from Worlds 1 and 2: ${p.tem} of ${p.de}`, golpes: p => `Kill Count: ${p.tem} of ${p.de}`, enigmas: (p, S) => p.de > 1 ? `${S.enigma.nome}: ${p.tem} of ${p.de}` : `${S.enigma.nome}: ${p.tem ? 'solved' : 'not solved yet'}`, secretas: p => `CK secrets found: ${p.tem} of ${p.de}`, campanha: p => `Levels cleared: ${p.tem} of ${p.de}`, moedas: p => `Coins found: ${p.tem} of ${p.de}` };
 export function montarSegredo({ $, SECRETAS, secretaId, prog, falhou, mudou, verMapa, jogar }) {
   let S = null, volta = null; const c = $('segredo');
   const poe = (titulo, linhas, botoes, pedidos) => {
@@ -19,7 +21,7 @@ export function montarSegredo({ $, SECRETAS, secretaId, prog, falhou, mudou, ver
     if (q.skin) poe(S.missao.nome, [`${S.nome} is yours for good. The puzzle stays here, just for fun.`], portas(q));
     else if (q.pista) poe(S.missao.nome, dica ? E.verso : [q.enigma ? 'The enigma is behind you. The rest comes from playing, at your own pace.' : E.regra || 'A small puzzle someone left behind. No coins, no clock, as many tries as you want.'], [...(dica || q.enigma ? [] : [['segDica', 'A hint']]), ...portas(q)], dica ? null : p.pedidos(S));
     else if (p.pistaVisivel(S)) poe('Someone left a light on', dica ? [S.pista.onde] : ['There is a trail of light somewhere on the level map. Look around, it is not going anywhere.'], [...(dica ? [] : [['segDica', 'A hint']]), ['segMapa', 'Level map', 1]]);
-    else poe('? ? ?', [S.pista.secretas ? 'Seven others come first.' : `Nothing to see yet. Keep playing World ${S.pista.mundo} and look around.`], []);
+    else poe('? ? ?', [S.pista.secretas ? `${NUMERO[S.pista.secretas] || S.pista.secretas} others come first.` : `Nothing to see yet. Keep playing World ${S.pista.mundo} and look around.`], []);
   }
   function abrir(id, noMapa) {
     S = secretaId(id); if (!S) return; if (noMapa) { try { prog().achar(id); } catch { prog().arm = null; prog().achar(id); falhou(); } }

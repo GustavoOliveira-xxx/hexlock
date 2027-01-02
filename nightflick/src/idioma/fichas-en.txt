@@ -7,13 +7,13 @@
 5|King of the Last Lap|Smells like rubber and trouble. Brakes are a personal insult.|Hairpin turns|Speed bumps
 6|The Overheated Genius|Runs four times faster than recommended and explains it eight times faster.|A cold fan at 3 a.m.|"Have you tried turning it off?"
 7|Load Bearing|Built for demolition, hired for demolition, very gentle with pigeons.|Solid floors|Doorbells
-8|Ruler of the Neon Nile|Slept four thousand years and woke up with better reception than anyone.|Gold cables|Pop-up curses
+8|It Came Out at Night|Never lands if it can help it. Folds its shell, tilts its head and waits for you to blink.|Broken streetlights|Porch lamps
 9|One Flavor Too Many|Left the candy shop on his own two feet. Every step shakes the jar, and he likes the sound.|Pocket change|Sugar free anything
-10|The Quiet Below|Lives where light gives up. Comes up only when the surface gets too loud.|Total darkness|Snorkels
+10|Lord of the Bad Hour|Visits at ten past three. Very polite about it, considering the wings.|Unfinished dreams|Alarm clocks
 11|The Last Light Down|Went to check the bottom of the sea and found it peaceful. Comes up only for the company.|Long silences|Small talk about depth
 12|The Scenic Route|Knows every canal, every balcony and every secret told over the water. Charges extra for the song.|A tip and a good echo|Motorboats
-13|Grown in the Dark|Took a grain of sand very personally, one layer at a time, until it became armor.|Moonlight on water|People who tap the glass
-14|The Wave That Waited|Pulls back politely first. That is the part to worry about.|A full moon|Sandcastles with flags
+13|Sorry for Haunting You|Would love to scare you properly, but you might look back. One eye is plenty.|Empty hallways|Group photos
+14|The Lake Remembers|Older than the map. Speaks once a season, usually to a frog, and the frog agrees.|Slow rain|Lawn mowers
 15|The One-Cut Wanderer|Draws once, sits down and pours the tea.|Rain on a tin roof|Long speeches
 16|The Mountain in Armor|Never raised a voice. Never had to.|Polished steel|Crooked banners
 17|Big Is The Short Version|He salutes, he stomps, he apologizes to the pavement. In that order.|Wide doorways|Folding chairs
@@ -22,22 +22,22 @@
 20|The Hour Before Night|Arrives when the light gives up. Nobody has seen the face under the hood, and nobody has asked twice.|The last minute of sunset|Motion sensor lights
 21|Everything in Its Orbit|Built to predict the sky. Got bored, left the observatory and took the planets along.|Perfect timing|Leap years
 22|Farthest From Home|Went out for a quick repair in orbit. The hatch had other plans.|The view|Small talk about gravity
-23|What the Light Fears|Weighs more than a city and moves like a whisper. Things nearby tend to leave the universe.|Silence, all of it|Personal space
-24|The Wish on the Run|You have two seconds to make a wish. Make it a good one.|Rooftops in August|Landing
-25|The Slow Earthquake|Thinks for a century, then moves once.|A flat horizon|Jackhammers
-26|The Priceless One|Hand-painted, fired twice and extremely aware of the shelf.|White gloves|Elbows
+23|There Was Always a Z|Saw plans A to Y fail and wrote the last one first. It fits inside a closed hand.|A perfect ending|Improvised endings
+24|Do Not Open. Really.|What you see is the container. What keeps it warm is looking at you through the collar.|A long winter|Cold handshakes
+25|Solid Since Forever|Made of cliff, runs on sandwiches. Apologizes to every floor he breaks.|Arm wrestling|Chisels
+26|Always on Shift|Scans the street left to right, then right to left. It has never once blinked first.|Orderly queues|Jaywalkers
 27|Twelve Turns to Valor|Runs on honor and a spring. Reaches for the key in his back every morning, and never quite gets it.|A well oiled hinge|Damp castles
 28|By Royal Order|Signed the decree, wrote the decree and disagrees with the decree.|A long red carpet|Queues
 29|Moves in Straight Lines|Has held the same corner for nine hundred years. Will go around the board, but never diagonally.|A quiet opening|Being called a piece
-30|Strictly Four O'Clock|Short, stout and extremely well mannered. Has never spilled a drop, and would like that noted.|Warm milk, second|Tea bags
+30|Correct as Usual|Built a green tower around the best brain in the room, then checked the room again.|Being quoted|Second opinions
 31|The Garden Comes Along|A field botanist who ran out of shelf space. Now wears the collection as a hat.|Unlabelled moss|Plastic ferns
 32|Halfway Up|Climbs because the top is quiet. Packs three scarves, one rope and no regrets.|The sound of fresh snow|Elevators
-33|A Thousand Dry Years|Remembers this place as a lake. Will not discuss it.|Long shadows|Being watered
+33|Handle With Pumps|Breathes through a mask, thinks with his shoulders. The tubes are not decorative.|Heavy things|Stairs with a railing
 34|Please Do Not Touch|The barrel said danger. The barrel was being polite.|Bubbling noises|Clean labels
-35|The Perfect Pitch|Hums one note and the windows agree.|Empty halls|Phone speakers
+35|Plugged Into Everything|Two long cables, one wide grin and no idea what volume is.|Loose sockets|Rubber gloves
 36|Spins Both Ways|Plays only the good side, which is either one. The head turns, the eyes stay on the dance floor.|A clean needle|Shuffle mode
 37|The Lullaby Thief|Plays so softly that whole streets forget to wake up.|A silver tide|Alarm clocks
-38|Baton of the Black Tie|Conducts traffic, storms and dinner. All in four-four.|A perfect rest|Clapping between movements
+38|The Wall That Walks|Won the arena by walking through it. Nobody has asked for the keys back.|A straight line|Revolving doors
 39|Heard Before He Is Seen|The royal guard who doubles as the alarm. His shield has never stopped ringing.|Large empty halls|Whispering
 40|The Careful Hand|Everything can be mended. Some things should not be.|Good thread|Scissors left open
 41|Scarecrow on Strike|Quit scaring crows. They run the farm together now.|October dirt|Lit matches

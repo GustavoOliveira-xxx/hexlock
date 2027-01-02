@@ -23,21 +23,21 @@ O jogo usa os nomes em inglês. A coluna seguinte é o nome de trabalho no proje
 | 79 | Stained Glass | Vitral | CAMPAIGN | 7. Mirror Hotel, fase 7-12 | Corpo inteiro de vidro colorido, o oposto do espelho. | `dist/glb/79.glb`, `docs/fichas/detalhes-4.jpg` |
 | 27 | Brass Knight | Brass Knight | CAMPAIGN | 8. Clock Tower, fase 8-06 | Cavaleiro de bronze movido a corda, guarda do relógio da torre. | `dist/glb/27.glb`, `docs/fichas/detalhes-1.jpg` |
 | 62 | Gargoyle | Gárgula | CAMPAIGN | 8. Clock Tower, fase 8-12 | A estátua que vigiava a torre acorda com asas de pedra. | `dist/glb/62.glb`, `docs/fichas/detalhes-3.jpg` |
-| 38 | Maestro | Maestro | CAMPAIGN | 9. Shadow Opera, fase 9-06 | Rege a orquestra da ópera. | `dist/glb/38.glb`, `docs/fichas/detalhes-2.jpg` |
+| 38 | Ruby Gladiator | Ruby Gladiator | CAMPAIGN | 9. Shadow Opera, fase 9-06 | O último portão da ópera só abre para quem entra de ombro. | `dist/glb/38.glb`, `docs/fichas/detalhes-2.jpg` |
 | 56 | Opera | Ópera | CAMPAIGN | 9. Shadow Opera, fase 9-12 | A ópera em pessoa: cortina, máscara e palco no corpo. | `dist/glb/56.glb`, `docs/fichas/detalhes-3.jpg` |
 | 20 | Vesper | Vesper | CAMPAIGN | 10. Eclipse, fase 10-06 | A sombra elegante que é dona do último mundo. | `dist/glb/20.glb`, `docs/fichas/detalhes-1.jpg` |
-| 23 | Singularity | Singularidade | CAMPAIGN | 10. Eclipse, fase 10-12 | O que sobra quando a Vesper apaga a última luz. A maior mudança de presença do elenco, e ainda há 80 fases para usar. | `dist/glb/23.glb`, `docs/fichas/detalhes-1.jpg` |
+| 23 | Master Plan Z | Master Plan Z | CAMPAIGN | 10. Eclipse, fase 10-12 | O plano final, guardado para o último portão da campanha. Levita, dobra o espaço e ainda há 80 fases para usar. | `dist/glb/23.glb`, `docs/fichas/detalhes-1.jpg` |
 | 1 | Space Entity | Space Entity | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Iris Cinema. | `dist/glb/01.glb`, `docs/fichas/detalhes-0.jpg` |
 | 2 | Plan Y | Plan Y | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Iris Cinema. | `dist/glb/02.glb`, `docs/fichas/detalhes-0.jpg` |
 | 4 | Puppet | Puppet | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Iris Cinema. | `dist/glb/04.glb`, `docs/fichas/detalhes-0.jpg` |
 | 5 | Asphalt | Asfalto | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Circuit. | `dist/glb/05.glb`, `docs/fichas/detalhes-0.jpg` |
 | 6 | Overclock | Overclock | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Circuit. | `dist/glb/06.glb`, `docs/fichas/detalhes-0.jpg` |
 | 7 | Block Man Hard | Block Man Hard | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Circuit. | `dist/glb/07.glb`, `docs/fichas/detalhes-0.jpg` |
-| 8 | Cyber Pharaoh | Faraó Digital | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Circuit. | `dist/glb/08.glb`, `docs/fichas/detalhes-0.jpg` |
+| 8 | Dark Bug | Dark Bug | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Circuit. | `dist/glb/08.glb`, `docs/fichas/detalhes-0.jpg` |
 | 9 | Gumball | Gumball | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Circuit. | `dist/glb/09.glb`, `docs/fichas/detalhes-0.jpg` |
-| 10 | Abyssal | Abissal | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Deep Sea. | `dist/glb/10.glb`, `docs/fichas/detalhes-0.jpg` |
-| 13 | Pearl | Pearl | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Deep Sea. | `dist/glb/13.glb`, `docs/fichas/detalhes-0.jpg` |
-| 14 | Tsunami | Tsunami | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Deep Sea. | `dist/glb/14.glb`, `docs/fichas/detalhes-0.jpg` |
+| 10 | Fears Dream | Fears Dream | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Deep Sea. | `dist/glb/10.glb`, `docs/fichas/detalhes-0.jpg` |
+| 13 | Shy Ghost | Shy Ghost | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Deep Sea. | `dist/glb/13.glb`, `docs/fichas/detalhes-0.jpg` |
+| 14 | Lake Wizard | Lake Wizard | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Deep Sea. | `dist/glb/14.glb`, `docs/fichas/detalhes-0.jpg` |
 | 15 | Ronin | Ronin | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Blades. | `dist/glb/15.glb`, `docs/fichas/detalhes-0.jpg` |
 | 16 | Shogun | Xogum | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Blades. | `dist/glb/16.glb`, `docs/fichas/detalhes-0.jpg` |
 | 17 | Bigdino | Bigdino | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Blades. | `dist/glb/17.glb`, `docs/fichas/detalhes-0.jpg` |
@@ -45,16 +45,16 @@ O jogo usa os nomes em inglês. A coluna seguinte é o nome de trabalho no proje
 | 19 | Nimbus | Nimbus | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Blades. | `dist/glb/19.glb`, `docs/fichas/detalhes-1.jpg` |
 | 21 | Orrery | Orrery | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Cosmos. | `dist/glb/21.glb`, `docs/fichas/detalhes-1.jpg` |
 | 22 | Astronaut | Astronauta | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Cosmos. | `dist/glb/22.glb`, `docs/fichas/detalhes-1.jpg` |
-| 24 | Comet | Cometa | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Cosmos. | `dist/glb/24.glb`, `docs/fichas/detalhes-1.jpg` |
-| 25 | Basalt | Basalto | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Relics. | `dist/glb/25.glb`, `docs/fichas/detalhes-1.jpg` |
-| 26 | Cobalt | Cobalto | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Relics. | `dist/glb/26.glb`, `docs/fichas/detalhes-1.jpg` |
+| 24 | Energy Keeper | Energy Keeper | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Cosmos. | `dist/glb/24.glb`, `docs/fichas/detalhes-1.jpg` |
+| 25 | Rock Bro | Rock Bro | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Relics. | `dist/glb/25.glb`, `docs/fichas/detalhes-1.jpg` |
+| 26 | Droid Watcher | Droid Watcher | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Relics. | `dist/glb/26.glb`, `docs/fichas/detalhes-1.jpg` |
 | 28 | Monarch | Monarca | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Relics. | `dist/glb/28.glb`, `docs/fichas/detalhes-1.jpg` |
 | 29 | Rook | Rook | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Relics. | `dist/glb/29.glb`, `docs/fichas/detalhes-1.jpg` |
-| 30 | Teatime | Teatime | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Greenhouse. | `dist/glb/30.glb`, `docs/fichas/detalhes-1.jpg` |
+| 30 | Genius in a Robot | Genius in a Robot | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Greenhouse. | `dist/glb/30.glb`, `docs/fichas/detalhes-1.jpg` |
 | 32 | Glacier | Glacier | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Greenhouse. | `dist/glb/32.glb`, `docs/fichas/detalhes-1.jpg` |
-| 33 | Drought | Estiagem | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Greenhouse. | `dist/glb/33.glb`, `docs/fichas/detalhes-1.jpg` |
+| 33 | Toxic Beast | Toxic Beast | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Greenhouse. | `dist/glb/33.glb`, `docs/fichas/detalhes-1.jpg` |
 | 34 | Toxic | Toxic | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Greenhouse. | `dist/glb/34.glb`, `docs/fichas/detalhes-1.jpg` |
-| 35 | Tuner | Sintonia | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Frequency. | `dist/glb/35.glb`, `docs/fichas/detalhes-1.jpg` |
+| 35 | Shock Impact | Shock Impact | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Frequency. | `dist/glb/35.glb`, `docs/fichas/detalhes-1.jpg` |
 | 36 | Vinyl | Vinyl | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Frequency. | `dist/glb/36.glb`, `docs/fichas/detalhes-2.jpg` |
 | 37 | New Moon | Lua nova | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Frequency. | `dist/glb/37.glb`, `docs/fichas/detalhes-2.jpg` |
 | 39 | Gong Knight | Gong Knight | GACHA | Máquina de tokens, 2 moedas | Sorteio gratuito. Coleção Frequency. | `dist/glb/39.glb`, `docs/fichas/detalhes-2.jpg` |

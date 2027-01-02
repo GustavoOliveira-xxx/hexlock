@@ -6,13 +6,13 @@
 5|Asphalt|Pit Wrench|Burning Tire|WHOOPS!|SCREECH|STRIKE|Paved Over|The tire rolls right over him. He turns into a road with painted lines and rolls away.
 6|Overclock|Ion Cannon|Ion Cannon|BEWM!|TZZT|ZAAAP|Overload|Too much power: the bar goes red, he turns into pixels and the system shuts down.
 7|Block Man Hard|Spiked Blocks|Rubble Drop|KRAKK!|GRRRND|WHAMM|Knuckle Sandwich|Left, right, both. Then bread, lettuce and an olive. Service with a fist.
-8|Cyber Pharaoh|Nile Crook|Neon Eye|VUUM!|BZZT|JUDGED|HD Mummy|Bands of light wrap him up, the sarcophagus seals in neon and sinks into the sand.
+8|Dark Bug|Living Carapace|Shell Shock|SKREEE!|KRRCH|SHHHK|Closed for Good|Long dark limbs wrap him up, the carapace claps shut around him, and it opens with nobody inside.
 9|Gumball|Jawbreaker|Sugar Rush|BOING!|BOUNCE|POP|Last One in the Jar|Gumballs bury him. What rolls out at the bottom is round, striped and very confused.
-10|Abyssal|Jellyfish|Zero Pressure|BLOOP!|BLUP|GLUB|Jellyfish Ride|A jellyfish bell lands on him, tentacles hold on, and the two of them float away.
+10|Fears Dream|Claw Wings|Night Terror|DREAD!|HSSSS|HAAAA|Lights Out|A dark wave sweeps him off the floor and two rows of claws fold over the dream.
 11|Abyss Diver|Pressure Valve|Crush Depth|BLUB!|CLONK|HEAVE|Going Down|An anchor, a chain and a polite wave. The floor turns to water and he sinks with his luggage.
 12|Gondolier|Long Oar|High Tide|SWISH!|SPLISH|ALL ABOARD|Scenic Route|One scoop of the oar and he is seated in a tiny gondola, spinning off on a tour with no return.
-13|Pearl|Mother of Pearl|Full Luster|GLEAM!|CLICK|SHUT|Irritating Grain|A giant shell closes on him. When it opens, he is perfectly round and worth a fortune.
-14|Tsunami|Tide|Giant Wave|KA-SPLASH!|SWOOSH|BIG WAVE|Message in a Bottle|The wave passes and leaves a corked bottle, with him inside, leaving with the tide.
+13|Shy Ghost|One Good Eye|Peekaboo|BOO?|EEK|HAAAH|Sorry, Excuse Me|Cold mist rolls over him, one violet eye blinks in the middle, and the spot is politely empty.
+14|Lake Wizard|Old Vines|Deep Bloom|SPROUT!|SQUELSH|GRRROW|Back to the Lake|Vines take him by the ankles and pull him under. A single flower comes up in his place.
 15|Ronin|Moon Katana|Steel Moon|FWIP... SLASH!|SSSHK|SLICE|One Cut, Seven Silences|Nothing happens. The moon rises behind him, and only then the body notices.
 16|Shogun|Naginata|Split Sun|FWOOO!|DOOM|CLEAVE|Clan Seal|The naginata flattens him into a scroll. The clan stamps it, rolls it and files it.
 17|Bigdino|Command Sash|Big Footprint|STOMP!|SKRRRT|THUDD|Hatchling|One big egg, three small kicks. He hatches much younger and much more polite.
@@ -21,22 +21,22 @@
 20|Vesper|Crescent|Totality|HUSH!|WHISPER|DUSK|Last Light|The moon covers him, slowly. His shadow takes a bow and leaves without him.
 21|Orrery|Star Map|Grand Alignment|CHIME!|WHIRR|ALIGN|Minor Planet|He shrinks into a small, sulky planet and is given an orbit. It is not a good one.
 22|Astronaut|Orbital Antenna|Low Orbit|FLOAAAT...|HOUSTON|LIFTOFF|One-Way Ticket|Helmet, rocket pack, countdown. He takes off crooked and becomes a dot in the sky.
-23|Singularity|Singularity|Space Fold|VWOOOM!|VOP|WARP|Event Horizon|A pocket black hole opens above him, stretches him like spaghetti and eats it all.
-24|Comet|Shooting Star|Light Shower|WHEEEE!|ZOOM|METEOR|Shooting Ride|A smiling star hooks him on the way by and takes a victory lap before leaving.
-25|Basalt|Basalt Axe|Fault Line|THOOM! KRAK!|KRAAK|RUMBLE|Basalt Bed|The floor cracks, he slips into the lava and comes back up as a fossil.
-26|Cobalt|Blue Porcelain|Fine China|CLINK CLINK!|TINK|SMASH|Collector's China|Spun as clay, painted by hand, and the lid shuts just as he peeks out.
+23|Master Plan Z|Final Draft|Collapse|COLLAPSE!|SHWIP|VWOOOP|Plan Z|A tiny star hole folds him into a thread, swallows the thread and signs the sky.
+24|Energy Keeper|Sealed Furnace|Open Vent|MELTDOWN!|GROOONK|FOOOM|Out for a Minute|The armor opens, the fire steps out, fills him like a lantern and clocks back in.
+25|Rock Bro|Quarry Fists|Rockslide|ROCKSLIDE!|SKRRRUNCH|KRAKOOM|Fault Line|One straight punch, one wave under the floor, and the ground finishes the sentence.
+26|Droid Watcher|Amber Palms|Full Scan|WARNING!|SKREEK|PWOOOM|Access Denied|Two amber palm beams hold him still while the grid checks his papers. Denied.
 27|Brass Knight|Broadsword|Full Wind|CLANG!|GRIND|TWANG|Overwound|Three turns of the key in his back, and one too many. He goes off like a toy.
 28|Monarch|Royal Scepter|Royal Decree|BY MY ORDER!|HMPF|STAMPED|Royal Seal|The throne's signet stamps him in hot wax. He stands up as an official medal.
 29|Rook|Tower Scepter|Castling|THUD!|STOMP|MATE|Checkmate|Two squares forward and a tower comes down. He tips over like any other pawn.
-30|Teatime|Good China|Boiling Point|WHISTLE!|SLOSH|PLOP|One Lump or Two?|He becomes a sugar cube, gets stirred twice clockwise and dissolves with good manners.
+30|Genius in a Robot|Chest Reactor|Superior Beam|IQ:9000!|CLANK|ZWAAARP|Peer Reviewed|The chest reactor settles the argument and leaves a neat little pile of ash.
 31|Terrarium|Magnifying Glass|Overgrowth|SPROUT!|RUSTLE|TUCKED|Low Maintenance|A glass dome comes down. Moss, fern, one tiny mushroom. Water him every other week.
 32|Glacier|Ice Pick|Cold Front|CRACKLE!|SKRRR|CHIP|Well Preserved|Frozen in a clean block, chipped once, and the whole thing slides politely out of frame.
-33|Drought|Cactus Staff|High Sun|PHEW...|YEEHAW|SCORCHED|A Thousand Dry Years|All the water leaves. He cracks, turns into a dune, and a cactus blooms on top.
+33|Toxic Beast|Green Tubes|Overpressure|GAMMA!|SKRAAAPE|SPLUDD|One Dose Too Many|A single punch tops him up with bubbling green until there is simply no more room.
 34|Toxic|Chemical Reactor|Chemical Leak|GLUB BOOM!|SPLAT|MELT|Safe Disposal|Acid softens him, the drum collects it all and the lid seals before the last bubble.
-35|Tuner|Tuning Fork|Max Bass|WUB WUB WUB!|VWOMM|BASS|Bass Drop|Two speakers corner him. He becomes a sound wave, then a flat line, then silence.
+35|Shock Impact|Brass Terminals|Live Wire|KRAKATHOOM!|BZZZRT|ZZZAPP|Bad Connection|Every terminal on the body fires at once. He flickers, smokes and tips over.
 36|Vinyl|Hot Record|Side A|WICKA!|SKRRRT|DROP|Skip That Track|He lands on the record. It spins, it scratches, it skips, and he skips with it.
 37|New Moon|Moon|Moon Sound|SHHH...|ZZZ|NIGHTY NIGHT|Moonlight Hammock|The moon scoops him up, hands him a nightcap and carries him off, snoring.
-38|Maestro|Baton|Final Chord|FORTISSIMO!|FERMATA|BRAVO|Final Note|Five lines of light become a staff. He hops between them and ends as a quarter note.
+38|Ruby Gladiator|Ruby Plates|Unstoppable|UNSTOPPABLE!|KRRRUNCH|THOOOM|Right of Way|Shoulder first, then the fist. He leaves the arena through the sky.
 39|Gong Knight|Mallet|Shockwave|BONNNG!|BWONG|RING|Resonance|The gong rings once. He rings for much longer, wider and wider, until nobody can see him.
 40|Cross-Stitch|Needle and Thread|Last Stitch|ZIIIP!|ZIP|SNIP|Unstitched|The needle turns him into a plushie with button eyes. Then someone pulls the thread.
 41|Harvest|Wheat Sickle|Will-o'-Wisp|REAP!|RUSTLE|REAPED|Harvest of the Week|The pitchfork tosses him, straw wraps him up and the bale rolls off the farm.
