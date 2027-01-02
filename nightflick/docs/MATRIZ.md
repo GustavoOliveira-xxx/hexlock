@@ -5,13 +5,13 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | ID | Skin | Coleção | Poder | Item (mão) | Triângulos | Ossos | KB | Movimentos |
 |---|---|---|---|---|---|---|---|---|
 | 0 | Esmeralda | Iris Cinema | Phantom Ace | Bengala do ás (esquerda) | 91404 | 48 | 967 | lobby-00, enter-00, poder-00, prank-00, win-00, brake-00, corta |
-| 1 | Carmesim | Iris Cinema | Velvet Rose | Rosa de espinhos (esquerda) | 100187 | 41 | 1187 | lobby-01, enter-01, poder-01, prank-01, win-01, brake-01, queima |
-| 2 | Astral | Iris Cinema | Heaven Spiral | Astrolábio (esquerda) | 70461 | 44 | 831 | lobby-02, enter-02, poder-02, prank-02, win-02, brake-02, some |
+| 1 | Space Entity | Iris Cinema | Second Erased | mãos livres | 70040 | 40 | 763 | lobby-01, enter-01, poder-01, prank-01, win-01, brake-01, some |
+| 2 | Plan Y | Iris Cinema | Falling Night | mãos livres | 50323 | 33 | 544 | lobby-02, enter-02, poder-02, prank-02, win-02, brake-02, engole |
 | 3 | Vintage | Iris Cinema | Silent Movie | Rolo de cinema (esquerda) | 65810 | 40 | 762 | lobby-03, enter-03, poder-03, prank-03, win-03, brake-03, laco |
 | 4 | Puppet | Iris Cinema | Invisible Strings | Cruz de marionete (esquerda) | 67334 | 39 | 767 | lobby-04, enter-04, poder-04, prank-04, win-04, brake-04, laco |
 | 5 | Asfalto | Circuit | Burning Tire | Chave de pista (esquerda) | 77232 | 38 | 767 | lobby-05, enter-05, poder-05, prank-05, win-05, brake-05, voa |
 | 6 | Overclock | Circuit | Ion Cannon | mãos livres | 48746 | 35 | 585 | lobby-06, enter-06, poder-06, prank-06, win-06, brake-06, voa |
-| 7 | Poligonal | Circuit | Prism | Lança prismática (esquerda) | 15844 | 37 | 613 | lobby-07, enter-07, poder-07, prank-07, win-07, brake-07, corta |
+| 7 | Block Man Hard | Circuit | Rubble Drop | mãos livres | 37612 | 22 | 549 | lobby-07, enter-07, poder-07, prank-07, win-07, brake-07, esmaga |
 | 8 | Faraó Digital | Circuit | Neon Eye | Cajado do Nilo (esquerda) | 93530 | 43 | 978 | lobby-08, enter-08, poder-08, prank-08, win-08, brake-08, congela |
 | 9 | Gumball | Circuit | Sugar Rush | mãos livres | 73406 | 33 | 726 | lobby-09, enter-09, poder-09, prank-09, win-09, brake-09, voa |
 | 10 | Abissal | Deep Sea | Zero Pressure | mãos livres | 76337 | 59 | 1200 | lobby-10, enter-10, poder-10, prank-10, win-10, brake-10, some |
@@ -21,8 +21,8 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 14 | Tsunami | Deep Sea | Giant Wave | mãos livres | 70461 | 35 | 810 | lobby-14, enter-14, poder-14, prank-14, win-14, brake-14, voa |
 | 15 | Ronin | Blades | Steel Moon | Katana lunar (esquerda) | 107794 | 39 | 993 | lobby-15, enter-15, poder-15, prank-15, win-15, brake-15, corta |
 | 16 | Xogum | Blades | Split Sun | Naginata (esquerda) | 89428 | 43 | 918 | lobby-16, enter-16, poder-16, prank-16, win-16, brake-16, esmaga |
-| 17 | Dragão Imperial | Blades | Sky Pearl | Pérola do dragão (esquerda) | 86063 | 51 | 1084 | lobby-17, enter-17, poder-17, prank-17, win-17, brake-17, queima |
-| 18 | Kitsune | Blades | Fox Fire | Sino de raposa (esquerda) | 87354 | 63 | 1184 | lobby-18, enter-18, poder-18, prank-18, win-18, brake-18, queima |
+| 17 | Bigdino | Blades | Big Footprint | mãos livres | 96585 | 41 | 978 | lobby-17, enter-17, poder-17, prank-17, win-17, brake-17, esmaga |
+| 18 | Martian Guy | Blades | Saucer Parade | mãos livres | 39556 | 35 | 549 | lobby-18, enter-18, poder-18, prank-18, win-18, brake-18, laco |
 | 19 | Nimbus | Blades | Thunder Tantrum | mãos livres | 64236 | 40 | 726 | lobby-19, enter-19, poder-19, prank-19, win-19, brake-19, queima |
 | 20 | Vesper | Cosmos | Totality | mãos livres | 61048 | 51 | 840 | lobby-20, enter-20, poder-20, prank-20, win-20, brake-20, some |
 | 21 | Orrery | Cosmos | Grand Alignment | mãos livres | 62558 | 46 | 734 | lobby-21, enter-21, poder-21, prank-21, win-21, brake-21, some |
@@ -46,7 +46,7 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 39 | Gong Knight | Frequency | Shockwave | Mallet (esquerda) | 79689 | 45 | 903 | lobby-39, enter-39, poder-39, prank-39, win-39, brake-39, esmaga |
 | 40 | Ponto X | Patchwork | Last Stitch | Agulha e linha (esquerda) | 77801 | 39 | 818 | lobby-40, enter-40, poder-40, prank-40, win-40, brake-40, laco |
 | 41 | Colheita | Patchwork | Will-o'-Wisp | Foice de trigo (esquerda) | 71392 | 39 | 733 | lobby-41, enter-41, poder-41, prank-41, win-41, brake-41, corta |
-| 42 | Geada | Patchwork | Cold Lace | Floco de inverno (esquerda) | 98386 | 43 | 928 | lobby-42, enter-42, poder-42, prank-42, win-42, brake-42, congela |
+| 42 | Pure Fire | Patchwork | Blue Bonfire | mãos livres | 67480 | 36 | 711 | lobby-42, enter-42, poder-42, prank-42, win-42, brake-42, queima |
 | 43 | Zero Absoluto | Patchwork | Polar Core | mãos livres | 20366 | 35 | 612 | lobby-43, enter-43, poder-43, prank-43, win-43, brake-43, congela |
 | 44 | Revenant | Patchwork | Lost Soul | Relicário (esquerda) | 68992 | 45 | 820 | lobby-44, enter-44, poder-44, prank-44, win-44, brake-44, some |
 | 45 | Porcelain | Atelier | Petal Waltz | Painted Fan (esquerda) | 67039 | 56 | 910 | lobby-45, enter-45, poder-45, prank-45, win-45, brake-45, corta |
@@ -55,11 +55,11 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 48 | Origami | Atelier | Secret Fold | Leque de papel (esquerda) | 8129 | 28 | 364 | lobby-48, enter-48, poder-48, prank-48, win-48, brake-48, some |
 | 49 | Pixel | Atelier | Color Glitch | Martelo de pixel (esquerda) | 13744 | 33 | 570 | lobby-49, enter-49, poder-49, prank-49, win-49, brake-49, esmaga |
 | 50 | Wild West | Old Lands | Golden Lasso | Estrela do xerife (esquerda) | 81905 | 41 | 836 | lobby-50, enter-50, poder-50, prank-50, win-50, brake-50, laco |
-| 51 | Anúbis | Old Lands | Judgement of Souls | Chave da vida (esquerda) | 67500 | 38 | 765 | lobby-51, enter-51, poder-51, prank-51, win-51, brake-51, some |
+| 51 | Rover Rider | Old Lands | Core Overload | mãos livres | 67101 | 40 | 706 | lobby-51, enter-51, poder-51, prank-51, win-51, brake-51, queima |
 | 52 | Extinção | Old Lands | Rupture | mãos livres | 106390 | 38 | 939 | lobby-52, enter-52, poder-52, prank-52, win-52, brake-52, queima |
-| 53 | Obsidiana | Old Lands | Lava Glass | Adaga de vidro (esquerda) | 27212 | 39 | 488 | lobby-53, enter-53, poder-53, prank-53, win-53, brake-53, corta |
+| 53 | Alien Virus | Old Lands | Living Puddle | mãos livres | 57000 | 35 | 646 | lobby-53, enter-53, poder-53, prank-53, win-53, brake-53, derrete |
 | 54 | Jade Idol | Old Lands | Temple Pulse | mãos livres | 75054 | 36 | 714 | lobby-54, enter-54, poder-54, prank-54, win-54, brake-54, esmaga |
-| 55 | Ás de paus | Stage | Marked Card | Cetro de paus (esquerda) | 65619 | 41 | 720 | lobby-55, enter-55, poder-55, prank-55, win-55, brake-55, corta |
+| 55 | Bubblerob | Stage | Perfect Bubble | mãos livres | 42040 | 40 | 601 | lobby-55, enter-55, poder-55, prank-55, win-55, brake-55, infla |
 | 56 | Ópera | Stage | Curtain Fall | Máscara de ópera (esquerda) | 86751 | 43 | 951 | lobby-56, enter-56, poder-56, prank-56, win-56, brake-56, some |
 | 57 | Vazio | Stage | Infinite Trick | Anel do vazio (esquerda) | 78378 | 40 | 804 | lobby-57, enter-57, poder-57, prank-57, win-57, brake-57, engole |
 | 58 | Bufão | Stage | Double Laugh | Guizo duplo (esquerda) | 68575 | 51 | 921 | lobby-58, enter-58, poder-58, prank-58, win-58, brake-58, voa |
@@ -67,21 +67,21 @@ Gerada de `dist/manifesto.json` por `src/build/matriz.mjs`. São 92 regulares e 
 | 60 | Espectro | Midnight | Crypt Light | mãos livres | 42686 | 42 | 736 | lobby-60, enter-60, poder-60, prank-60, win-60, brake-60, some |
 | 61 | Peste | Midnight | Last Elixir | Frasco da peste (esquerda) | 61306 | 37 | 676 | lobby-61, enter-61, poder-61, prank-61, win-61, brake-61, engole |
 | 62 | Gárgula | Midnight | Stone Flight | Alabarda (esquerda) | 55330 | 46 | 751 | lobby-62, enter-62, poder-62, prank-62, win-62, brake-62, esmaga |
-| 63 | Conde | Midnight | Midnight Ball | Asas da noite (esquerda) | 66305 | 45 | 810 | lobby-63, enter-63, poder-63, prank-63, win-63, brake-63, some |
+| 63 | Tough Bat | Midnight | Iron Echo | Siege Hammer (esquerda) | 76791 | 38 | 804 | lobby-63, enter-63, poder-63, prank-63, win-63, brake-63, esmaga |
 | 64 | Faroleiro | Midnight | Lost Beam | Lanterna (esquerda) | 89398 | 40 | 861 | lobby-64, enter-64, poder-64, prank-64, win-64, brake-64, queima |
 | 65 | Pangolin | Bestiary | Rolling Thunder | mãos livres | 74405 | 41 | 960 | lobby-65, enter-65, poder-65, prank-65, win-65, brake-65, voa |
-| 66 | Mariposa | Bestiary | Wing Dust | mãos livres | 73326 | 45 | 945 | lobby-66, enter-66, poder-66, prank-66, win-66, brake-66, some |
+| 66 | Soundmaster | Bestiary | Wall of Bass | mãos livres | 70658 | 40 | 774 | lobby-66, enter-66, poder-66, prank-66, win-66, brake-66, voa |
 | 67 | Touro | Bestiary | Charge | Chifres de bronze (esquerda) | 71422 | 42 | 785 | lobby-67, enter-67, poder-67, prank-67, win-67, brake-67, voa |
 | 68 | Fênix | Bestiary | Rebirth | mãos livres | 86691 | 48 | 1341 | lobby-68, enter-68, poder-68, prank-68, win-68, brake-68, queima |
 | 69 | Axolotl | Bestiary | Happy Tide | mãos livres | 64974 | 70 | 1167 | lobby-69, enter-69, poder-69, prank-69, win-69, brake-69, voa |
-| 70 | Ferreiro | Elements | Solar Hammer | Malho de forja (esquerda) | 71238 | 44 | 828 | lobby-70, enter-70, poder-70, prank-70, win-70, brake-70, esmaga |
+| 70 | Keymaster | Elements | Master Gear | mãos livres | 44203 | 31 | 586 | lobby-70, enter-70, poder-70, prank-70, win-70, brake-70, some |
 | 71 | Vulcão | Elements | Eruption | Pedreira de lava (esquerda) | 36368 | 41 | 940 | lobby-71, enter-71, poder-71, prank-71, win-71, brake-71, queima |
 | 72 | Alquimista | Elements | Transmutation | Elixir (esquerda) | 66109 | 39 | 742 | lobby-72, enter-72, poder-72, prank-72, win-72, brake-72, congela |
 | 73 | Aurora | Elements | Northern Lights | mãos livres | 68245 | 88 | 1682 | lobby-73, enter-73, poder-73, prank-73, win-73, brake-73, laco |
 | 74 | Arquiteto | Elements | Labyrinth | Chave do labirinto (esquerda) | 36372 | 39 | 525 | lobby-74, enter-74, poder-74, prank-74, win-74, brake-74, some |
 | 75 | Original | The Five | Solar Pulse | mãos livres | 64342 | 44 | 783 | lobby-75, enter-75, poder-75, prank-75, win-75, brake-75, voa |
 | 76 | Barbatana | Metamorphoses I | Tide Bite | Âncora (esquerda) | 69097 | 42 | 825 | lobby-76, enter-76, poder-76, prank-76, win-76, brake-76, engole |
-| 77 | Glacê | Metamorphoses I | Sprinkle Rain | Pirulito (esquerda) | 80086 | 39 | 821 | lobby-77, enter-77, poder-77, prank-77, win-77, brake-77, some |
+| 77 | Cannonball | Metamorphoses I | Meteor Curl | mãos livres | 64423 | 23 | 625 | lobby-77, enter-77, poder-77, prank-77, win-77, brake-77, voa |
 | 78 | Ferrão | Metamorphoses I | Royal Sting | mãos livres | 54166 | 26 | 592 | lobby-78, enter-78, poder-78, prank-78, win-78, brake-78, some |
 | 79 | Vitral | Metamorphoses I | Sky Prism | mãos livres | 53502 | 34 | 804 | lobby-79, enter-79, poder-79, prank-79, win-79, brake-79, queima |
 | 80 | Demolidor | Metamorphoses I | Hydraulic Press | mãos livres | 44082 | 28 | 537 | lobby-80, enter-80, poder-80, prank-80, win-80, brake-80, esmaga |
