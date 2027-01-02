@@ -32,7 +32,7 @@ export class Palco {
     this.bloco && (this.bloco.visible = estado === 'bump' || estado === 'bate');
     if (SEQS[estado]) this.sequencia(0, true); else if (estado === 'bump') { this.muro(); a.play('dash', true); this.h.rotation.y = PI / 2; this.h.position.x = -2.2; this.reset(); } else if (estado === 'run') { a.play('dash', true); this.pista(0); this.reset(); this.rastro.comecar(a, this.h); }
     else if (estado === 'brake') { this.a.play('dash', true); this.h.rotation.y = PI / 2; this.h.position.x = -3.4; this.reset(); }
-    else if (estado === 'fin') { a.play('fin', false); this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.h.position.z = -.75; if (this.inimigo) { const e = this.inimigo; e.g.visible = true; e.g.position.set(0, 0, .9); e.g.rotation.y = PI - .5; e.a.time = 0; } }
+    else if (estado === 'fin') { a.longe = 1.65; a.play('fin', false); this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.h.position.z = -.75; if (this.inimigo) { const e = this.inimigo; e.g.visible = true; e.g.position.set(0, 0, .9); e.g.rotation.y = PI - .5; e.a.time = 0; } }
     else { a.play(estado, estado === 'idle'); if (estado === 'enter') this.reset(); }
     this.a.update(DT);
   }
@@ -41,7 +41,7 @@ export class Palco {
   sequencia(i, novo) {
     const L = SEQS[this.estado], e = L[i], a = this.a, h = this.h, golpe = this.estado === 'vence'; this.sq = { i, e, t: 0, d: this.trecho(e), x: h.position.x, z: h.position.z, quer: 0 };
     if (novo) { if (golpe) h.position.set(0, 0, -2.5); else if (L.includes('dash')) h.position.set(-1.05, 0, 0); if (golpe && this.inimigo) { const v = this.inimigo; v.g.visible = true; v.g.position.set(0, 0, .9); v.g.rotation.y = PI - .5; v.a.time = 0; } if (this.estado === 'bate') this.muro(); this.sq.x = h.position.x; this.sq.z = h.position.z; }
-    a.play(e, e === 'idle' || e === 'dash'); if (novo && e !== 'idle') this.reset(); if (e === 'fin') { this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.sq.d = this.trecho(e); }
+    a.longe = 1.65; a.play(e, e === 'idle' || e === 'dash'); if (novo && e !== 'idle') this.reset(); if (e === 'fin') { this.golpe = (a.clip.hit || 1.1) / (a.clip.free ? 1 : a.speed); this.sq.d = this.trecho(e); }
   }
   passoSeq(dt) {
     const L = SEQS[this.estado], h = this.h, a = this.a, em = this.em, fx = this.fx; let q = this.sq; q.t += dt; if (q.t >= q.d && q.i < L.length - 1) { this.sequencia(q.i + 1); q = this.sq; }

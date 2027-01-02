@@ -1,5 +1,5 @@
 0|Emerald|Ace Cane|Phantom Ace|TA-DA!|TAP|ZWIP|Up the Sleeve|He gets pressed inside a playing card, spins in the air and vanishes into the top hat.
-1|Space Entity|Crossed Armor|Second Erased|ERASED!|TSSK|ZIIIP|Crossed Out|Two pale bands, one big mistake corrected. Only a small crystal remembers him.
+1|Space Entity|Crossed Armor|Second Erased|ERASED!|TSSK|VMMMM|Zero Gravity|No weight, no up, no down. Two rings close and the sky gets one more star.
 2|Plan Y|Quiet Cosmos|Falling Night|WHOOOM!|FWOOM|TING|Plan Z|The floor turns into night and he falls up. There is a new star. It is not very bright.
 3|Vintage|Film Reel|Silent Movie|ACTION!|CUT|WRAPPED|The End|Film wraps him tight and drags him, frame by frame, into the reel. Roll credits.
 4|Puppet|Marionette Cross|Invisible Strings|TWANG!|BOING|YANK|Cut the Strings|He becomes a marionette, dances against his will and collapses when the scissors pass.
@@ -49,11 +49,11 @@
 48|Origami|Paper Fan|Secret Fold|FLIP FLAP!|FLAP|FOLD|A Thousand Folds|Thin as paper, folded in half four times, he flies away as a paper crane.
 49|Pixel|Pixel Hammer|Color Glitch|1UP!|8-BIT|GAME OVER|Line Clear|Blocks fall and fit around him. The line blinks three times and clears, him included.
 50|Wild West|Sheriff Star|Golden Lasso|YEEE-HAW!|WHOA|LASSO|Wanted, Dead or Napping|The lasso pulls, the poster unrolls and the bars shut inside the picture.
-51|Rover Rider|Triple Core|Core Overload|VWOOOM!|KSSSHH|FZZZAP|Soil Sample|Drill, seal, label, launch. Sample thirteen complains more than the other twelve.
+51|Rover Rider|Triple Core|Core Overload|VWOOOM!|KSSSHH|FWOOOSH|Landing Zone|Site inspected, site toasted, site approved. The rover has landed.
 52|Extinction|Magma|Rupture|KRAAACK!|GRAAH|EXTINCT|Extinction Event|The meteor lands dead center. What is left is on display as a dinosaur fossil.
 53|Alien Virus|Symbiotic Spiral|Living Puddle|SPLORP!|SQUELCH|GLOMP|Handle With Goo|A puddle climbs him, closes, swallows twice. What is left is small, round and looking at you.
 54|Jade Idol|Ancient Seal|Temple Pulse|OMMM!|GROOOM|SEALED|Bottom of the Totem|Three stone heads stack up on him. He is now a load bearing wall.
-55|Bubblerob|Anchor Zip|Perfect Bubble|BLOOP!|SWOOP|ZIP|Zip It|One long zipper, no more opinions. The bag floats off in a bubble, anchor and all.
+55|Bubblerob|Anchor Zip|Perfect Bubble|BLOOP!|SWOOP|BLORP|Pop Quiz|One bubble, one flick, one question. Nobody has ever studied for the pop.
 56|Opera|Opera Mask|Curtain Fall|BRAVO!|AAAH|CURTAIN|Final Act|A stage rises around him, the curtain closes on the drama and opens on an empty set.
 57|Void|Void Ring|Infinite Trick|GONE!|WUMP|VANISH|Endless Fall|One portal below, one above. He falls faster and faster until the two collide.
 58|Jester|Twin Bells|Double Laugh|WHO, ME?|JINGLE|BONK|Spring-loaded Joke|An innocent box shows up next to him. Out comes a boxing glove his own size.
@@ -64,7 +64,7 @@
 63|Tough Bat|Siege Hammer|Iron Echo|GONG!|SCRRRK|KLANG|Right on the Nail|Three blows, like any other nail. Then a plate on top, so nobody trips.
 64|Lightkeeper|Lantern|Lost Beam|LIGHT HO!|AHOY|BEAM|Beam Me Home|A lighthouse rises, the beam sweeps the fog once and wipes him out on the way.
 65|Pangolin|Scale Armor|Rolling Thunder|KA-ROLL!|SKIDDD|STRIKE|Perfect Game|Ten pins, one very round animal. He was standing right in the middle.
-66|Soundmaster|Full Range|Wall of Bass|WUBWUB!|SCRATCH|CLICK|Mute Button|He had a lot to say. There is a button for that.
+66|Soundmaster|Full Range|Wall of Bass|WUBWUB!|SCRATCH|WUBB|Front Row Seat|Four beats at arm's length. He felt the last one in his ancestors.
 67|Taurus|Bronze Horns|Charge|MOOOO!|SNORT|GORED|Exit Through the Fence|The charge sends him straight at the fence. The hole has his exact shape.
 68|Phoenix|Plumes|Rebirth|RISE!|FWOOM|REBORN|Ashes to Chick|He burns down to ash. Out of it comes an egg, and a chick that remembers nothing.
 69|Axolotl|Splash|Happy Tide|SPLOOSH!|SQUEAK|WHEE|Splash Zone|A column of water lifts him and sets him down inside a rubber ring, with a duck.
@@ -75,7 +75,7 @@
 74|Architect|Labyrinth Key|Labyrinth|CLICK!|CLACK|LOCKED|Floor Plan|Flattened on blueprint, walls rise around him. He seeks the exit until it is rolled up.
 75|Original|Energy|Solar Pulse|JUSTICE!|ZOOM|POW|Double Spread|The hit that named the collection: comic silhouette, comic burst, three perfect letters.
 76|Sharkfin|Anchor|Tide Bite|CHOMP!|SPLASH|CHOMP|Ankle Deep|One puddle, one fin, two laps. He learns too late what lives down there.
-77|Cannonball|Armor Plates|Meteor Curl|KA-BOOM!|KRUNCH|BOOM|Human Cannonball|In you go, light the fuse, mind your ears. The landing is somebody else's problem.
+77|Cannonball|Armor Plates|Meteor Curl|KA-BOOM!|KRUNCH|CRUNCH|Steamroller|No cannon this time. He is the ball, and somebody has to be the road.
 78|Stinger|Pincers|Royal Sting|CLACK CLACK!|KLIK KLAK|STUNG|Hot Air|The royal sting inflates him to the limit. Then the valve pops and he zigzags away.
 79|Stained Glass|Stained Glass|Sky Prism|LIIIGHT!|TLING|PRISM|Holy Light|Each shard of him becomes colored glass. The window comes together and the sun does the rest.
 80|Wrecker|Hydraulic Claws|Hydraulic Press|BEEP. CRUNCH!|PSSSHT|CRUSHED|Heavy Recycling|Press above, press below, whistle. A scrap cube that still blinks, gone by magnet.

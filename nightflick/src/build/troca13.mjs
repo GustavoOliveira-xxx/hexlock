@@ -9,6 +9,7 @@ fs.writeFileSync('docs/TROCA-13.md',`# Troca 13 por 13
 Gerado por \`node src/build/troca13.mjs\`. Contagem antes: 92 regulares + 8 secretas = 100. Contagem agora: ${CATALOGO.length} + ${SECRETAS.length} = ${D.length}.
 Cada personagem nova ficou no mesmo ID, na mesma coleção e com a mesma forma de obtenção. Quem já tinha a antiga abre o jogo com a nova.
 
+Revisão artística posterior: \`REVISAO-13.md\`.
 Imagens: \`trocas/troca-13-referencias.jpg\` (modelo integrado ao lado da referência) e \`trocas/corrida-ace-bubblerob.jpg\`.
 
 | ID | Saiu | Entrou | Coleção | Obtenção | Situação |
@@ -27,7 +28,7 @@ Número: semelhança de movimento com a skin mais parecida do catálogo (distân
 
 | Skin | ${E.filter(e=>e!=='dash').join(' | ')} | corrida | completo | leve | token | golpe |
 |---|${'---|'.repeat(E.length+4)}
-${T.map(([i])=>{const x=v(i);return `| ${d(i).nome} | ${E.filter(e=>e!=='dash').map(e=>x.maisParecida?.[e]?.[1]??'?').join(' | ')} | ${ATOS[i].dash?'própria':'NÃO'} | ${tem(`dist/site/skins/${nn(i)}.glb`)} | ${tem(`dist/site/leve/${nn(i)}.glb`)} | ${tem(`dist/tokens-web/${nn(i)}.webp`)} | ${tem(`dist/site/finais/${nn(i)}.glb`)} |`}).join('\n')}
+${T.map(([i])=>{const x=v(i);return `| ${d(i).nome} | ${E.filter(e=>e!=='dash').map(e=>x.maisParecida?.[e]?.[1]??'?').join(' | ')} | ${ATOS[i].dash?'própria':'NÃO'} | ${tem(`dist/site/skins/${nn(i)}.glb`)} | ${tem(`dist/site/leve/${nn(i)}.glb`)} | ${tem(`dist/tokens-web/${nn(i)}.webp`)} | ${FINAIS[i].corpo?'próprio corpo':tem(`dist/site/finais/${nn(i)}.glb`)} |`}).join('\n')}
 
 ## Defeitos achados e corrigidos
 
